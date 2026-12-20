@@ -20,7 +20,7 @@ graph TD
   D010["D010: Alternate supervised training and cooperative updates"]:::acc
   D011["D011: Compare prompted and trained teams on paired scenes"]:::acc
   D012["D012: Freeze a 5/1/3 task split ranked by solution length"]:::acc
-  D013["D013: Benchmark the untrained team before training"]:::prop
+  D013["D013: Benchmark the untrained team before training"]:::acc
   T001["T001: Add a leaderless mode after native replay verification"]:::task
   T002["T002: Verify the pinned RoboTalk native environment"]:::task
   T003["T003: Trace a handoff to a verified outcome"]:::task
@@ -30,6 +30,7 @@ graph TD
   T007["T007: Mastery estimate and adaptive sampler"]:::task
   T008["T008: Team return and shared advantage"]:::task
   T009["T009: Paired evaluation scorer"]:::task
+  T010["T010: Store and score benchmark runs"]:::task
   W001["W001: Verify native symbolic replay"]:::work
   W002["W002: Leaderless symbolic mode"]:::work
   W003["W003: Progress verifier and handoff credit"]:::work
@@ -39,6 +40,7 @@ graph TD
   W007["W007: Mastery estimate and adaptive sampler"]:::work
   W008["W008: Team return and shared advantage"]:::work
   W009["W009: Paired evaluation scorer"]:::work
+  W010["W010: Store and score benchmark runs"]:::work
   D001 --> D002
   D004 --> D005
   D005 --> D006
@@ -67,6 +69,7 @@ graph TD
   D009 == implements ==> T007
   D010 == implements ==> T008
   D011 == implements ==> T009
+  D013 == implements ==> T010
   T002 == closed by ==> W001
   W001 --> W002
   T001 == closed by ==> W002
@@ -81,6 +84,8 @@ graph TD
   T007 == closed by ==> W007
   T008 == closed by ==> W008
   T009 == closed by ==> W009
+  W006 --> W010
+  T010 == closed by ==> W010
   classDef acc fill:#d4f4dd,stroke:#2a7;
   classDef prop fill:#fff4cc,stroke:#c90;
   classDef task fill:#eadcff,stroke:#73c;
@@ -105,7 +110,7 @@ graph TD
 | [D010](D010-team-update.md) | decision | Alternate supervised training and cooperative updates | accepted | D003, D009 | ok |
 | [D011](D011-evaluation.md) | decision | Compare prompted and trained teams on paired scenes | accepted | D009, D010 | ok |
 | [D012](D012-freeze-a-5-1-3-task-split-ranked-by-solu.md) | decision | Freeze a 5/1/3 task split ranked by solution length | accepted | D004 | ok |
-| [D013](D013-benchmark-the-untrained-team-before-trai.md) | decision | Benchmark the untrained team before training | proposed | D004, D005, D006, D011, D012 | ok |
+| [D013](D013-benchmark-the-untrained-team-before-trai.md) | decision | Benchmark the untrained team before training | accepted | D004, D005, D006, D011, D012 | ok |
 | [T001](tasks/T001-leaderless.md) | task | Add a leaderless mode after native replay verification | active | D005 | ok |
 | [T002](tasks/T002-verify-the-pinned-robotalk-native-enviro.md) | task | Verify the pinned RoboTalk native environment | active | D004 | ok |
 | [T003](tasks/T003-trace-a-handoff-to-a-verified-outcome.md) | task | Trace a handoff to a verified outcome | active | D007 | ok |
@@ -115,6 +120,7 @@ graph TD
 | [T007](tasks/T007-mastery-estimate-and-adaptive-sampler.md) | task | Mastery estimate and adaptive sampler | active | D009 | ok |
 | [T008](tasks/T008-team-return-and-shared-advantage.md) | task | Team return and shared advantage | active | D010 | ok |
 | [T009](tasks/T009-paired-evaluation-scorer.md) | task | Paired evaluation scorer | active | D011 | ok |
+| [T010](tasks/T010-store-and-score-benchmark-runs.md) | task | Store and score benchmark runs | active | D013 | ok |
 | [W001](work/W001-verify-native-symbolic-replay.md) | work | Verify native symbolic replay | done | T002 | ok |
 | [W002](work/W002-leaderless-symbolic-mode.md) | work | Leaderless symbolic mode | done | W001, T001 | ok |
 | [W003](work/W003-progress-verifier-and-handoff-credit.md) | work | Progress verifier and handoff credit | done | W001, T003 | ok |
@@ -124,6 +130,7 @@ graph TD
 | [W007](work/W007-mastery-estimate-and-adaptive-sampler.md) | work | Mastery estimate and adaptive sampler | done | W005, T007 | ok |
 | [W008](work/W008-team-return-and-shared-advantage.md) | work | Team return and shared advantage | done | T008 | ok |
 | [W009](work/W009-paired-evaluation-scorer.md) | work | Paired evaluation scorer | done | T009 | ok |
+| [W010](work/W010-store-and-score-benchmark-runs.md) | work | Store and score benchmark runs | done | W006, T010 | ok |
 
 ## Tasks
 
@@ -138,6 +145,7 @@ graph TD
 | [T007](tasks/T007-mastery-estimate-and-adaptive-sampler.md) Mastery estimate and adaptive sampler | D009 | `tests/test_sampler.py::TestSampler::test_mastery_smoothing`<br>`tests/test_sampler.py::TestSampler::test_unreachable_not_counted`<br>`tests/test_sampler.py::TestSampler::test_mix_80_20`<br>`tests/test_sampler.py::TestSampler::test_adaptive_prefers_weak`<br>`tests/test_sampler.py::TestSampler::test_unit_drawn_once`<br>`tests/test_sampler.py::TestSampler::test_empty_buffer_stops`<br>`tests/test_sampler.py::TestSampler::test_draw_log` | Claude (SDMAS session) | W007 | active |
 | [T008](tasks/T008-team-return-and-shared-advantage.md) Team return and shared advantage | D010 | `tests/test_returns.py::TestReturns::test_success_beats_failure`<br>`tests/test_returns.py::TestReturns::test_cost_fractions`<br>`tests/test_returns.py::TestReturns::test_progress_increments`<br>`tests/test_returns.py::TestReturns::test_shared_advantage`<br>`tests/test_returns.py::TestReturns::test_skip_no_variation`<br>`tests/test_returns.py::TestReturns::test_loss` | Claude (SDMAS session) | W008 | active |
 | [T009](tasks/T009-paired-evaluation-scorer.md) Paired evaluation scorer | D011 | `tests/test_evaluate.py::TestEvaluate::test_requires_identical_scenes`<br>`tests/test_evaluate.py::TestEvaluate::test_requires_identical_settings`<br>`tests/test_evaluate.py::TestEvaluate::test_error_free_only`<br>`tests/test_evaluate.py::TestEvaluate::test_paired_change`<br>`tests/test_evaluate.py::TestEvaluate::test_solved_by_one`<br>`tests/test_evaluate.py::TestEvaluate::test_sft_only_label`<br>`tests/test_evaluate.py::TestEvaluate::test_selection_refuses_test_scenes` | Claude (SDMAS session) | W009 | active |
+| [T010](tasks/T010-store-and-score-benchmark-runs.md) Store and score benchmark runs | D013 | `tests/test_bench.py::TestBench::test_scores`<br>`tests/test_bench.py::TestBench::test_refuses_test_tasks`<br>`tests/test_bench.py::TestBench::test_run_folder`<br>`tests/test_bench.py::TestBench::test_manifest_fields`<br>`tests/test_bench.py::TestBench::test_no_overwrite` | Claude (SDMAS session) | W010 | active |
 
 ## Work history
 
@@ -152,6 +160,7 @@ graph TD
 | 2026-12-20 | [W007](work/W007-mastery-estimate-and-adaptive-sampler.md) Mastery estimate and adaptive sampler | Claude (SDMAS session) | T007 | `sampler.py`<br>`tests/test_sampler.py` | 7/7 pass (pytest) | done |
 | 2026-12-20 | [W008](work/W008-team-return-and-shared-advantage.md) Team return and shared advantage | Claude (SDMAS session) | T008 | `returns.py`<br>`tests/test_returns.py` | 6/6 pass (pytest) | done |
 | 2026-12-20 | [W009](work/W009-paired-evaluation-scorer.md) Paired evaluation scorer | Claude (SDMAS session) | T009 | `evaluate.py`<br>`tests/test_evaluate.py` | 7/7 pass (pytest) | done |
+| 2026-12-20 | [W010](work/W010-store-and-score-benchmark-runs.md) Store and score benchmark runs | Claude (SDMAS session) | T010 | `bench.py`<br>`tests/test_bench.py` | 5/5 pass (pytest) | done |
 
 ## Verification and approval log
 
@@ -204,7 +213,9 @@ graph TD
 | 2026-12-20 | D012 | approved by Samuel: "i approve all except the training yet" |
 | 2026-12-20 | D012 | by Claude (SDMAS session): Uses the pinned RoboTalk revision and its official split, as D004 requires. No training or paid step. (against D004@478e9f) |
 | 2026-12-20 | D012 | source: Samuel's thread message 2026-12-20 17:47 UTC, replying to the request to approve D009 to D012. "except the training" means no training run and no spending yet. |
+| 2026-12-20 | D013 | approved by Samuel: "for now runt he model , I still need a closer look at  the training" |
 | 2026-12-20 | D013 | by Claude (SDMAS session): Fits D004 (pinned env, paid check under $1), D005/D006 (leaderless mode and board), D011 settings, D012 split with test tasks sealed. (against D004@478e9f, D005@bdd9bd, D006@fa1987, D011@60073e, D012@c96b31) |
+| 2026-12-20 | D013 | source: Samuel 18:03 UTC, replying to the request "approve 13, spend $1". Read as a go for D013 and the $1 paid check. Training is not approved. |
 | 2026-12-20 | T001 | by Codex: Checked D005 scope and D004 prerequisite. Tests cover both modes and resource exclusion. (against D005@bdd9bd) |
 | 2026-12-20 | T001 | by Codex: Verified native symbolic replay W001 and D005. Implement only a local profile adapter, no changes to native simulator. (against D005@bdd9bd) |
 | 2026-12-20 | T001 | claimed by Codex |
@@ -226,6 +237,8 @@ graph TD
 | 2026-12-20 | T008 | claimed by Claude (SDMAS session) |
 | 2026-12-20 | T009 | by Claude (SDMAS session): Checked against D011 and METHODOLOGY section 6: paired scenes, error-free success, SFT-only label, no test use in selection. (against D011@60073e) |
 | 2026-12-20 | T009 | claimed by Claude (SDMAS session) |
+| 2026-12-20 | T010 | by Claude (SDMAS session): Checked against D013: run folder layout, sealed test tasks, manifest with revision, settings and cost. (against D013@32b6e0) |
+| 2026-12-20 | T010 | claimed by Claude (SDMAS session) |
 | 2026-12-20 | W001 | by Codex: Checked D004 and T002 against the native fixture and closed-fridge counterexample. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W001 | by Codex: Extracted fixture loading for reuse. Rechecked both original replay tests. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W002 | by Codex: Reviewed T001 and W001. Verified both start orders and preserved mutual exclusion. (against W001@5c489f, T001@ba6349; tests 3/3 pass (pytest)) |
@@ -236,3 +249,4 @@ graph TD
 | 2026-12-20 | W007 | by Claude (SDMAS session): Read the task and its decision. Ran its tests. (against W005@8d7e90, T007@0818b6; tests 7/7 pass (pytest)) |
 | 2026-12-20 | W008 | by Claude (SDMAS session): Read the task and its decision. Ran its tests. (against T008@5a375b; tests 6/6 pass (pytest)) |
 | 2026-12-20 | W009 | by Claude (SDMAS session): Read the task and its decision. Ran its tests. (against T009@97ac4e; tests 7/7 pass (pytest)) |
+| 2026-12-20 | W010 | by Claude (SDMAS session): Read T010, D013 and W006. Ran the five bench tests. (against W006@c0a4fd, T010@6817bc; tests 5/5 pass (pytest)) |
