@@ -22,9 +22,11 @@ graph TD
   T001["T001: Add a leaderless mode after native replay verification"]:::task
   T002["T002: Verify the pinned RoboTalk native environment"]:::task
   T003["T003: Trace a handoff to a verified outcome"]:::task
+  T004["T004: Public board with optional reads"]:::task
   W001["W001: Verify native symbolic replay"]:::work
   W002["W002: Leaderless symbolic mode"]:::work
   W003["W003: Progress verifier and handoff credit"]:::work
+  W004["W004: Public board with optional reads"]:::work
   D001 --> D002
   D004 --> D005
   D005 --> D006
@@ -40,11 +42,13 @@ graph TD
   D005 == implements ==> T001
   D004 == implements ==> T002
   D007 == implements ==> T003
+  D006 == implements ==> T004
   T002 == closed by ==> W001
   W001 --> W002
   T001 == closed by ==> W002
   W001 --> W003
   T003 == closed by ==> W003
+  T004 == closed by ==> W004
   classDef acc fill:#d4f4dd,stroke:#2a7;
   classDef prop fill:#fff4cc,stroke:#c90;
   classDef task fill:#eadcff,stroke:#73c;
@@ -71,9 +75,11 @@ graph TD
 | [T001](tasks/T001-leaderless.md) | task | Add a leaderless mode after native replay verification | active | D005 | ok |
 | [T002](tasks/T002-verify-the-pinned-robotalk-native-enviro.md) | task | Verify the pinned RoboTalk native environment | active | D004 | ok |
 | [T003](tasks/T003-trace-a-handoff-to-a-verified-outcome.md) | task | Trace a handoff to a verified outcome | active | D007 | ok |
+| [T004](tasks/T004-public-board-with-optional-reads.md) | task | Public board with optional reads | active | D006 | ok |
 | [W001](work/W001-verify-native-symbolic-replay.md) | work | Verify native symbolic replay | done | T002 | ok |
 | [W002](work/W002-leaderless-symbolic-mode.md) | work | Leaderless symbolic mode | done | W001, T001 | ok |
 | [W003](work/W003-progress-verifier-and-handoff-credit.md) | work | Progress verifier and handoff credit | done | W001, T003 | ok |
+| [W004](work/W004-public-board-with-optional-reads.md) | work | Public board with optional reads | done | T004 | ok |
 
 ## Tasks
 
@@ -82,6 +88,7 @@ graph TD
 | [T001](tasks/T001-leaderless.md) Add a leaderless mode after native replay verification | D005 | `tests/test_leaderless.py::TestLeaderless::test_native`<br>`tests/test_leaderless.py::TestLeaderless::test_silent_start`<br>`tests/test_leaderless.py::TestLeaderless::test_contention` | Codex | W002 | active |
 | [T002](tasks/T002-verify-the-pinned-robotalk-native-enviro.md) Verify the pinned RoboTalk native environment | D004 | `tests/test_native.py::TestNative::test_replay`<br>`tests/test_native.py::TestNative::test_rejection` | Codex | W001 | active |
 | [T003](tasks/T003-trace-a-handoff-to-a-verified-outcome.md) Trace a handoff to a verified outcome | D007 | `tests/test_progress.py::TestProgress::test_handoff_credited`<br>`tests/test_progress.py::TestProgress::test_missing_prerequisite_not_credited`<br>`tests/test_progress.py::TestProgress::test_failed_action_not_credited`<br>`tests/test_progress.py::TestProgress::test_historical_milestone_once`<br>`tests/test_progress.py::TestProgress::test_persistent_condition_revoked` | Claude (SDMAS session) | W003 | active |
+| [T004](tasks/T004-public-board-with-optional-reads.md) Public board with optional reads | D006 | `tests/test_board.py::TestBoard::test_no_same_tick_read`<br>`tests/test_board.py::TestBoard::test_order_independent`<br>`tests/test_board.py::TestBoard::test_independent_cursors`<br>`tests/test_board.py::TestBoard::test_one_read_per_tick`<br>`tests/test_board.py::TestBoard::test_release_without_reading`<br>`tests/test_board.py::TestBoard::test_one_action_slot`<br>`tests/test_board.py::TestBoard::test_reset` | Claude (SDMAS session) | W004 | active |
 
 ## Work history
 
@@ -90,6 +97,7 @@ graph TD
 | 2026-12-20 | [W001](work/W001-verify-native-symbolic-replay.md) Verify native symbolic replay | Codex | T002 | `native.py`<br>`tests/test_native.py` | 2/2 pass (pytest) | done |
 | 2026-12-20 | [W002](work/W002-leaderless-symbolic-mode.md) Leaderless symbolic mode | Codex | T001 | `leaderless.py`<br>`tests/test_leaderless.py` | 3/3 pass (pytest) | done |
 | 2026-12-20 | [W003](work/W003-progress-verifier-and-handoff-credit.md) Progress verifier and handoff credit | Claude (SDMAS session) | T003 | `progress.py`<br>`tests/test_progress.py` | 5/5 pass (pytest) | done |
+| 2026-12-20 | [W004](work/W004-public-board-with-optional-reads.md) Public board with optional reads | Claude (SDMAS session) | T004 | `board.py`<br>`tests/test_board.py` | 7/7 pass (pytest) | done |
 
 ## Verification and approval log
 
@@ -140,7 +148,10 @@ graph TD
 | 2026-12-20 | T002 | claimed by Codex |
 | 2026-12-20 | T003 | by Claude (SDMAS session): Checked against D007: milestones historical once, persistent by final state, enablers from committed changes only. Tests named before code. (against D007@3abb93) |
 | 2026-12-20 | T003 | claimed by Claude (SDMAS session) |
+| 2026-12-20 | T004 | by Claude (SDMAS session): Checked against D006: tick-boundary commits, optional once-per-tick reads, per-reader cursors, explicit releases, no private channel. Tests named before code. (against D006@fa1987) |
+| 2026-12-20 | T004 | claimed by Claude (SDMAS session) |
 | 2026-12-20 | W001 | by Codex: Checked D004 and T002 against the native fixture and closed-fridge counterexample. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W001 | by Codex: Extracted fixture loading for reuse. Rechecked both original replay tests. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W002 | by Codex: Reviewed T001 and W001. Verified both start orders and preserved mutual exclusion. (against W001@5c489f, T001@ba6349; tests 3/3 pass (pytest)) |
 | 2026-12-20 | W003 | by Claude (SDMAS session): Read T003 and W001. Ran the five progress tests against RoboTalk f853248. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W004 | by Claude (SDMAS session): Read T004 and D006. Ran the seven board tests. (against T004@091e3b; tests 7/7 pass (pytest)) |
