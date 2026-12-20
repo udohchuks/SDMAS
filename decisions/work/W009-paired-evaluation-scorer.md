@@ -1,0 +1,26 @@
+---
+id: W009
+title: Paired evaluation scorer
+status: done
+date: 2026-12-20
+agent: Claude (SDMAS session)
+closes: [T009]
+files: ["evaluate.py", "tests/test_evaluate.py"]
+depends_on: []
+verified: {"T009": "97ac4ee0c0"}
+test_result: "7/7 pass (pytest)"
+tested_fp: "446a7a679b"
+---
+
+## Work
+evaluate.compare checks identical scenes and settings, then reports per-task and overall rates, the paired change in percentage points, one-sided wins and the SFT-only label. evaluate.select_checkpoint refuses held-out scenes.
+
+## How it closes the tasks
+T009: all seven fixture tests pass.
+
+## Open issues
+Handoff, conflict, post, read and token counts are added when real runs produce them.
+
+## Verification log
+
+- 2026-12-20 by Claude (SDMAS session): Read the task and its decision. Ran its tests. (against T009@97ac4e; tests 7/7 pass (pytest))

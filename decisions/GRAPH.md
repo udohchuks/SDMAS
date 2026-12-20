@@ -25,11 +25,19 @@ graph TD
   T003["T003: Trace a handoff to a verified outcome"]:::task
   T004["T004: Public board with optional reads"]:::task
   T005["T005: Joint episode record with per-agent loss masks"]:::task
+  T006["T006: Frozen 5-1-3 task split"]:::task
+  T007["T007: Mastery estimate and adaptive sampler"]:::task
+  T008["T008: Team return and shared advantage"]:::task
+  T009["T009: Paired evaluation scorer"]:::task
   W001["W001: Verify native symbolic replay"]:::work
   W002["W002: Leaderless symbolic mode"]:::work
   W003["W003: Progress verifier and handoff credit"]:::work
   W004["W004: Public board with optional reads"]:::work
   W005["W005: Joint episode record with per-agent loss masks"]:::work
+  W006["W006: Frozen 5-1-3 task split"]:::work
+  W007["W007: Mastery estimate and adaptive sampler"]:::work
+  W008["W008: Team return and shared advantage"]:::work
+  W009["W009: Paired evaluation scorer"]:::work
   D001 --> D002
   D004 --> D005
   D005 --> D006
@@ -49,6 +57,10 @@ graph TD
   D006 == implements ==> T004
   T003 --> T005
   D008 == implements ==> T005
+  D012 == implements ==> T006
+  D009 == implements ==> T007
+  D010 == implements ==> T008
+  D011 == implements ==> T009
   T002 == closed by ==> W001
   W001 --> W002
   T001 == closed by ==> W002
@@ -57,6 +69,12 @@ graph TD
   T004 == closed by ==> W004
   W003 --> W005
   T005 == closed by ==> W005
+  W001 --> W006
+  T006 == closed by ==> W006
+  W005 --> W007
+  T007 == closed by ==> W007
+  T008 == closed by ==> W008
+  T009 == closed by ==> W009
   classDef acc fill:#d4f4dd,stroke:#2a7;
   classDef prop fill:#fff4cc,stroke:#c90;
   classDef task fill:#eadcff,stroke:#73c;
@@ -86,11 +104,19 @@ graph TD
 | [T003](tasks/T003-trace-a-handoff-to-a-verified-outcome.md) | task | Trace a handoff to a verified outcome | active | D007 | ok |
 | [T004](tasks/T004-public-board-with-optional-reads.md) | task | Public board with optional reads | active | D006 | ok |
 | [T005](tasks/T005-joint-episode-record-with-per-agent-loss.md) | task | Joint episode record with per-agent loss masks | active | T003, D008 | ok |
+| [T006](tasks/T006-frozen-5-1-3-task-split.md) | task | Frozen 5-1-3 task split | active | D012 | ok |
+| [T007](tasks/T007-mastery-estimate-and-adaptive-sampler.md) | task | Mastery estimate and adaptive sampler | active | D009 | ok |
+| [T008](tasks/T008-team-return-and-shared-advantage.md) | task | Team return and shared advantage | active | D010 | ok |
+| [T009](tasks/T009-paired-evaluation-scorer.md) | task | Paired evaluation scorer | active | D011 | ok |
 | [W001](work/W001-verify-native-symbolic-replay.md) | work | Verify native symbolic replay | done | T002 | ok |
 | [W002](work/W002-leaderless-symbolic-mode.md) | work | Leaderless symbolic mode | done | W001, T001 | ok |
 | [W003](work/W003-progress-verifier-and-handoff-credit.md) | work | Progress verifier and handoff credit | done | W001, T003 | ok |
 | [W004](work/W004-public-board-with-optional-reads.md) | work | Public board with optional reads | done | T004 | ok |
 | [W005](work/W005-joint-episode-record-with-per-agent-loss.md) | work | Joint episode record with per-agent loss masks | done | W003, T005 | ok |
+| [W006](work/W006-frozen-5-1-3-task-split.md) | work | Frozen 5-1-3 task split | done | W001, T006 | ok |
+| [W007](work/W007-mastery-estimate-and-adaptive-sampler.md) | work | Mastery estimate and adaptive sampler | done | W005, T007 | ok |
+| [W008](work/W008-team-return-and-shared-advantage.md) | work | Team return and shared advantage | done | T008 | ok |
+| [W009](work/W009-paired-evaluation-scorer.md) | work | Paired evaluation scorer | done | T009 | ok |
 
 ## Tasks
 
@@ -101,6 +127,10 @@ graph TD
 | [T003](tasks/T003-trace-a-handoff-to-a-verified-outcome.md) Trace a handoff to a verified outcome | D007 | `tests/test_progress.py::TestProgress::test_handoff_credited`<br>`tests/test_progress.py::TestProgress::test_missing_prerequisite_not_credited`<br>`tests/test_progress.py::TestProgress::test_failed_action_not_credited`<br>`tests/test_progress.py::TestProgress::test_historical_milestone_once`<br>`tests/test_progress.py::TestProgress::test_persistent_condition_revoked` | Claude (SDMAS session) | W003 | active |
 | [T004](tasks/T004-public-board-with-optional-reads.md) Public board with optional reads | D006 | `tests/test_board.py::TestBoard::test_no_same_tick_read`<br>`tests/test_board.py::TestBoard::test_order_independent`<br>`tests/test_board.py::TestBoard::test_independent_cursors`<br>`tests/test_board.py::TestBoard::test_one_read_per_tick`<br>`tests/test_board.py::TestBoard::test_release_without_reading`<br>`tests/test_board.py::TestBoard::test_one_action_slot`<br>`tests/test_board.py::TestBoard::test_reset` | Claude (SDMAS session) | W004 | active |
 | [T005](tasks/T005-joint-episode-record-with-per-agent-loss.md) Joint episode record with per-agent loss masks | D008 | `tests/test_extract.py::TestExtract::test_one_joint_record`<br>`tests/test_extract.py::TestExtract::test_local_view_private`<br>`tests/test_extract.py::TestExtract::test_no_future_leak`<br>`tests/test_extract.py::TestExtract::test_failed_episode_keeps_handoff`<br>`tests/test_extract.py::TestExtract::test_complete_success_single_unit`<br>`tests/test_extract.py::TestExtract::test_targets_assigned_once`<br>`tests/test_extract.py::TestExtract::test_dedup_and_reproducible` | Claude (SDMAS session) | W005 | active |
+| [T006](tasks/T006-frozen-5-1-3-task-split.md) Frozen 5-1-3 task split | D012 | `tests/test_split.py::TestSplit::test_isolation`<br>`tests/test_split.py::TestSplit::test_phases`<br>`tests/test_split.py::TestSplit::test_length_counts_physical_steps`<br>`tests/test_split.py::TestSplit::test_frozen_manifest` | Claude (SDMAS session) | W006 | active |
+| [T007](tasks/T007-mastery-estimate-and-adaptive-sampler.md) Mastery estimate and adaptive sampler | D009 | `tests/test_sampler.py::TestSampler::test_mastery_smoothing`<br>`tests/test_sampler.py::TestSampler::test_unreachable_not_counted`<br>`tests/test_sampler.py::TestSampler::test_mix_80_20`<br>`tests/test_sampler.py::TestSampler::test_adaptive_prefers_weak`<br>`tests/test_sampler.py::TestSampler::test_unit_drawn_once`<br>`tests/test_sampler.py::TestSampler::test_empty_buffer_stops`<br>`tests/test_sampler.py::TestSampler::test_draw_log` | Claude (SDMAS session) | W007 | active |
+| [T008](tasks/T008-team-return-and-shared-advantage.md) Team return and shared advantage | D010 | `tests/test_returns.py::TestReturns::test_success_beats_failure`<br>`tests/test_returns.py::TestReturns::test_cost_fractions`<br>`tests/test_returns.py::TestReturns::test_progress_increments`<br>`tests/test_returns.py::TestReturns::test_shared_advantage`<br>`tests/test_returns.py::TestReturns::test_skip_no_variation`<br>`tests/test_returns.py::TestReturns::test_loss` | Claude (SDMAS session) | W008 | active |
+| [T009](tasks/T009-paired-evaluation-scorer.md) Paired evaluation scorer | D011 | `tests/test_evaluate.py::TestEvaluate::test_requires_identical_scenes`<br>`tests/test_evaluate.py::TestEvaluate::test_requires_identical_settings`<br>`tests/test_evaluate.py::TestEvaluate::test_error_free_only`<br>`tests/test_evaluate.py::TestEvaluate::test_paired_change`<br>`tests/test_evaluate.py::TestEvaluate::test_solved_by_one`<br>`tests/test_evaluate.py::TestEvaluate::test_sft_only_label`<br>`tests/test_evaluate.py::TestEvaluate::test_selection_refuses_test_scenes` | Claude (SDMAS session) | W009 | active |
 
 ## Work history
 
@@ -111,6 +141,10 @@ graph TD
 | 2026-12-20 | [W003](work/W003-progress-verifier-and-handoff-credit.md) Progress verifier and handoff credit | Claude (SDMAS session) | T003 | `progress.py`<br>`tests/test_progress.py` | 5/5 pass (pytest) | done |
 | 2026-12-20 | [W004](work/W004-public-board-with-optional-reads.md) Public board with optional reads | Claude (SDMAS session) | T004 | `board.py`<br>`tests/test_board.py` | 7/7 pass (pytest) | done |
 | 2026-12-20 | [W005](work/W005-joint-episode-record-with-per-agent-loss.md) Joint episode record with per-agent loss masks | Claude (SDMAS session) | T005 | `extract.py`<br>`tests/test_extract.py` | 7/7 pass (pytest) | done |
+| 2026-12-20 | [W006](work/W006-frozen-5-1-3-task-split.md) Frozen 5-1-3 task split | Claude (SDMAS session) | T006 | `split.py`<br>`tests/test_split.py`<br>`splits/sdmas_5_1_3.json` | 4/4 pass (pytest) | done |
+| 2026-12-20 | [W007](work/W007-mastery-estimate-and-adaptive-sampler.md) Mastery estimate and adaptive sampler | Claude (SDMAS session) | T007 | `sampler.py`<br>`tests/test_sampler.py` | 7/7 pass (pytest) | done |
+| 2026-12-20 | [W008](work/W008-team-return-and-shared-advantage.md) Team return and shared advantage | Claude (SDMAS session) | T008 | `returns.py`<br>`tests/test_returns.py` | 6/6 pass (pytest) | done |
+| 2026-12-20 | [W009](work/W009-paired-evaluation-scorer.md) Paired evaluation scorer | Claude (SDMAS session) | T009 | `evaluate.py`<br>`tests/test_evaluate.py` | 7/7 pass (pytest) | done |
 
 ## Verification and approval log
 
@@ -175,9 +209,22 @@ graph TD
 | 2026-12-20 | T005 | by Claude (SDMAS session): Checked against D008: one joint trace, agent-local masks, clean replay, no duplicated targets, no privileged hints. Depends on T003 for verified handoffs and milestones. (against T003@7976f0, D008@25a075) |
 | 2026-12-20 | T005 | by Claude (SDMAS session): Success test now also requires the release protocol to hold; checked against D008. (against T003@7976f0, D008@25a075) |
 | 2026-12-20 | T005 | claimed by Claude (SDMAS session) |
+| 2026-12-20 | T006 | by Claude (SDMAS session): Checked against D012. Uses the example solution in the pinned code's task specs (same measure as the dataset, no download). (against D012@c96b31) |
+| 2026-12-20 | T006 | claimed by Claude (SDMAS session) |
+| 2026-12-20 | T007 | by Claude (SDMAS session): Checked against D009 and METHODOLOGY section 4: smoothing, unreachable milestones, 80/20 draws, one unit per draw. (against D009@237d23) |
+| 2026-12-20 | T007 | claimed by Claude (SDMAS session) |
+| 2026-12-20 | T008 | by Claude (SDMAS session): Checked against D010 and METHODOLOGY section 5: return formula, clipping, shared advantage, skip rule. (against D010@269e0e) |
+| 2026-12-20 | T008 | by Claude (SDMAS session): Success test now states the true minimum (0.80 with these weights, at least 0.55). Checked against D010. (against D010@269e0e) |
+| 2026-12-20 | T008 | claimed by Claude (SDMAS session) |
+| 2026-12-20 | T009 | by Claude (SDMAS session): Checked against D011 and METHODOLOGY section 6: paired scenes, error-free success, SFT-only label, no test use in selection. (against D011@60073e) |
+| 2026-12-20 | T009 | claimed by Claude (SDMAS session) |
 | 2026-12-20 | W001 | by Codex: Checked D004 and T002 against the native fixture and closed-fridge counterexample. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W001 | by Codex: Extracted fixture loading for reuse. Rechecked both original replay tests. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W002 | by Codex: Reviewed T001 and W001. Verified both start orders and preserved mutual exclusion. (against W001@5c489f, T001@ba6349; tests 3/3 pass (pytest)) |
 | 2026-12-20 | W003 | by Claude (SDMAS session): Read T003 and W001. Ran the five progress tests against RoboTalk f853248. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W004 | by Claude (SDMAS session): Read T004 and D006. Ran the seven board tests. (against T004@091e3b; tests 7/7 pass (pytest)) |
 | 2026-12-20 | W005 | by Claude (SDMAS session): Read T005, T003 and W003. Ran the seven extraction tests. (against W003@1f78c2, T005@b6a4da; tests 7/7 pass (pytest)) |
+| 2026-12-20 | W006 | by Claude (SDMAS session): Read T006, D012 and W001. Ran the four split tests; manifest regenerated and matches. (against W001@5c489f, T006@fd5d0e; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W007 | by Claude (SDMAS session): Read the task and its decision. Ran its tests. (against W005@8d7e90, T007@0818b6; tests 7/7 pass (pytest)) |
+| 2026-12-20 | W008 | by Claude (SDMAS session): Read the task and its decision. Ran its tests. (against T008@5a375b; tests 6/6 pass (pytest)) |
+| 2026-12-20 | W009 | by Claude (SDMAS session): Read the task and its decision. Ran its tests. (against T009@97ac4e; tests 7/7 pass (pytest)) |
