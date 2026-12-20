@@ -1,7 +1,7 @@
 ---
 id: D006
 title: Use a public board with optional reads
-status: proposed
+status: accepted
 date: 2026-12-20
 depends_on: [D005]
 supersedes: []
@@ -9,6 +9,8 @@ scope: []
 forbid: []
 require: []
 verified: {"D005": "bdd9bd4601"}
+approval: "use the decisions the other model listed"
+approved_fp: "989002767f"
 ---
 
 ## Decision
@@ -23,3 +25,5 @@ Private channels and automatic text injection.
 ## Verification log
 
 - 2026-12-20 by Codex: Optional reading imposes no compulsory opening or leader. (against D005@bdd9bd)
+- 2026-12-20 approved by Samuel: "use the decisions the other model listed"
+- 2026-12-20 source: Samuel's thread message 2026-12-20 15:53 UTC: "you added no loop transformer, use the decisions the other model listed, read the project to understand what we intend to do and let start"

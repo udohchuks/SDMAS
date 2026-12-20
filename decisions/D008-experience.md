@@ -1,7 +1,7 @@
 ---
 id: D008
 title: Extract verified partial and complete experience
-status: proposed
+status: accepted
 date: 2026-12-20
 depends_on: [D006, D007]
 supersedes: []
@@ -9,6 +9,8 @@ scope: []
 forbid: []
 require: []
 verified: {"D006": "fa1987b756", "D007": "3abb93997e"}
+approval: "use the decisions the other model listed"
+approved_fp: "c31104cdb5"
 ---
 
 ## Decision
@@ -23,3 +25,5 @@ Duplicated targets and privileged hints in training.
 ## Verification log
 
 - 2026-12-20 by Codex: Local views respect read cursors and require verified progress. (against D006@fa1987, D007@3abb93)
+- 2026-12-20 approved by Samuel: "use the decisions the other model listed"
+- 2026-12-20 source: Samuel's thread message 2026-12-20 15:53 UTC: "you added no loop transformer, use the decisions the other model listed, read the project to understand what we intend to do and let start"
