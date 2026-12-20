@@ -1,0 +1,137 @@
+"""Progress verification from committed simulator changes (D007).
+
+The verifier may read simulator state the agents cannot see. It never
+reads messages as evidence: a handoff is credited only when removing the
+enabling action makes the partner's later action fail.
+"""
+# D007 T003 W003
+from copy import deepcopy
+
+from native import fixture  # noqa: F401  (puts the pinned RoboTalk on sys.path)
+
+PHYSICAL_EXCLUDED = None  # filled lazily from RoboTalk's own tool sets
+
+# Milestones per composite task. "historical" is credited once, the first
+# time it holds. "persistent" is judged by the final state.
+MILESTONES = {
+    "AddLemonToFish": {
+        "lemon_retrieved": ("historical",
+                            lambda s: any(a["held_object"] == "lemon_wedge"
+                                          for a in s["agents"].values())),
+        "lemon_on_fish": ("persistent",
+                          lambda s: s["objects"]["lemon_wedge"]["location"] == "fish_plate"),
+    },
+}
+
+
+def _excluded():
+    global PHYSICAL_EXCLUDED
+    if PHYSICAL_EXCLUDED is None:
+        from robotalk.tasks.shared.constants import OBSERVATION_TOOL_NAMES, SOCIAL_TOOL_NAMES
+        PHYSICAL_EXCLUDED = frozenset(OBSERVATION_TOOL_NAMES) | frozenset(SOCIAL_TOOL_NAMES)
+    return PHYSICAL_EXCLUDED
+
+
+def snapshot(state):
+    """The parts of the runtime state that physical actions change."""
+    return {
+        "objects": deepcopy(state.objects),
+        "fixtures": deepcopy(state.fixtures),
+        "agents": {a: {"location": s.location, "held_object": s.held_object}
+                   for a, s in state.agents.items()},
+    }
+
+
+def diff(before, after, path=""):
+    """Paths whose values differ between two snapshots, as (path, old, new)."""
+    if isinstance(before, dict) and isinstance(after, dict):
+        out = []
+        for key in sorted(set(before) | set(after), key=str):
+            out += diff(before.get(key), after.get(key), f"{path}/{key}")
+        return out
+    return [] if before == after else [(path, before, after)]
+
+
+def _validator(trace):
+    from robotalk.tasks.shared.concurrent_fsm import ConcurrentTaskValidator
+    from robotalk.tasks.shared.types import TaskInstance
+    from robotalk.tasks.specs import load_task_spec
+    from robotalk.tasks.specs.runtime import SpecDrivenTaskValidator
+
+    class Recorder(ConcurrentTaskValidator):
+        """Upstream validator that also records each committed change."""
+
+        def _commit(self, step, state):
+            before = snapshot(state)
+            super()._commit(step, state)
+            self.commits.append((step["step"], before, snapshot(state)))
+
+    task = load_task_spec(trace["composite_task"])
+    spec = SpecDrivenTaskValidator(task, TaskInstance(initial_state=trace["initial_state"]))
+    recorder = Recorder(spec)
+    recorder.commits = []
+    return recorder
+
+
+def trail(trace):
+    """Replay once. Return every committed call with its state change."""
+    numbers = [s["step"] for s in trace["steps"]]
+    if len(set(numbers)) != len(numbers):
+        raise ValueError("step numbers must be unique")
+    where = {n: i for i, n in enumerate(numbers)}
+    v = _validator(trace)
+    run = v.replay(trace)
+    ticks = {e.index: e.tick for e in run.events}
+    commits = []
+    for number, before, after in v.commits:
+        i = where[number]
+        step = trace["steps"][i]
+        commits.append({"index": i, "agent": step["agent"], "tool": step["tool"],
+                        "tick": ticks.get(i), "changes": diff(before, after), "after": after})
+    failed = where[run.step_error.step] if run.step_error is not None else None
+    return {"commits": commits, "failed": failed, "goal_at": run.goal_at,
+            "conflicts": list(run.conflicts), "final": snapshot(run.runtime_state)}
+
+
+def handoffs(trace):
+    """Enabling actions by one robot that a partner's later action needed.
+
+    A link (k, j) is credited when k and j were both committed by different
+    agents, k changed the state, and replacing k with an observation makes
+    the replay fail exactly at j. A condition that was undone and restored
+    credits the restoration, because removing the first action no longer
+    breaks j.
+    """
+    base = trail(trace)
+    physical = [c for c in base["commits"] if c["tool"] not in _excluded()]
+    links = []
+    for k in physical:
+        if not k["changes"]:
+            continue
+        probe = deepcopy(trace)
+        probe["steps"][k["index"]].update(tool="get_image", args={"views": ["top_view"]})
+        failed = trail(probe)["failed"]
+        for j in physical:
+            if j["index"] == failed and j["agent"] != k["agent"]:
+                links.append({"enabler": k["index"], "outcome": j["index"],
+                              "by": k["agent"], "for": j["agent"],
+                              "changes": k["changes"]})
+    return links
+
+
+def milestones(trace, run=None):
+    """Milestone credit for one trace under its task's rules.
+
+    Pass a precomputed trail as run to judge an edited final state.
+    """
+    run = trail(trace) if run is None else run
+    rules = MILESTONES[trace["composite_task"]]
+    out = {}
+    for name, (kind, holds) in rules.items():
+        hits = [c["index"] for c in run["commits"] if holds(c["after"])]
+        first = hits[0] if hits else None
+        held = (first is not None) if kind == "historical" else holds(run["final"])
+        out[name] = {"kind": kind, "first_at": first, "held_at": hits,
+                     "credited_at": [first] if first is not None else [],
+                     "held_at_end": held}
+    return out

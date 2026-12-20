@@ -1,0 +1,26 @@
+---
+id: W003
+title: Progress verifier and handoff credit
+status: done
+date: 2026-12-20
+agent: Claude (SDMAS session)
+closes: [T003]
+files: ["progress.py", "tests/test_progress.py"]
+depends_on: [W001]
+verified: {"W001": "5c489f918f", "T003": "7976f0e880"}
+test_result: "5/5 pass (pytest)"
+tested_fp: "02cb4011bf"
+---
+
+## Work
+progress.trail wraps RoboTalk's concurrent validator and records the state change of every committed call. progress.handoffs credits an enabling action when replacing it with an observation makes the partner's later action fail. progress.milestones applies the AddLemonToFish rules.
+
+## How it closes the tasks
+T003: the fridge door (step 5, agent_0) is credited for the lemon pick-up (step 19, agent_1). A closed door gives no credit and no goal. A rejected call is never credited.
+
+## Open issues
+Milestone rules exist for AddLemonToFish only. The revocation test edits the final state, because no RoboTalk tool lifts the lemon off the plate. Symbolic replay only, RoboTalk f853248.
+
+## Verification log
+
+- 2026-12-20 by Claude (SDMAS session): Read T003 and W001. Ran the five progress tests against RoboTalk f853248. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest))
