@@ -23,6 +23,8 @@ Read AGENTS.md first. Run `python decisions/check.py` to confirm the graph is so
 
 - Training is not approved. Start no training run without Samuel's explicit go.
 - The paid-check cap was $1. Spend reached about $1.25 on 2026-12-20 (pods 3x6bv382wh05j2 and 46e6b5o6swcmcz, both stopped; stopping wipes their disks). Any further spend needs Samuel's go, with the cost stated first.
+- Samuel, 21:05 UTC: "From now no stopping the pod, keep it going". Pod dozdkioa71f51m (A40, $0.59/h, no stopAt) runs vLLM qwen35-2b on port 8000 and RoboTalk at /workspace/robotalk. Do not stop it.
+- Messages are public (T021): the model never names a recipient; claim.broadcast() addresses every post to the other robot.
 - Before each paid or long step, post the plan (what, why, time, cost) to Samuel first.
 
 ## Live board

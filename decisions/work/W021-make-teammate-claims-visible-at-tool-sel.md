@@ -7,9 +7,9 @@ agent: Codex
 closes: [T020]
 files: ["claim.py", "delivery.py", "tests/test_team_prompt.py", "benchmarks/claim-nudge-probe.json"]
 depends_on: [W020]
-verified: {"W020": "db4b3f38a0", "T020": "d57379ccd3"}
+verified: {"W020": "5fcb7ae7c4", "T020": "d57379ccd3"}
 test_result: "5/5 pass (pytest)"
-tested_fp: "8e08e1da06"
+tested_fp: "2047a453ce"
 ---
 
 ## Work
@@ -28,3 +28,4 @@ This was a four-case text diagnostic with scripted claims, an explicit request t
 - 2026-12-20 by Codex: Reviewed T020 and upstream records. Checked the shared goal, both identities, next-turn action and latest claim reminder. (against W020@bc8fc0, T020@d57379; tests 5/5 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): Continued Codex's T020 work: added the 'use communicate now' nudge when the acting robot has no unfailed claim of its own, as test_latest_claim expects. The nudge never blocks an action (D018). (against W020@db4b3f, T020@d57379; tests 5/5 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): Added the nudge probe result file and its summary. Read the stored replies against the four delivery cases. (against W020@db4b3f, T020@d57379; tests 5/5 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): test_identity now expects 'Your teammate is' instead of 'send messages only to', per Samuel's public-message rule. The nudge is unchanged. (against W020@5fcb7a, T020@d57379; tests 5/5 pass (pytest))

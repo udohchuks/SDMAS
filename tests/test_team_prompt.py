@@ -13,7 +13,7 @@ class TestTeamPrompt(unittest.TestCase):
             f["agent_id"] = f"agent_{i}"
             system = text(claim.adapt(f)["messages"][0])
             self.assertIn(f"You are agent_{i}", system)
-            self.assertIn(f"send messages only to agent_{1-i}", system)
+            self.assertIn(f"Your teammate is agent_{1-i}", system)
             self.assertNotIn("send messages", text(f["messages"][0]))
 
     def test_updates(self):

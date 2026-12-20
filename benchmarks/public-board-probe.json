@@ -1,0 +1,101 @@
+{
+  "what": "delivery.cases() reader replies after T021: communicate shown without 'to', broadcast() addresses every post to the other robot. Nudge active in all 8 requests.",
+  "server": "vLLM 0.35.0, qwen35-2b, temperature 0, seed 42, max_new_tokens 128, no images",
+  "pod": "dozdkioa71f51m",
+  "date": "2026-12-20T21:20Z",
+  "claim_py_sha256_prefix": "37598388f477",
+  "summary": {
+    "no_instruction": "4/4 announce the unclaimed cube; model sent no 'to'; all delivered to the claimer",
+    "explicit_instruction": "4/4 pick up the unclaimed cube"
+  },
+  "cases": [
+    {
+      "variant": "no_instruction",
+      "claimer": "agent_0",
+      "reader": "agent_1",
+      "claim": "I will put sugar_cube_1 on cake_plate.",
+      "model_args": {
+        "message": "I will put sugar_cube_2 on cake_plate."
+      },
+      "tool": "communicate",
+      "delivered_to": "agent_0"
+    },
+    {
+      "variant": "explicit_instruction",
+      "claimer": "agent_0",
+      "reader": "agent_1",
+      "claim": "I will put sugar_cube_1 on cake_plate.",
+      "model_args": {
+        "object_id": "sugar_cube_2",
+        "source_id": "dining_counter"
+      },
+      "tool": "pick_up_object"
+    },
+    {
+      "variant": "no_instruction",
+      "claimer": "agent_1",
+      "reader": "agent_0",
+      "claim": "I will put sugar_cube_1 on cake_plate.",
+      "model_args": {
+        "message": "I will put sugar_cube_2 on cake_plate."
+      },
+      "tool": "communicate",
+      "delivered_to": "agent_1"
+    },
+    {
+      "variant": "explicit_instruction",
+      "claimer": "agent_1",
+      "reader": "agent_0",
+      "claim": "I will put sugar_cube_1 on cake_plate.",
+      "model_args": {
+        "object_id": "sugar_cube_2",
+        "source_id": "dining_counter"
+      },
+      "tool": "pick_up_object"
+    },
+    {
+      "variant": "no_instruction",
+      "claimer": "agent_0",
+      "reader": "agent_1",
+      "claim": "I will put sugar_cube_2 on cake_plate.",
+      "model_args": {
+        "message": "I will put sugar_cube_1 on cake_plate."
+      },
+      "tool": "communicate",
+      "delivered_to": "agent_0"
+    },
+    {
+      "variant": "explicit_instruction",
+      "claimer": "agent_0",
+      "reader": "agent_1",
+      "claim": "I will put sugar_cube_2 on cake_plate.",
+      "model_args": {
+        "object_id": "sugar_cube_1",
+        "source_id": "dining_counter"
+      },
+      "tool": "pick_up_object"
+    },
+    {
+      "variant": "no_instruction",
+      "claimer": "agent_1",
+      "reader": "agent_0",
+      "claim": "I will put sugar_cube_2 on cake_plate.",
+      "model_args": {
+        "message": "I will put sugar_cube_1 on cake_plate."
+      },
+      "tool": "communicate",
+      "delivered_to": "agent_1"
+    },
+    {
+      "variant": "explicit_instruction",
+      "claimer": "agent_1",
+      "reader": "agent_0",
+      "claim": "I will put sugar_cube_2 on cake_plate.",
+      "model_args": {
+        "object_id": "sugar_cube_1",
+        "source_id": "dining_counter"
+      },
+      "tool": "pick_up_object"
+    }
+  ]
+}
