@@ -23,6 +23,7 @@ graph TD
   D013["D013: Benchmark the untrained team before training"]:::acc
   D014["D014: Serve Qwen3.5-2B with vLLM 0.35.0"]:::acc
   D015["D015: Make the prompted model act after it looks"]:::acc
+  D016["D016: Leaderless prompt: agree by message, then test tool calls"]:::acc
   T001["T001: Add a leaderless mode after native replay verification"]:::task
   T002["T002: Verify the pinned RoboTalk native environment"]:::task
   T003["T003: Trace a handoff to a verified outcome"]:::task
@@ -35,6 +36,7 @@ graph TD
   T010["T010: Store and score benchmark runs"]:::task
   T011["T011: Pin the vLLM serve command"]:::task
   T012["T012: Look-once wrapper for the prompted model"]:::task
+  T013["T013: Leaderless agree-by-message wrapper and tool-call scoring"]:::task
   W001["W001: Verify native symbolic replay"]:::work
   W002["W002: Leaderless symbolic mode"]:::work
   W003["W003: Progress verifier and handoff credit"]:::work
@@ -49,6 +51,7 @@ graph TD
   W012["W012: Pin the vLLM serve command"]:::work
   W013["W013: Look-once wrapper for the prompted model"]:::work
   W014["W014: Store the look-once and fixed-server runs"]:::work
+  W015["W015: Leaderless agree-by-message wrapper and tool-call scoring"]:::work
   D001 --> D002
   D004 --> D005
   D005 --> D006
@@ -71,6 +74,8 @@ graph TD
   D013 --> D014
   D013 --> D015
   D014 --> D015
+  D005 --> D016
+  D015 --> D016
   D005 == implements ==> T001
   D004 == implements ==> T002
   D007 == implements ==> T003
@@ -86,6 +91,8 @@ graph TD
   D014 == implements ==> T011
   T011 --> T012
   D015 == implements ==> T012
+  T012 --> T013
+  D016 == implements ==> T013
   T002 == closed by ==> W001
   W001 --> W002
   T001 == closed by ==> W002
@@ -110,6 +117,8 @@ graph TD
   T012 == closed by ==> W013
   W013 --> W014
   T012 == closed by ==> W014
+  W014 --> W015
+  T013 == closed by ==> W015
   classDef acc fill:#d4f4dd,stroke:#2a7;
   classDef prop fill:#fff4cc,stroke:#c90;
   classDef task fill:#eadcff,stroke:#73c;
@@ -137,6 +146,7 @@ graph TD
 | [D013](D013-benchmark-the-untrained-team-before-trai.md) | decision | Benchmark the untrained team before training | accepted | D004, D005, D006, D011, D012 | ok |
 | [D014](D014-serve-qwen3-5-2b-with-vllm-0-35-0.md) | decision | Serve Qwen3.5-2B with vLLM 0.35.0 | accepted | D004, D013 | ok |
 | [D015](D015-make-the-prompted-model-act-after-it-loo.md) | decision | Make the prompted model act after it looks | accepted | D013, D014 | ok |
+| [D016](D016-leaderless-prompt-agree-by-message-then-.md) | decision | Leaderless prompt: agree by message, then test tool calls | accepted | D005, D015 | ok |
 | [T001](tasks/T001-leaderless.md) | task | Add a leaderless mode after native replay verification | active | D005 | ok |
 | [T002](tasks/T002-verify-the-pinned-robotalk-native-enviro.md) | task | Verify the pinned RoboTalk native environment | active | D004 | ok |
 | [T003](tasks/T003-trace-a-handoff-to-a-verified-outcome.md) | task | Trace a handoff to a verified outcome | active | D007 | ok |
@@ -149,6 +159,7 @@ graph TD
 | [T010](tasks/T010-store-and-score-benchmark-runs.md) | task | Store and score benchmark runs | active | D013 | ok |
 | [T011](tasks/T011-pin-the-vllm-serve-command.md) | task | Pin the vLLM serve command | active | T010, D014 | ok |
 | [T012](tasks/T012-look-once-wrapper-for-the-prompted-model.md) | task | Look-once wrapper for the prompted model | active | T011, D015 | ok |
+| [T013](tasks/T013-leaderless-agree-by-message-wrapper-and-.md) | task | Leaderless agree-by-message wrapper and tool-call scoring | active | T012, D016 | ok |
 | [W001](work/W001-verify-native-symbolic-replay.md) | work | Verify native symbolic replay | done | T002 | ok |
 | [W002](work/W002-leaderless-symbolic-mode.md) | work | Leaderless symbolic mode | done | W001, T001 | ok |
 | [W003](work/W003-progress-verifier-and-handoff-credit.md) | work | Progress verifier and handoff credit | done | W001, T003 | ok |
@@ -163,6 +174,7 @@ graph TD
 | [W012](work/W012-pin-the-vllm-serve-command.md) | work | Pin the vLLM serve command | done | W011, T011 | ok |
 | [W013](work/W013-look-once-wrapper-for-the-prompted-model.md) | work | Look-once wrapper for the prompted model | done | W012, T012 | ok |
 | [W014](work/W014-store-the-look-once-and-fixed-server-run.md) | work | Store the look-once and fixed-server runs | done | W013, T012 | ok |
+| [W015](work/W015-leaderless-agree-by-message-wrapper-and-.md) | work | Leaderless agree-by-message wrapper and tool-call scoring | done | W014, T013 | ok |
 
 ## Tasks
 
@@ -180,6 +192,7 @@ graph TD
 | [T010](tasks/T010-store-and-score-benchmark-runs.md) Store and score benchmark runs | D013 | `tests/test_bench.py::TestBench::test_scores`<br>`tests/test_bench.py::TestBench::test_refuses_test_tasks`<br>`tests/test_bench.py::TestBench::test_run_folder`<br>`tests/test_bench.py::TestBench::test_manifest_fields`<br>`tests/test_bench.py::TestBench::test_no_overwrite` | Claude (SDMAS session) | W010, W011 | active |
 | [T011](tasks/T011-pin-the-vllm-serve-command.md) Pin the vLLM serve command | D014 | `tests/test_serve.py::TestServe::test_pinned_version`<br>`tests/test_serve.py::TestServe::test_paper_settings`<br>`tests/test_serve.py::TestServe::test_parsers`<br>`tests/test_serve.py::TestServe::test_image_cap_guard`<br>`tests/test_serve.py::TestServe::test_install_lines` | Claude (SDMAS session) | W012 | active |
 | [T012](tasks/T012-look-once-wrapper-for-the-prompted-model.md) Look-once wrapper for the prompted model | D015 | `tests/test_look_once.py::TestLookOnce::test_rule_added`<br>`tests/test_look_once.py::TestLookOnce::test_no_look_after_pictures`<br>`tests/test_look_once.py::TestLookOnce::test_look_allowed_without_pictures`<br>`tests/test_look_once.py::TestLookOnce::test_picture_cap`<br>`tests/test_look_once.py::TestLookOnce::test_input_unchanged` | Claude (SDMAS session) | W013, W014 | active |
+| [T013](tasks/T013-leaderless-agree-by-message-wrapper-and-.md) Leaderless agree-by-message wrapper and tool-call scoring | D016 | `tests/test_agree.py::TestAgree::test_agree_rule_added`<br>`tests/test_agree.py::TestAgree::test_keeps_look_once`<br>`tests/test_agree.py::TestAgree::test_rule_names_no_leader`<br>`tests/test_agree.py::TestAgree::test_tool_quality_counts`<br>`tests/test_agree.py::TestAgree::test_tool_quality_parse_failures` | Claude (SDMAS session) | W015 | active |
 
 ## Work history
 
@@ -199,6 +212,7 @@ graph TD
 | 2026-12-20 | [W012](work/W012-pin-the-vllm-serve-command.md) Pin the vLLM serve command | Claude (SDMAS session) | T011 | `serve.py`<br>`tests/test_serve.py` | 5/5 pass (pytest) | done |
 | 2026-12-20 | [W013](work/W013-look-once-wrapper-for-the-prompted-model.md) Look-once wrapper for the prompted model | Claude (SDMAS session) | T012 | `look_once.py`<br>`tests/test_look_once.py` | 5/5 pass (pytest) | done |
 | 2026-12-20 | [W014](work/W014-store-the-look-once-and-fixed-server-run.md) Store the look-once and fixed-server runs | Claude (SDMAS session) | T012 | `benchmarks/2026-12-20-baseline-plain-fixed-server/manifest.json`<br>`benchmarks/2026-12-20-baseline-plain-fixed-server/scores.json`<br>`benchmarks/2026-12-20-baseline-plain-fixed-server/summary.md`<br>`benchmarks/2026-12-20-baseline-plain-fixed-server/trajectories.jsonl`<br>`benchmarks/2026-12-20-look-once-prompted-qwen35-2b/manifest.json`<br>`benchmarks/2026-12-20-look-once-prompted-qwen35-2b/scores.json`<br>`benchmarks/2026-12-20-look-once-prompted-qwen35-2b/summary.md`<br>`benchmarks/2026-12-20-look-once-prompted-qwen35-2b/trajectories.jsonl`<br>`benchmarks/README.md` | 5/5 pass (pytest) | done |
+| 2026-12-20 | [W015](work/W015-leaderless-agree-by-message-wrapper-and-.md) Leaderless agree-by-message wrapper and tool-call scoring | Claude (SDMAS session) | T013 | `agree.py`<br>`tests/test_agree.py`<br>`tests/__init__.py` | 5/5 pass (pytest) | done |
 
 ## Verification and approval log
 
@@ -258,6 +272,8 @@ graph TD
 | 2026-12-20 | D014 | by Claude (SDMAS session): Fits D004 (pinned RoboTalk untouched, separate env) and D013 (the run that found the 0.27.1 failure). (against D004@478e9f, D013@32b6e0) |
 | 2026-12-20 | D015 | approved by Samuel: "try adapting the prompt or get it to take an action after the image and observation" |
 | 2026-12-20 | D015 | by Claude (SDMAS session): Fits D013 (same tasks, sealed test set) and D014 (same server). Pinned RoboTalk untouched. (against D013@32b6e0, D014@35d428) |
+| 2026-12-20 | D016 | approved by Samuel: "in our set up there is no leader and follower, so it must be in the prompt that they have to communicate to agree, also test pass the handshake can the model do tool call properly" |
+| 2026-12-20 | D016 | by Claude (SDMAS session): Fits D005 (no coordinator, no mandatory opening) and D015 (look-once kept). (against D005@bdd9bd, D015@ff0a16) |
 | 2026-12-20 | T001 | by Codex: Checked D005 scope and D004 prerequisite. Tests cover both modes and resource exclusion. (against D005@bdd9bd) |
 | 2026-12-20 | T001 | by Codex: Verified native symbolic replay W001 and D005. Implement only a local profile adapter, no changes to native simulator. (against D005@bdd9bd) |
 | 2026-12-20 | T001 | claimed by Codex |
@@ -287,6 +303,8 @@ graph TD
 | 2026-12-20 | T012 | by Claude (SDMAS session): Each D015 rule has a test: prompt rule, no look after pictures, 3-picture cap. (against T011@87ad1d, D015@ff0a16) |
 | 2026-12-20 | T012 | by Claude (SDMAS session): T011 change is server settings only; look-once tests unaffected. (against T011@997cfa, D015@ff0a16) |
 | 2026-12-20 | T012 | claimed by Claude (SDMAS session) |
+| 2026-12-20 | T013 | by Claude (SDMAS session): One test per D016 rule plus the two scoring rules. (against T012@093753, D016@ba5d76) |
+| 2026-12-20 | T013 | claimed by Claude (SDMAS session) |
 | 2026-12-20 | W001 | by Codex: Checked D004 and T002 against the native fixture and closed-fridge counterexample. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W001 | by Codex: Extracted fixture loading for reuse. Rechecked both original replay tests. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W002 | by Codex: Reviewed T001 and W001. Verified both start orders and preserved mutual exclusion. (against W001@5c489f, T001@ba6349; tests 3/3 pass (pytest)) |
@@ -308,3 +326,4 @@ graph TD
 | 2026-12-20 | W013 | by Claude (SDMAS session): No change; upstream README edit only. (against W012@ac54b0, T012@093753; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W013 | by Claude (SDMAS session): Read adapt against D015's three rules and RoboTalk's request format (tool_schemas, image slots). Ran the five tests. (against W012@236f25, T012@d90ada; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W014 | by Claude (SDMAS session): Read both manifests and summaries; checked the README table against the analysis output. Ran the look-once tests. (against W013@ba974b, T012@093753; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W015 | by Claude (SDMAS session): Read agree.py against D016's rules; checked the rule text has no leader words. Ran the five tests and the full suite. (against W014@bec1d3, T013@2d2a19; tests 5/5 pass (pytest)) |

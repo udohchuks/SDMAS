@@ -1,0 +1,26 @@
+---
+id: W015
+title: Leaderless agree-by-message wrapper and tool-call scoring
+status: done
+date: 2026-12-20
+agent: Claude (SDMAS session)
+closes: [T013]
+files: ["agree.py", "tests/test_agree.py", "tests/__init__.py"]
+depends_on: [W014]
+verified: {"W014": "bec1d36895", "T013": "2d2a19ffb8"}
+test_result: "5/5 pass (pytest)"
+tested_fp: "9c899b10a7"
+---
+
+## Work
+`agree.adapt` applies look_once and adds the agree-by-message rule, which names no leader or phase. `agree.tool_quality` counts replies, valid tool calls, physical actions proposed and accepted per tool, and the top physical rejection causes. `tests/__init__.py` lets the new tests reuse the look-once fixtures.
+
+## How it closes the tasks
+T013: all five tests pass; the full suite passes (68).
+
+## Open issues
+The live leaderless run is stored as its own benchmark run.
+
+## Verification log
+
+- 2026-12-20 by Claude (SDMAS session): Read agree.py against D016's rules; checked the rule text has no leader words. Ran the five tests and the full suite. (against W014@bec1d3, T013@2d2a19; tests 5/5 pass (pytest))
