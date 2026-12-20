@@ -1,0 +1,5 @@
+#!/bin/sh
+# Decision-traced development: no commit may break a live decision or the graph's integrity.
+python decisions/check.py || { echo "Commit blocked: fix the FAIL lines above first."; exit 1; }
+git add decisions/GRAPH.md
+python -m unittest discover -s decisions/tests -q || { echo "Commit blocked: graph integrity tests failed."; exit 1; }

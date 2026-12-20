@@ -1,0 +1,29 @@
+name: decision-graph
+on: [push, pull_request]
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Graph integrity tests
+        run: python -m unittest discover -s decisions/tests -v
+      - name: Code obeys live decisions
+        run: python decisions/check.py --no-write
+      - name: Every code commit cites an approved decision and a work record
+        run: |
+          base="${{ github.event.pull_request.base.sha || github.event.before }}"
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then exit 0; fi
+          fail=0
+          for c in $(git rev-list --no-merges "$base..HEAD"); do
+            code=$(git diff-tree --no-commit-id --name-only -r "$c" | grep -v '^decisions/' | grep -v '^\.githooks/' | grep -v '^\.github/' | grep -vi '\.md$' || true)
+            [ -z "$code" ] && continue
+            msg=$(git log -1 --format=%B "$c")
+            echo "$msg" | grep -qE '\bD[0-9]{3}\b' || { echo "Commit $c changes code but cites no decision"; fail=1; }
+            echo "$msg" | grep -qE '\bW[0-9]{3}\b' || { echo "Commit $c changes code but cites no work record"; fail=1; }
+          done
+          exit $fail
