@@ -14,6 +14,8 @@ jobs:
         run: |
           pip install pytest
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+      - name: Project setup (optional .github/ci-setup.sh)
+        run: if [ -f .github/ci-setup.sh ]; then bash .github/ci-setup.sh; fi
       - name: Graph is sound, approved and not stale
         run: python decisions/check.py --no-write
       - name: Every closed task's tests pass
