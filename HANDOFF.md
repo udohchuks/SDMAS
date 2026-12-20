@@ -53,6 +53,6 @@ Pod `sdmas-robotalk` stops itself. Do not touch it. Samuel trusts the email on i
 - Runs live in `benchmarks/`; see `benchmarks/README.md`.
 - Oracle replay 12/12. Untrained Qwen3.5-2B baseline 0/36 on 5 train + 1 dev task. Test tasks stay sealed.
 - Pod 3x6bv382wh05j2 (A40) is stopped (EXITED). It ran about 24 minutes, about $0.24. Its setup is lost on terminate.
-- vLLM 0.27.1 cannot start Qwen3.5-2B; use vLLM 0.35.0 with `--tool-call-parser qwen3_coder --reasoning-parser qwen3`.
+- vLLM 0.27.1 cannot start Qwen3.5-2B. D014 pins vLLM 0.35.0: run `python serve.py` for the pod install lines and serve command.
 - Pods need `apt-get install libegl1 libgl1` and `MUJOCO_GL=egl`.
 - A zero baseline gives RL no signal: training must start with SFT. Training is still not approved.
