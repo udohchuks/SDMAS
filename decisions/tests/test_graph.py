@@ -414,6 +414,10 @@ class CommitGate(TempGraph):
     def test_docs_only_needs_no_id(self):
         self.assertEqual(self.gate("Edit notes", ["README.md", "decisions/D003-c.md"]), [])
 
+    def test_graph_tooling_needs_no_id(self):
+        self.assertEqual(self.gate("Tooling", [".gitattributes", ".githooks/pre-commit",
+                                               ".github/workflows/decision-graph.yml"]), [])
+
     def test_merge_commit_passes(self):
         self.assertEqual(self.gate("Merge branch 'x'", ["src/a.py"]), [])
 

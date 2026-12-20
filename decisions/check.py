@@ -52,7 +52,7 @@ WORK_STATUS = {"done", "reverted"}
 VOLATILE = {"status", "approval", "approved_fp", "verified", "date"}
 LIST_KEYS = ("depends_on", "implements", "supersedes", "scope", "forbid", "require")
 ID_RX = re.compile(r"\b[DW]\d{3}\b")
-FREE_PREFIXES = ("decisions/", ".githooks/", ".github/")
+FREE_PREFIXES = ("decisions/", ".githooks/", ".github/", ".gitattributes")
 LOG_HEADING = "## Verification log"
 
 

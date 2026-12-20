@@ -20,7 +20,7 @@ jobs:
           if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then exit 0; fi
           fail=0
           for c in $(git rev-list --no-merges "$base..HEAD"); do
-            code=$(git diff-tree --no-commit-id --name-only -r "$c" | grep -v '^decisions/' | grep -v '^\.githooks/' | grep -v '^\.github/' | grep -vi '\.md$' || true)
+            code=$(git diff-tree --no-commit-id --name-only -r "$c" | grep -v '^decisions/' | grep -v '^\.githooks/' | grep -v '^\.github/' | grep -v '^\.gitattributes$' | grep -vi '\.md$' || true)
             [ -z "$code" ] && continue
             msg=$(git log -1 --format=%B "$c")
             echo "$msg" | grep -qE '\bD[0-9]{3}\b' || { echo "Commit $c changes code but cites no decision"; fail=1; }
