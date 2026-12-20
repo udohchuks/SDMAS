@@ -45,25 +45,45 @@ class TestPublic(unittest.TestCase):
             self.assertIn("public board", system)
             self.assertNotIn("send messages only to", system)
 
-    def test_reminder_any_recipient(self):
+    def test_no_text_injection(self):
         native.fixture()
         post = next(delivery.cases())
         before, _ = delivery.requests(post)
         original = text(before["messages"][1])
-        reader = post["args"]["to"]
-        sender = post["agent"]
-        for to in (sender, reader, None):
-            args = {"message": "I will move A."}
-            if to:
-                args["to"] = to
-            line = f"- agent={sender} tool=communicate args=" + json.dumps(args, separators=(",", ":"))
-            note = claim.reminder(original.replace("- none", line), reader)
-            self.assertIn("Your teammate says:", note)
+        reader, sender = post["args"]["to"], post["agent"]
+        line = f"- agent={sender} tool=communicate args=" + json.dumps({"message": "I will move A."}, separators=(",", ":"))
+        f = feature(0)
+        f["agent_id"] = reader
+        f["messages"][1]["content"] = [{"type": "text", "text": original.replace("- none", line)}]
+        out = text(claim.adapt(f)["messages"][1])
+        self.assertNotIn("Your teammate says:", out)
+        self.assertNotIn("use communicate now", out)
+
+    def test_history_has_no_recipient(self):
+        native.fixture()
+        post = next(delivery.cases())
+        before, _ = delivery.requests(post)
+        original = text(before["messages"][1])
+        history = ('- agent=agent_0 tool=communicate args={"to":"agent_1","message":"I will move A."}\n'
+                   '- agent=agent_1 tool=communicate args={"message":"I will move B.","to":"agent_0","releases":"x"}\n'
+                   '- agent=agent_0 tool=navigate_to_fixture args={"fixture_id":"to"}')
+        f = feature(0)
+        f["agent_id"] = "agent_1"
+        f["messages"][1]["content"] = [{"type": "text", "text": original.replace("- none", history)}]
+        out = text(claim.adapt(f)["messages"][1])
+        self.assertNotIn('"to"', out.replace('"fixture_id":"to"', ""))
+        self.assertIn('args={"message":"I will move A."}', out)
+        self.assertIn('args={"message":"I will move B.","releases":"x"}', out)
+        self.assertIn('"fixture_id":"to"', out)
 
     def test_other_tools_unchanged(self):
         for reply in (call("pick_up_object", {"object_id": "a", "source_id": "b"}),
                       "no tool call here", "<tool_call>\nnot json\n</tool_call>"):
             self.assertEqual(claim.broadcast(reply, "agent_0"), reply)
+        comm = call("communicate", {"message": "hi"})
+        self.assertEqual(claim.broadcast(comm, None), comm)
+        bad = "<tool_call>\n" + json.dumps({"name": "communicate", "arguments": "hi"}) + "\n</tool_call>"
+        self.assertEqual(claim.broadcast(bad, "agent_0"), bad)
 
 
 if __name__ == "__main__":

@@ -6,15 +6,17 @@ between the two robots. A claim is an intention, never a resource lock.
 # D018 T018 W018
 import copy
 import json
+import re
 import sys
 from unittest.mock import patch
 
+import liveboard
 import look_once
 
 MODE = "unguided"
 # D018 T020 W021
 RULE = """Work together. You succeed only when the whole team finishes the shared task.
-Read your teammate's messages before choosing a tool. In their message, 'I' means your teammate.
+Posts go on a shared board. Your prompt shows how many teammate posts you have not read. Call read_messages to read them before choosing a tool. In a teammate's post, 'I' means your teammate.
 If they claim an object, leave it to them. Choose a different remaining object or help with a prerequisite.
 Example: if the goal needs A and B and your teammate takes B, your job is A.
 Use communicate to announce your part starting with 'I will' with exact object and fixture IDs. Either robot can start.
@@ -23,37 +25,8 @@ Send a short update when your part is finished, your plan changes, or you are bl
 Only report confirmed results. When freeing a shared resource, include its exact ID in releases. Reserve wait_for_signal for a required release."""
 
 
-def reminder(prompt, actor):
-    """Resurface the latest incoming intent from RoboTalk's private history."""
-    goal = next((line.removeprefix("Task instruction: ") for line in prompt.splitlines()
-                 if line.startswith("Task instruction: ")), "")
-    history = prompt.partition("Previous executed symbolic action history:\n")[2]
-    other = "agent_1" if actor == "agent_0" else "agent_0"
-    prefix = f"- agent={other} tool=communicate args="
-    for line in reversed(history.splitlines()):
-        if not goal or not line.startswith(prefix):
-            continue
-        try:
-            args = json.loads(line[len(prefix):])
-        except ValueError:  # A rejected step has a trailing FAILED suffix.
-            continue
-        message = args.get("message", "").strip()
-        # D018 T021 W022: posts are public, so the stored recipient does not matter.
-        if not message.lower().startswith(("i will ", "i'll ")):
-            return ""
-        note = (f'Your teammate says: "{message}"\n'
-                "That is THEIR work. Exclude their object from your choices.\n"
-                f"Shared goal: {goal}\n"
-                f"You are {actor}. Which object is left for YOU? Use that other object ID. If there is only one object, help with a prerequisite instead.")
-        mine = f"- agent={actor} tool=communicate args="
-        claimed = any(l.startswith(mine) and "FAILED" not in l for l in history.splitlines())
-        if not claimed:
-            note += "\nYou have not announced your part yet: use communicate now, starting with 'I will'."
-        return note
-    return ""
-
-
-def adapt(feature):
+def adapt(feature, board_text=None, offer_read=False):
+    """Prompt for one robot. board_text comes from liveboard; no teammate text is injected (D006)."""
     result = look_once.adapt(feature)
     actor = feature.get("agent_id")
     if actor in ("agent_0", "agent_1"):
@@ -61,16 +34,36 @@ def adapt(feature):
         look_once._add_text(result["messages"][0],
                             f"You are {actor}. Your teammate is {partner}. "
                             "Your messages go to a public board that every robot reads.")
-        user = next(m for m in reversed(result["messages"]) if m["role"] == "user")
-        content = user["content"]
-        prompt = content if isinstance(content, str) else "\n".join(
-            item["text"] for item in content if item["type"] == "text")
-        note = reminder(prompt, actor)
-        if note:
-            look_once._add_text(user, note)
     look_once._add_text(result["messages"][0], RULE)
     result["tool_schemas"] = public_schemas(result.get("tool_schemas", []))
+    for message in result["messages"]:
+        hide_recipients(message)
+    if board_text:
+        user = next(m for m in reversed(result["messages"]) if m["role"] == "user")
+        look_once._add_text(user, board_text)
+    if offer_read:
+        # D006 T022 W023: optional, free read of the shared board.
+        result["tool_schemas"] = [*result["tool_schemas"], liveboard.READ_TOOL]
     return result
+
+
+# D018 T021 W022: RoboTalk stores a recipient; the model must never see one.
+_RECIPIENT = re.compile(r'"to":\s*"[^"]*",\s*|,\s*"to":\s*"[^"]*"|"to":\s*"[^"]*"')
+
+
+def _strip(text):
+    return "\n".join(_RECIPIENT.sub("", line) if "tool=communicate" in line else line
+                     for line in text.split("\n"))
+
+
+def hide_recipients(message):
+    content = message.get("content")
+    if isinstance(content, str):
+        message["content"] = _strip(content)
+    elif isinstance(content, list):
+        for item in content:
+            if item.get("type") == "text":
+                item["text"] = _strip(item["text"])
 
 
 # D018 T021 W022
@@ -104,9 +97,11 @@ def broadcast(reply, actor, agents=("agent_0", "agent_1")):
         payload = json.loads(body)
     except ValueError:
         return reply
-    if not isinstance(payload, dict) or payload.get("name") != "communicate":
+    if not isinstance(payload, dict) or payload.get("name") != "communicate" or actor not in agents:
         return reply
     others = [a for a in agents if a != actor]
+    if not isinstance(payload.get("arguments") or {}, dict):
+        return reply
     args = dict(payload.get("arguments") or {})
     args["to"] = others[0]  # RoboTalk delivers to one ID; two robots make that everyone else.
     payload["arguments"] = args
@@ -121,15 +116,32 @@ def arguments(args):
 
 def main():
     from robotalk.evaluation import live_sim_eval as live
+    from robotalk.tasks.shared import scheduling  # live_sim_eval imports it per episode
 
     generate = live.VllmPolicy.generate
+    board = liveboard.LiveBoard()
 
-    def with_claim(self, feature):
-        return broadcast(generate(self, adapt(feature)), feature.get("agent_id"))
+    # D006 T022 W023: every live turn goes through the shared board.
+    def with_board(self, feature):
+        actor = feature.get("agent_id")
+        reply = board.turn(actor, lambda text, offer: generate(self, adapt(feature, text, offer)))
+        return broadcast(reply, actor)
 
     argv = [sys.argv[0], *arguments(sys.argv[1:])]
-    with patch.object(live.VllmPolicy, "generate", with_claim), patch.object(sys, "argv", argv):
-        live.main()
+    with patch.object(live.VllmPolicy, "generate", with_board), \
+            patch.object(scheduling, "ConcurrentScheduler", liveboard.ticking(scheduling.ConcurrentScheduler, board)), \
+            patch.object(live.AgentRuntime, "deliver", liveboard.private_deliver(live.AgentRuntime.deliver)), \
+            patch.object(sys, "argv", argv):
+        try:
+            live.main()
+        finally:
+            out = next((a.split("=", 1)[1] for a in argv if a.startswith("--output-dir=")), None)
+            if out is None and "--output-dir" in argv:
+                out = argv[argv.index("--output-dir") + 1]
+            if out:
+                from pathlib import Path
+                Path(out).mkdir(parents=True, exist_ok=True)
+                (Path(out) / "board_log.json").write_text(json.dumps(board.episodes, indent=1), encoding="utf8")
 
 
 if __name__ == "__main__":

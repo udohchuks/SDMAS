@@ -7,7 +7,7 @@ agent: Codex
 closes: [T019]
 files: ["delivery.py", "tests/test_delivery.py", "benchmarks/claim-delivery-cycles.json"]
 depends_on: [W005, W018]
-verified: {"W005": "a053cde8ee", "W018": "7588f637be", "T019": "bbdb68b429"}
+verified: {"W005": "a053cde8ee", "W018": "52c92ea48f", "T019": "bbdb68b429"}
 test_result: "4/4 pass (pytest)"
 tested_fp: "3e671f3eb4"
 ---
@@ -28,3 +28,5 @@ No acknowledgement is required. Both agents initiated in the paired benchmark bu
 - 2026-12-20 by Codex: Reviewed T020 and upstream records. Checked the shared goal, both identities, next-turn action and latest claim reminder. (against W005@a053cd, W018@2f35b3, T019@bbdb68; tests 4/4 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): Re-checked after W018 re-verification; delivery.py and its diagnostic are unchanged. (against W005@a053cd, W018@e2210a, T019@bbdb68; tests 4/4 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): delivery.py unchanged; its requests now see the public schema through claim.adapt. (against W005@a053cd, W018@7588f6, T019@bbdb68; tests 4/4 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): claim.py gained hide_recipients and safer broadcast (T021); this record's behaviour is unchanged. (against W005@a053cd, W018@b262f3, T019@bbdb68; tests 4/4 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): claim.py now wires liveboard and has no reminder (T022, D006 rules out injected text). This record's own behaviour is otherwise unchanged. (against W005@a053cd, W018@52c92e, T019@bbdb68; tests 4/4 pass (pytest))

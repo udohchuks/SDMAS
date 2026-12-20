@@ -31,19 +31,11 @@ class TestTeamPrompt(unittest.TestCase):
             _, f = delivery.requests(post)
             self.assertIn("You are " + post["args"]["to"], text(f["messages"][0]))
 
-    def test_latest_claim(self):
+    def test_no_claim_injection(self):
         native.fixture()
         post = next(delivery.cases())
         before, after = delivery.requests(post)
-        self.assertNotIn("Your teammate says:", text(before["messages"][1]))
-        self.assertIn("Your teammate says:", text(after["messages"][1]))
-        self.assertIn("use communicate now", text(after["messages"][1]))
-        prior = text(after["messages"][1]).replace("Previous executed symbolic action history:",
-            'Previous executed symbolic action history:\n- agent=agent_1 tool=communicate args={"to":"agent_0","message":"I will move B."}')
-        self.assertNotIn("use communicate now", claim.reminder(prior, "agent_1"))
-        original = text(before["messages"][1])
-        prefix = '- agent=agent_0 tool=communicate args='
-        line = prefix + '{"to":"agent_1","message":"I will move A."}'
-        for history in (line + ' FAILED: invalid', line.replace('agent_0', 'agent_1'),
-                        line + '\n' + prefix + '{"message":"Finished moving A."}'):
-            self.assertFalse(claim.reminder(original.replace('- none', history), 'agent_1'))
+        for f in (before, after):
+            self.assertNotIn("Your teammate says:", text(f["messages"][1]))
+            self.assertNotIn("use communicate now", text(f["messages"][1]))
+        self.assertFalse(hasattr(claim, "reminder"))

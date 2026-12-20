@@ -48,6 +48,7 @@ graph TD
   T019["T019: Verify both opening speakers and recipient prompt visibility"]:::task
   T020["T020: Clarify teammate roles and useful progress messages"]:::task
   T021["T021: Make every message public: no recipient field, broadcast to all robots"]:::task
+  T022["T022: Wire board.py into live runs"]:::task
   W001["W001: Verify native symbolic replay"]:::work
   W002["W002: Leaderless symbolic mode"]:::work
   W003["W003: Progress verifier and handoff credit"]:::work
@@ -70,6 +71,7 @@ graph TD
   W020["W020: Check bidirectional claims and recipient choices"]:::work
   W021["W021: Make teammate claims visible at tool selection"]:::work
   W022["W022: Public message board: hide the recipient and broadcast every post"]:::work
+  W023["W023: Live runs use board.py: count-only prompts, optional free reads"]:::work
   D001 --> D002
   D004 --> D005
   D005 --> D006
@@ -145,6 +147,10 @@ graph TD
   D018 == implements ==> T020
   T020 --> T021
   D018 == implements ==> T021
+  T004 --> T022
+  T021 --> T022
+  D006 == implements ==> T022
+  D018 == implements ==> T022
   T002 == closed by ==> W001
   W001 --> W002
   T001 == closed by ==> W002
@@ -189,6 +195,9 @@ graph TD
   T020 == closed by ==> W021
   W021 --> W022
   T021 == closed by ==> W022
+  W004 --> W023
+  W022 --> W023
+  T022 == closed by ==> W023
   classDef acc fill:#d4f4dd,stroke:#2a7;
   classDef prop fill:#fff4cc,stroke:#c90;
   classDef task fill:#eadcff,stroke:#73c;
@@ -241,6 +250,7 @@ graph TD
 | [T019](tasks/T019-verify-both-opening-speakers-and-recipie.md) | task | Verify both opening speakers and recipient prompt visibility | active | T005, T018, D005, D008, D018 | ok |
 | [T020](tasks/T020-clarify-teammate-roles-and-useful-progre.md) | task | Clarify teammate roles and useful progress messages | active | T018, T019, D018 | ok |
 | [T021](tasks/T021-make-every-message-public-no-recipient-f.md) | task | Make every message public: no recipient field, broadcast to all robots | active | T020, D018 | ok |
+| [T022](tasks/T022-wire-board-py-into-live-runs.md) | task | Wire board.py into live runs | active | T004, T021, D006, D018 | ok |
 | [W001](work/W001-verify-native-symbolic-replay.md) | work | Verify native symbolic replay | done | T002 | ok |
 | [W002](work/W002-leaderless-symbolic-mode.md) | work | Leaderless symbolic mode | done | W001, T001 | ok |
 | [W003](work/W003-progress-verifier-and-handoff-credit.md) | work | Progress verifier and handoff credit | done | W001, T003 | ok |
@@ -263,6 +273,7 @@ graph TD
 | [W020](work/W020-check-bidirectional-claims-and-recipient.md) | work | Check bidirectional claims and recipient choices | done | W005, W018, T019 | ok |
 | [W021](work/W021-make-teammate-claims-visible-at-tool-sel.md) | work | Make teammate claims visible at tool selection | done | W020, T020 | ok |
 | [W022](work/W022-public-message-board-hide-the-recipient-.md) | work | Public message board: hide the recipient and broadcast every post | done | W021, T021 | ok |
+| [W023](work/W023-live-runs-use-board-py-count-only-prompt.md) | work | Live runs use board.py: count-only prompts, optional free reads | done | W004, W022, T022 | ok |
 
 ## Tasks
 
@@ -287,8 +298,9 @@ graph TD
 | [T017](tasks/T017-rebuild-pinned-environments-on-mounted-s.md) Rebuild pinned environments on mounted storage and validate reuse | D017 | `tests/test_persistent.py::TestPersistent::test_mount_guard`<br>`tests/test_persistent.py::TestPersistent::test_fresh`<br>`tests/test_persistent.py::TestPersistent::test_reuse`<br>`tests/test_persistent.py::TestPersistent::test_partial`<br>`tests/test_persistent.py::TestPersistent::test_health` | Codex | open | active |
 | [T018](tasks/T018-run-nonblocking-claims-in-a-separate-liv.md) Run nonblocking claims in a separate live prompt mode | D018 | `tests/test_claim.py::TestClaim::test_claim_rule`<br>`tests/test_claim.py::TestClaim::test_mode`<br>`tests/test_claim.py::TestClaim::test_no_reply`<br>`tests/test_claim.py::TestClaim::test_contention` | Codex | W018 | active |
 | [T019](tasks/T019-verify-both-opening-speakers-and-recipie.md) Verify both opening speakers and recipient prompt visibility | D005, D008, D018 | `tests/test_delivery.py::TestDelivery::test_both_speakers`<br>`tests/test_delivery.py::TestDelivery::test_visibility`<br>`tests/test_delivery.py::TestDelivery::test_training_mask`<br>`tests/test_delivery.py::TestDelivery::test_simultaneous` | Codex | W020 | active |
-| [T020](tasks/T020-clarify-teammate-roles-and-useful-progre.md) Clarify teammate roles and useful progress messages | D018 | `tests/test_team_prompt.py::TestTeamPrompt::test_identity`<br>`tests/test_team_prompt.py::TestTeamPrompt::test_updates`<br>`tests/test_team_prompt.py::TestTeamPrompt::test_complement`<br>`tests/test_team_prompt.py::TestTeamPrompt::test_probe_identity`<br>`tests/test_team_prompt.py::TestTeamPrompt::test_latest_claim` | Codex | W021 | active |
-| [T021](tasks/T021-make-every-message-public-no-recipient-f.md) Make every message public: no recipient field, broadcast to all robots | D018 | `tests/test_public.py::TestPublic::test_schema_has_no_recipient`<br>`tests/test_public.py::TestPublic::test_broadcast_fills_partner`<br>`tests/test_public.py::TestPublic::test_prompt_says_public`<br>`tests/test_public.py::TestPublic::test_reminder_any_recipient`<br>`tests/test_public.py::TestPublic::test_other_tools_unchanged` | unclaimed | W022 | active |
+| [T020](tasks/T020-clarify-teammate-roles-and-useful-progre.md) Clarify teammate roles and useful progress messages | D018 | `tests/test_team_prompt.py::TestTeamPrompt::test_identity`<br>`tests/test_team_prompt.py::TestTeamPrompt::test_updates`<br>`tests/test_team_prompt.py::TestTeamPrompt::test_complement`<br>`tests/test_team_prompt.py::TestTeamPrompt::test_probe_identity`<br>`tests/test_team_prompt.py::TestTeamPrompt::test_no_claim_injection` | Codex | W021 | active |
+| [T021](tasks/T021-make-every-message-public-no-recipient-f.md) Make every message public: no recipient field, broadcast to all robots | D018 | `tests/test_public.py::TestPublic::test_schema_has_no_recipient`<br>`tests/test_public.py::TestPublic::test_broadcast_fills_partner`<br>`tests/test_public.py::TestPublic::test_prompt_says_public`<br>`tests/test_public.py::TestPublic::test_no_text_injection`<br>`tests/test_public.py::TestPublic::test_history_has_no_recipient`<br>`tests/test_public.py::TestPublic::test_other_tools_unchanged` | unclaimed | W022 | active |
+| [T022](tasks/T022-wire-board-py-into-live-runs.md) Wire board.py into live runs | D006, D018 | `tests/test_liveboard.py::TestLiveBoard::test_post_visible_next_cycle`<br>`tests/test_liveboard.py::TestLiveBoard::test_prompt_shows_count_not_text`<br>`tests/test_liveboard.py::TestLiveBoard::test_read_is_free_and_once`<br>`tests/test_liveboard.py::TestLiveBoard::test_read_posts_stay_in_prompt`<br>`tests/test_liveboard.py::TestLiveBoard::test_no_native_text_delivery`<br>`tests/test_liveboard.py::TestLiveBoard::test_release_kept`<br>`tests/test_liveboard.py::TestLiveBoard::test_turn_flow` | unclaimed | W023 | active |
 
 ## Work history
 
@@ -315,7 +327,8 @@ graph TD
 | 2026-12-20 | [W019](work/W019-archive-two-paired-leaderless-prompt-run.md) Archive two paired leaderless prompt runs | Codex | T016 | `tests/test_paired_runs.py`<br>`benchmarks/2026-12-20-leaderless-agree/manifest.json`<br>`benchmarks/2026-12-20-leaderless-agree/scores.json`<br>`benchmarks/2026-12-20-leaderless-agree/summary.md`<br>`benchmarks/2026-12-20-leaderless-agree/trajectories.jsonl`<br>`benchmarks/2026-12-20-leaderless-look/manifest.json`<br>`benchmarks/2026-12-20-leaderless-look/scores.json`<br>`benchmarks/2026-12-20-leaderless-look/summary.md`<br>`benchmarks/2026-12-20-leaderless-look/trajectories.jsonl` | 3/3 pass (pytest) | done |
 | 2026-12-20 | [W020](work/W020-check-bidirectional-claims-and-recipient.md) Check bidirectional claims and recipient choices | Codex | T019 | `delivery.py`<br>`tests/test_delivery.py`<br>`benchmarks/claim-delivery-cycles.json` | 4/4 pass (pytest) | done |
 | 2026-12-20 | [W021](work/W021-make-teammate-claims-visible-at-tool-sel.md) Make teammate claims visible at tool selection | Codex | T020 | `claim.py`<br>`delivery.py`<br>`tests/test_team_prompt.py`<br>`benchmarks/claim-nudge-probe.json` | 5/5 pass (pytest) | done |
-| 2026-12-20 | [W022](work/W022-public-message-board-hide-the-recipient-.md) Public message board: hide the recipient and broadcast every post | Claude (SDMAS session) | T021 | `claim.py`<br>`tests/test_public.py`<br>`benchmarks/public-board-probe.json` | 5/5 pass (pytest) | done |
+| 2026-12-20 | [W022](work/W022-public-message-board-hide-the-recipient-.md) Public message board: hide the recipient and broadcast every post | Claude (SDMAS session) | T021 | `claim.py`<br>`tests/test_public.py`<br>`benchmarks/public-board-probe.json` | 6/6 pass (pytest) | done |
+| 2026-12-20 | [W023](work/W023-live-runs-use-board-py-count-only-prompt.md) Live runs use board.py: count-only prompts, optional free reads | Claude (SDMAS session) | T022 | `liveboard.py`<br>`claim.py`<br>`tests/test_liveboard.py`<br>`tests/test_public.py`<br>`tests/test_team_prompt.py`<br>`benchmarks/2026-12-20-board-smoke/board_log.json`<br>`benchmarks/2026-12-20-board-smoke/live_sim_metrics.json` | 7/7 pass (pytest) | done |
 
 ## Verification and approval log
 
@@ -428,7 +441,11 @@ graph TD
 | 2026-12-20 | T020 | by Codex: Added coverage of latest incoming intent before incorporating the successful reminder wording. (against T018@9ad085, T019@bbdb68, D018@255a3f) |
 | 2026-12-20 | T020 | by Codex: Reviewed D018, T018 and T019. Only clarify the prompt and pass the same agent ID in the diagnostic. No forced opening. (against T018@9ad085, T019@bbdb68, D018@255a3f) |
 | 2026-12-20 | T020 | claimed by Codex |
+| 2026-12-20 | T021 | by Claude (SDMAS session): Added test_history_has_no_recipient after a review found the history still showed to. (against T020@d57379, D018@255a3f) |
+| 2026-12-20 | T021 | by Claude (SDMAS session): Re-read after T020's test rename; tests unchanged in intent except no reminder. (against T020@9eac42, D018@255a3f) |
 | 2026-12-20 | T021 | by Claude (SDMAS session): Read D018 and T020. Samuel's 21:05 message makes every post public; tests named before code. (against T020@d57379, D018@255a3f) |
+| 2026-12-20 | T022 | by Claude (SDMAS session): Added the unread-only read offer to test_read_is_free_and_once. (against T004@091e3b, T021@80bbff, D006@fa1987, D018@255a3f) |
+| 2026-12-20 | T022 | by Claude (SDMAS session): Read D006, D018, T004 and T021. D006 rules out automatic text injection, so the claim reminder goes. Tests named before code. (against T004@091e3b, T021@00b0bc, D006@fa1987, D018@255a3f) |
 | 2026-12-20 | W001 | by Codex: Checked D004 and T002 against the native fixture and closed-fridge counterexample. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W001 | by Codex: Extracted fixture loading for reuse. Rechecked both original replay tests. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W002 | by Codex: Reviewed T001 and W001. Verified both start orders and preserved mutual exclusion. (against W001@5c489f, T001@ba6349; tests 3/3 pass (pytest)) |
@@ -462,20 +479,29 @@ graph TD
 | 2026-12-20 | W016 | by Codex: Reviewed upstream records for T015. Rechecked W016 after sharing the original replay across handoff and milestone verification. Prefix and counterfactual replays remain independent. (against W003@820495, W005@a053cd, T014@90f7e4; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W017 | by Codex: Reviewed upstream records for T015. Rechecked W017 after sharing the original replay across handoff and milestone verification. Prefix and counterfactual replays remain independent. (against W016@f4a005, T015@f98f6a; tests 3/3 pass (pytest)) |
 | 2026-12-20 | W018 | by Claude (SDMAS session): claim.py changed under T020 (rule wording, reminder, nudge). W018's smoke benchmark refers to the earlier prompt, as W021 records. Nonblocking behaviour and the unguided profile are unchanged; test_claim passes. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W018 | by Claude (SDMAS session): claim.py gained hide_recipients and safer broadcast (T021); this record's behaviour is unchanged. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W018 | by Claude (SDMAS session): claim.py gained public_schemas and broadcast (T021). The claim-and-go rule and nonblocking flow are unchanged. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W018 | by Claude (SDMAS session): claim.py now wires liveboard and has no reminder (T022, D006 rules out injected text). This record's own behaviour is otherwise unchanged. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W018 | by Codex: Added the D018 live smoke evidence and checked its two episodes against the recorded tool calls. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W018 | by Codex: Read W002, W015 and T018. Replayed an announcement followed directly by fridge opening and checked conflicting actions. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W018 | by Codex: Reviewed T020 and upstream records. Checked the shared goal, both identities, next-turn action and latest claim reminder. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W018 | by Codex: Reviewed W002, W015 and T018. The revised prompt keeps the nonblocking profile and resource checks. Smoke results describe the earlier wording. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W019 | by Codex: Read T016, W010 and W015. Matched all 36 scene-pass keys and recomputed both tool reports. (against W010@b9088a, W015@66ae47, T016@037c46; tests 3/3 pass (pytest)) |
 | 2026-12-20 | W020 | by Claude (SDMAS session): Re-checked after W018 re-verification; delivery.py and its diagnostic are unchanged. (against W005@a053cd, W018@e2210a, T019@bbdb68; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W020 | by Claude (SDMAS session): claim.py gained hide_recipients and safer broadcast (T021); this record's behaviour is unchanged. (against W005@a053cd, W018@b262f3, T019@bbdb68; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W020 | by Claude (SDMAS session): claim.py now wires liveboard and has no reminder (T022, D006 rules out injected text). This record's own behaviour is otherwise unchanged. (against W005@a053cd, W018@52c92e, T019@bbdb68; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W020 | by Claude (SDMAS session): delivery.py unchanged; its requests now see the public schema through claim.adapt. (against W005@a053cd, W018@7588f6, T019@bbdb68; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W020 | by Codex: Read T019, W005 and W018, checked the native request before and after delivery and ran the four cases on Qwen. (against W005@a053cd, W018@1c89fb, T019@bbdb68; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W020 | by Codex: Reviewed T020 and upstream records. Checked the shared goal, both identities, next-turn action and latest claim reminder. (against W005@a053cd, W018@2f35b3, T019@bbdb68; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W020 | by Codex: Reviewed W005, W018 and T019. The probe now passes agent_id like live evaluation. Original findings describe the previous prompt. (against W005@a053cd, W018@ff83ae, T019@bbdb68; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W021 | by Claude (SDMAS session): Added the nudge probe result file and its summary. Read the stored replies against the four delivery cases. (against W020@db4b3f, T020@d57379; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W021 | by Claude (SDMAS session): Continued Codex's T020 work: added the 'use communicate now' nudge when the acting robot has no unfailed claim of its own, as test_latest_claim expects. The nudge never blocks an action (D018). (against W020@db4b3f, T020@d57379; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W021 | by Claude (SDMAS session): claim.py gained hide_recipients and safer broadcast (T021); this record's behaviour is unchanged. (against W020@5edc53, T020@d57379; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W021 | by Claude (SDMAS session): claim.py now wires liveboard and has no reminder (T022, D006 rules out injected text). This record's own behaviour is otherwise unchanged. (against W020@bc43e4, T020@9eac42; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W021 | by Claude (SDMAS session): test_identity now expects 'Your teammate is' instead of 'send messages only to', per Samuel's public-message rule. The nudge is unchanged. (against W020@5fcb7a, T020@d57379; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W021 | by Codex: Reviewed T020 and upstream records. Checked the shared goal, both identities, next-turn action and latest claim reminder. (against W020@bc8fc0, T020@d57379; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W022 | by Claude (SDMAS session): Added the live public-board probe and its summary. Checked each stored reply: no 'to' from the model, delivered to the claimer. (against W021@ca5168, T021@66860d; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W022 | by Claude (SDMAS session): Public schema, broadcast and hidden recipients unchanged; test_no_text_injection replaces the reminder test. (against W021@afe56e, T021@80bbff; tests 6/6 pass (pytest)) |
 | 2026-12-20 | W022 | by Claude (SDMAS session): Read claim.py against T021 and ran the five public-message tests. (against W021@ca5168, T021@66860d; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W022 | by Claude (SDMAS session): Read hide_recipients and the broadcast guards against T021; 6 public tests pass. (against W021@269557, T021@00b0bc; tests 6/6 pass (pytest)) |
+| 2026-12-20 | W023 | by Claude (SDMAS session): Read liveboard.py and claim.py against D006 and T022; ran the 7 board tests and checked the live board log on the pod. (against W004@c61ea5, W022@27e0b1, T022@3cbc53; tests 7/7 pass (pytest)) |

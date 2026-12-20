@@ -7,9 +7,9 @@ agent: Claude (SDMAS session)
 closes: [T021]
 files: ["claim.py", "tests/test_public.py", "benchmarks/public-board-probe.json"]
 depends_on: [W021]
-verified: {"W021": "ca516851c4", "T021": "66860d6872"}
-test_result: "5/5 pass (pytest)"
-tested_fp: "d8989fc705"
+verified: {"W021": "afe56ec393", "T021": "80bbff2bd0"}
+test_result: "6/6 pass (pytest)"
+tested_fp: "3c0cacd25e"
 ---
 
 ## Work
@@ -21,9 +21,11 @@ tests/test_public.py checks the schema, the broadcast for no, self, partner and 
 Live check (benchmarks/public-board-probe.json, Qwen3.5-2B, temperature zero): with no extra hint, 4 of 4 readers announced the unclaimed cube, the model sent no `to`, and every post went to the partner. Before this change, 3 of 4 posts named the sender and were never delivered.
 
 ## Open issues
-RoboTalk's history lines still print the filled-in `to`. Broadcast covers two robots; a larger team needs RoboTalk delivery to every agent.
+hide_recipients() strips `to` from communicate lines in the history the model reads, so the model never sees a recipient. RoboTalk still stores and validates `to` internally. Broadcast covers two robots; a larger team needs RoboTalk delivery to every agent.
 
 ## Verification log
 
 - 2026-12-20 by Claude (SDMAS session): Read claim.py against T021 and ran the five public-message tests. (against W021@ca5168, T021@66860d; tests 5/5 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): Added the live public-board probe and its summary. Checked each stored reply: no 'to' from the model, delivered to the claimer. (against W021@ca5168, T021@66860d; tests 5/5 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): Read hide_recipients and the broadcast guards against T021; 6 public tests pass. (against W021@269557, T021@00b0bc; tests 6/6 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): Public schema, broadcast and hidden recipients unchanged; test_no_text_injection replaces the reminder test. (against W021@afe56e, T021@80bbff; tests 6/6 pass (pytest))

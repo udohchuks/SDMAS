@@ -5,7 +5,7 @@ status: active
 date: 2026-12-20
 implements: [D018]
 depends_on: [T018, T019]
-tests: ["tests/test_team_prompt.py::TestTeamPrompt::test_identity", "tests/test_team_prompt.py::TestTeamPrompt::test_updates", "tests/test_team_prompt.py::TestTeamPrompt::test_complement", "tests/test_team_prompt.py::TestTeamPrompt::test_probe_identity", "tests/test_team_prompt.py::TestTeamPrompt::test_latest_claim"]
+tests: ["tests/test_team_prompt.py::TestTeamPrompt::test_identity", "tests/test_team_prompt.py::TestTeamPrompt::test_updates", "tests/test_team_prompt.py::TestTeamPrompt::test_complement", "tests/test_team_prompt.py::TestTeamPrompt::test_probe_identity", "tests/test_team_prompt.py::TestTeamPrompt::test_no_claim_injection"]
 assignee: "Codex"
 verified: {"T018": "9ad085abfb", "T019": "bbdb68b429", "D018": "255a3f7bdd"}
 ---
@@ -19,7 +19,7 @@ Clarify the shared objective, sender and recipient IDs, complementary work and f
 - test_complement checks guidance to take remaining work without acknowledgement or task-specific answers.
 - test_probe_identity checks the actual recipient in the diagnostic system prompt.
 
-- test_latest_claim checks reminder placement, failed posts, self messages and superseding updates.
+- test_no_claim_injection checks that no teammate claim or nudge is injected into the prompt (D006 rules out automatic text injection; T022 removed the reminder).
 
 ## Done when
 The listed tests exist and pass, and a work record closes this task.
