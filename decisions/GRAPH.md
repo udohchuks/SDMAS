@@ -20,6 +20,7 @@ graph TD
   D010["D010: Alternate supervised training and cooperative updates"]:::acc
   D011["D011: Compare prompted and trained teams on paired scenes"]:::acc
   D012["D012: Freeze a 5/1/3 task split ranked by solution length"]:::acc
+  D013["D013: Benchmark the untrained team before training"]:::prop
   T001["T001: Add a leaderless mode after native replay verification"]:::task
   T002["T002: Verify the pinned RoboTalk native environment"]:::task
   T003["T003: Trace a handoff to a verified outcome"]:::task
@@ -51,6 +52,11 @@ graph TD
   D009 --> D011
   D010 --> D011
   D004 --> D012
+  D004 --> D013
+  D005 --> D013
+  D006 --> D013
+  D011 --> D013
+  D012 --> D013
   D005 == implements ==> T001
   D004 == implements ==> T002
   D007 == implements ==> T003
@@ -99,6 +105,7 @@ graph TD
 | [D010](D010-team-update.md) | decision | Alternate supervised training and cooperative updates | accepted | D003, D009 | ok |
 | [D011](D011-evaluation.md) | decision | Compare prompted and trained teams on paired scenes | accepted | D009, D010 | ok |
 | [D012](D012-freeze-a-5-1-3-task-split-ranked-by-solu.md) | decision | Freeze a 5/1/3 task split ranked by solution length | accepted | D004 | ok |
+| [D013](D013-benchmark-the-untrained-team-before-trai.md) | decision | Benchmark the untrained team before training | proposed | D004, D005, D006, D011, D012 | ok |
 | [T001](tasks/T001-leaderless.md) | task | Add a leaderless mode after native replay verification | active | D005 | ok |
 | [T002](tasks/T002-verify-the-pinned-robotalk-native-enviro.md) | task | Verify the pinned RoboTalk native environment | active | D004 | ok |
 | [T003](tasks/T003-trace-a-handoff-to-a-verified-outcome.md) | task | Trace a handoff to a verified outcome | active | D007 | ok |
@@ -197,6 +204,7 @@ graph TD
 | 2026-12-20 | D012 | approved by Samuel: "i approve all except the training yet" |
 | 2026-12-20 | D012 | by Claude (SDMAS session): Uses the pinned RoboTalk revision and its official split, as D004 requires. No training or paid step. (against D004@478e9f) |
 | 2026-12-20 | D012 | source: Samuel's thread message 2026-12-20 17:47 UTC, replying to the request to approve D009 to D012. "except the training" means no training run and no spending yet. |
+| 2026-12-20 | D013 | by Claude (SDMAS session): Fits D004 (pinned env, paid check under $1), D005/D006 (leaderless mode and board), D011 settings, D012 split with test tasks sealed. (against D004@478e9f, D005@bdd9bd, D006@fa1987, D011@60073e, D012@c96b31) |
 | 2026-12-20 | T001 | by Codex: Checked D005 scope and D004 prerequisite. Tests cover both modes and resource exclusion. (against D005@bdd9bd) |
 | 2026-12-20 | T001 | by Codex: Verified native symbolic replay W001 and D005. Implement only a local profile adapter, no changes to native simulator. (against D005@bdd9bd) |
 | 2026-12-20 | T001 | claimed by Codex |
