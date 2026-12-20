@@ -19,7 +19,8 @@ verified again. Verifying a work node runs its tasks' tests; the machine, not th
 agent, writes the result.
 
 Usage (from the repo root):
-  python decisions/check.py                    check everything, rewrite GRAPH.md
+  python decisions/check.py                    check everything, rewrite GRAPH.md and
+                                               decisions/dashboard.html (local, view only)
   python decisions/check.py --no-write         check only
   python decisions/check.py --run-tests        run the tests of every closed task
   python decisions/check.py --verify W001 --by "agent name" --note "what was checked"
@@ -755,6 +756,418 @@ def render_graph(nodes):
     return "\n".join(lines) + "\n"
 
 
+# ---------- dashboard (local, view only) ----------
+
+def commit_index():
+    """Map node ID -> commits whose message cites it. One git call."""
+    out = git("log", "--all", "--format=%x1e%h%x1f%ad%x1f%an%x1f%s%x1f%b", "--date=short")
+    index = {}
+    for rec in out.split("\x1e"):
+        parts = rec.split("\x1f")
+        if len(parts) < 5:
+            continue
+        sha, date, author, subject, body = parts[:5]
+        for nid in set(ID_RX.findall(subject + "\n" + body)):
+            index.setdefault(nid, []).append(
+                {"sha": sha, "date": date, "author": author, "subject": subject.strip()})
+    return index
+
+
+def dashboard_data(nodes, commits=None):
+    eff = effective_fps(nodes)
+    commits = commit_index() if commits is None else commits
+    out = []
+    for nid, n in nodes.items():
+        state = node_state(nid, nodes, eff)
+        log = []
+        if LOG_HEADING in n["body"]:
+            for line in n["body"].split(LOG_HEADING, 1)[1].splitlines():
+                m = re.match(r"^- (\d{4}-\d{2}-\d{2}) (.*)$", line.strip())
+                if m:
+                    log.append({"date": m.group(1), "text": m.group(2)})
+        reasons = []
+        for d in stale_deps(nid, nodes, eff):
+            reasons.append(f"{d} changed since last verify" if d in n["verified"]
+                           else f"never verified against {d}")
+        if files_changed(nid, nodes):
+            reasons.append("code or test files changed since last verify")
+        if state == "needs approval":
+            reasons.append("edited after Samuel's approval")
+        out.append({
+            "id": nid, "kind": n["kind"], "title": str(n.get("title", "")),
+            "status": n["status"], "state": state, "reasons": reasons,
+            "date": str(n.get("date", "")), "file": n["file"],
+            "depends_on": n["depends_on"], "implements": n["implements"],
+            "closes": n["closes"], "supersedes": n["supersedes"],
+            "tests": n["tests"], "files": n["files"],
+            "agent": str(n.get("agent", "")), "assignee": str(n.get("assignee", "")),
+            "test_result": str(n.get("test_result", "")),
+            "approval": str(n.get("approval", "")),
+            "closed_by": closed_by(nid, nodes) if n["kind"] == "task" else [],
+            "body": n["body"].split(LOG_HEADING)[0].strip(),
+            "log": log, "commits": commits.get(nid, []),
+        })
+    return out
+
+
+def render_dashboard(nodes, commits=None):
+    data = json.dumps(dashboard_data(nodes, commits), ensure_ascii=False)
+    data = data.replace("</", "<\\/")
+    return DASHBOARD_HTML.replace("/*DATA*/null", data)
+
+
+def write_dashboard(nodes):
+    (DEC_DIR / "dashboard.html").write_text(render_dashboard(nodes), encoding="utf-8")
+
+
+DASHBOARD_HTML = r"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project graph</title>
+<style>
+:root { --bg:#1e1e1e; --panel:#252526; --panel2:#2d2d30; --ink:#dcddde; --muted:#8a8f98; --line:#33343a;
+  --acc:#4caf7d; --prop:#e0b341; --task:#a882ff; --work:#5b9cf2; --stale:#e5534b; --old:#6b6f76; --hl:#ffffff; }
+* { box-sizing:border-box; }
+html, body { height:100%; }
+body { margin:0; font:14px/1.5 -apple-system,"Segoe UI",Inter,system-ui,sans-serif; color:var(--ink); background:var(--bg);
+  display:grid; grid-template-columns:minmax(220px,270px) minmax(0,1fr) minmax(260px,340px);
+  grid-template-rows:auto minmax(0,1fr) 210px; height:100vh; overflow:hidden; }
+header { grid-column:1/4; grid-row:1; display:flex; gap:14px; align-items:center; padding:8px 14px;
+  border-bottom:1px solid var(--line); background:var(--panel); flex-wrap:wrap; }
+header h1 { font-size:15px; font-weight:600; margin:0 10px 0 0; letter-spacing:.01em; }
+header label { color:var(--muted); font-size:12px; display:flex; gap:6px; align-items:center; }
+select { font:inherit; font-size:12px; padding:3px 6px; color:var(--ink); background:var(--panel2);
+  border:1px solid var(--line); border-radius:5px; }
+.legend { display:flex; gap:12px; margin-left:auto; font-size:12px; color:var(--muted); flex-wrap:wrap; }
+.legend span::before { content:""; display:inline-block; width:9px; height:9px; border-radius:50%;
+  margin-right:5px; vertical-align:0; background:var(--c); }
+aside, #detail { overflow:auto; padding:12px 14px; background:var(--panel); min-height:0; }
+aside { grid-column:1; grid-row:2/4; border-right:1px solid var(--line); }
+#detail { grid-column:3; grid-row:2/4; border-left:1px solid var(--line); }
+h2 { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:16px 0 6px; font-weight:600; }
+h2:first-child { margin-top:2px; }
+h3 { font-size:15px; margin:0 0 8px; font-weight:600; }
+.item { padding:6px 9px; border-radius:6px; cursor:pointer; margin-bottom:4px; display:flex; gap:8px; align-items:flex-start; }
+.item:hover { background:var(--panel2); }
+.item::before { content:""; flex:none; width:8px; height:8px; margin-top:6px; border-radius:50%; background:var(--c); }
+.item b { font-variant-numeric:tabular-nums; font-weight:600; }
+.item small { display:block; color:var(--muted); font-size:12px; }
+.empty { color:var(--muted); font-style:italic; font-size:13px; }
+#graphwrap { grid-column:2; grid-row:2; position:relative; overflow:hidden; min-width:0; min-height:0; background:var(--bg); }
+canvas { display:block; width:100%; height:100%; cursor:default; }
+canvas.grab { cursor:grab; } canvas.grabbing { cursor:grabbing; } canvas.point { cursor:pointer; }
+.hint { position:absolute; left:12px; bottom:8px; font-size:12px; color:var(--muted); pointer-events:none; }
+#timeline { grid-column:2; grid-row:3; overflow:auto; background:var(--panel); border-top:1px solid var(--line);
+  padding:8px 14px; min-width:0; }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+th, td { text-align:left; padding:5px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.06em;
+  position:sticky; top:0; background:var(--panel); }
+tr.click { cursor:pointer; } tr.click:hover { background:var(--panel2); }
+.pill { display:inline-block; padding:1px 9px; border-radius:10px; font-size:12px; color:#111; background:var(--c); font-weight:600; }
+.kv { display:grid; grid-template-columns:92px 1fr; gap:5px 10px; font-size:13px; }
+.kv > div:nth-child(odd) { color:var(--muted); }
+code { font:12px ui-monospace,Consolas,monospace; background:var(--panel2); padding:1px 5px; border-radius:4px; word-break:break-all; }
+pre { white-space:pre-wrap; font:13px/1.5 ui-monospace,Consolas,monospace; background:var(--panel2); padding:10px; border-radius:6px; margin:0; }
+.reason { color:var(--stale); margin:4px 0; }
+a.idlink { color:var(--task); cursor:pointer; text-decoration:none; border-bottom:1px dotted var(--task); }
+::-webkit-scrollbar { width:10px; height:10px; } ::-webkit-scrollbar-thumb { background:#3a3b40; border-radius:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Project graph</h1>
+  <label>AI <select id="fAgent"></select></label>
+  <label>Status <select id="fStatus"></select></label>
+  <label>Decision <select id="fDecision"></select></label>
+  <div class="legend">
+    <span style="--c:var(--acc)">accepted</span><span style="--c:var(--prop)">proposed</span>
+    <span style="--c:var(--task)">task</span><span style="--c:var(--work)">work</span>
+    <span style="--c:var(--stale)">stale / needs approval</span><span style="--c:var(--old)">closed off</span>
+  </div>
+</header>
+<aside>
+  <h2>Needs you</h2><div id="needs"></div>
+  <h2>Stale</h2><div id="stale"></div>
+  <h2>Open tasks</h2><div id="open"></div>
+</aside>
+<div id="graphwrap">
+  <canvas id="cv"></canvas>
+  <div class="hint">Hover to highlight · drag nodes · drag space to pan · scroll to zoom · click for details</div>
+</div>
+<section id="detail"><p class="empty">Click a node to see its details.</p></section>
+<section id="timeline"></section>
+<script>
+const DATA = /*DATA*/null;
+const byId = Object.fromEntries(DATA.map(n => [n.id, n]));
+const CSS = getComputedStyle(document.documentElement);
+const V = k => CSS.getPropertyValue(k).trim();
+const PAL = { acc:V("--acc"), prop:V("--prop"), task:V("--task"), work:V("--work"), stale:V("--stale"), old:V("--old") };
+const KEY = { accepted:"acc", proposed:"prop", active:"task", done:"work",
+  superseded:"old", rejected:"old", dropped:"old", reverted:"old" };
+const ckey = n => n.state !== "ok" ? "stale" : (KEY[n.status] || "old");
+const color = n => PAL[ckey(n)];
+const cvar = n => `var(--${ckey(n)})`;
+const ups = n => [...new Set([...n.depends_on, ...n.implements, ...n.closes])].filter(d => byId[d]);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const link = id => byId[id] ? `<a class="idlink" data-id="${id}">${esc(id)}</a>` : esc(id);
+
+// ---- graph model ----
+const edges = [];
+DATA.forEach(n => {
+  n.depends_on.forEach(d => byId[d] && edges.push({ a: d, b: n.id }));
+  n.implements.forEach(d => byId[d] && edges.push({ a: d, b: n.id }));
+  n.closes.forEach(d => byId[d] && edges.push({ a: d, b: n.id }));
+  n.supersedes.forEach(d => byId[d] && edges.push({ a: n.id, b: d, dash: true }));
+});
+const nbrs = Object.fromEntries(DATA.map(n => [n.id, new Set()]));
+edges.forEach(e => { nbrs[e.a].add(e.b); nbrs[e.b].add(e.a); });
+const KX = { decision: -1, task: 0, work: 1 };
+const P = {};
+DATA.forEach((n, i) => {
+  const a = i * 2.39996;
+  P[n.id] = { x: KX[n.kind] * 140 + Math.cos(a) * (40 + i * 6), y: Math.sin(a) * (40 + i * 6),
+    vx: 0, vy: 0, r: 5 + Math.min(9, Math.sqrt(nbrs[n.id].size) * 2.6), fixed: false };
+});
+
+// ---- physics (simple force layout) ----
+let alpha = 1;
+function tick() {
+  const ids = Object.keys(P);
+  for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) {
+    const p = P[ids[i]], q = P[ids[j]];
+    let dx = q.x - p.x, dy = q.y - p.y, d2 = dx * dx + dy * dy || 0.01;
+    const f = 2600 / d2 * alpha, d = Math.sqrt(d2);
+    dx /= d; dy /= d;
+    p.vx -= dx * f; p.vy -= dy * f; q.vx += dx * f; q.vy += dy * f;
+  }
+  edges.forEach(e => {
+    const p = P[e.a], q = P[e.b], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1;
+    const f = (d - 90) * 0.02 * alpha;
+    p.vx += dx / d * f; p.vy += dy / d * f; q.vx -= dx / d * f; q.vy -= dy / d * f;
+  });
+  ids.forEach(id => {
+    const p = P[id], kind = byId[id].kind;
+    p.vx += (KX[kind] * 120 - p.x) * 0.004 * alpha; p.vy += -p.y * 0.004 * alpha;
+    if (!p.fixed) { p.vx *= 0.82; p.vy *= 0.82; p.x += p.vx; p.y += p.vy; } else { p.vx = p.vy = 0; }
+  });
+  alpha = Math.max(0.02, alpha * 0.992);
+}
+
+// ---- canvas, camera ----
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+let W = 0, H = 0, dpr = 1, cam = { x: 0, y: 0, k: 1 };
+function resize() {
+  const r = cv.getBoundingClientRect(); dpr = window.devicePixelRatio || 1;
+  W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr;
+}
+window.addEventListener("resize", resize); resize();
+const toWorld = (sx, sy) => ({ x: (sx - W / 2 - cam.x) / cam.k, y: (sy - H / 2 - cam.y) / cam.k });
+
+let hover = null, selected = null, visible = n => true;
+function lit(id) {
+  const focus = hover || selected;
+  return !focus || id === focus || nbrs[focus].has(id);
+}
+function draw() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  ctx.translate(W / 2 + cam.x, H / 2 + cam.y); ctx.scale(cam.k, cam.k);
+  const focus = hover || selected;
+  edges.forEach(e => {
+    const p = P[e.a], q = P[e.b], on = focus && (e.a === focus || e.b === focus);
+    const show = visible(byId[e.a]) && visible(byId[e.b]);
+    ctx.globalAlpha = !show ? 0.05 : focus ? (on ? 0.95 : 0.08) : 0.45;
+    ctx.strokeStyle = on ? PAL.task : "#7a7d85";
+    ctx.lineWidth = (on ? 1.8 : 1) / Math.sqrt(cam.k);
+    ctx.setLineDash(e.dash ? [4, 4] : []);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+    const ang = Math.atan2(q.y - p.y, q.x - p.x), tx = q.x - Math.cos(ang) * (q.r + 2), ty = q.y - Math.sin(ang) * (q.r + 2);
+    ctx.setLineDash([]); ctx.fillStyle = ctx.strokeStyle; ctx.beginPath();
+    ctx.moveTo(tx, ty); ctx.lineTo(tx - Math.cos(ang - 0.45) * 7, ty - Math.sin(ang - 0.45) * 7);
+    ctx.lineTo(tx - Math.cos(ang + 0.45) * 7, ty - Math.sin(ang + 0.45) * 7); ctx.fill();
+  });
+  DATA.forEach(n => {
+    const p = P[n.id], show = visible(n), on = lit(n.id);
+    ctx.globalAlpha = !show ? 0.08 : on ? 1 : 0.15;
+    ctx.fillStyle = color(n);
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    if (n.id === selected || n.id === hover) {
+      ctx.strokeStyle = "#fff"; ctx.lineWidth = 2 / cam.k; ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 3, 0, Math.PI * 2); ctx.stroke();
+    }
+    const labelAlpha = !show ? 0 : focus ? (on ? 1 : 0.1) : Math.min(1, Math.max(0, (cam.k - 0.45) * 2));
+    if (labelAlpha > 0.02) {
+      ctx.globalAlpha = labelAlpha;
+      ctx.fillStyle = n.id === focus ? "#fff" : "#c9cbd0";
+      ctx.font = `${n.id === focus ? 600 : 400} ${12 / Math.sqrt(cam.k)}px -apple-system,Segoe UI,sans-serif`;
+      ctx.textAlign = "center";
+      const t = n.title.length > 34 ? n.title.slice(0, 33) + "…" : n.title;
+      ctx.fillText(`${n.id} · ${t}`, p.x, p.y + p.r + 14 / Math.sqrt(cam.k));
+    }
+  });
+  ctx.globalAlpha = 1;
+}
+let frames = 0, fitted = false;
+function fit() {
+  const xs = DATA.map(n => P[n.id].x), ys = DATA.map(n => P[n.id].y);
+  if (!xs.length) return;
+  const x0 = Math.min(...xs) - 60, x1 = Math.max(...xs) + 60, y0 = Math.min(...ys) - 40, y1 = Math.max(...ys) + 50;
+  cam.k = Math.min(2, Math.max(0.15, Math.min(W / (x1 - x0), H / (y1 - y0))));
+  cam.x = -(x0 + x1) / 2 * cam.k; cam.y = -(y0 + y1) / 2 * cam.k;
+}
+function loop() {
+  tick(); draw();
+  if (!fitted && ++frames > 120) { fit(); fitted = true; }
+  requestAnimationFrame(loop);
+}
+
+// ---- interaction ----
+function hit(sx, sy) {
+  const w = toWorld(sx, sy);
+  let best = null, bd = Infinity;
+  DATA.forEach(n => { const p = P[n.id], d = Math.hypot(p.x - w.x, p.y - w.y);
+    if (d < p.r + 5 / cam.k && d < bd) { bd = d; best = n.id; } });
+  return best;
+}
+let drag = null;
+cv.addEventListener("mousemove", ev => {
+  const r = cv.getBoundingClientRect(), sx = ev.clientX - r.left, sy = ev.clientY - r.top;
+  if (drag) {
+    const dx = ev.clientX - drag.sx, dy = ev.clientY - drag.sy;
+    if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+    if (drag.id) { const w = toWorld(sx, sy); const p = P[drag.id]; p.x = w.x; p.y = w.y; alpha = Math.max(alpha, 0.3); }
+    else { cam.x = drag.cx + dx; cam.y = drag.cy + dy; }
+    return;
+  }
+  hover = hit(sx, sy);
+  cv.className = hover ? "point" : "grab";
+});
+cv.addEventListener("mouseleave", () => { hover = null; });
+cv.addEventListener("mousedown", ev => {
+  const r = cv.getBoundingClientRect(), id = hit(ev.clientX - r.left, ev.clientY - r.top);
+  fitted = true;
+  drag = { id, sx: ev.clientX, sy: ev.clientY, cx: cam.x, cy: cam.y, moved: false };
+  if (id) P[id].fixed = true;
+  cv.className = "grabbing";
+});
+window.addEventListener("mouseup", () => {
+  if (!drag) return;
+  if (drag.id) { P[drag.id].fixed = false; if (!drag.moved) select(drag.id); }
+  else if (!drag.moved) { selected = null; }
+  drag = null; cv.className = hover ? "point" : "grab";
+});
+cv.addEventListener("wheel", ev => {
+  ev.preventDefault(); fitted = true;
+  const r = cv.getBoundingClientRect(), sx = ev.clientX - r.left - W / 2, sy = ev.clientY - r.top - H / 2;
+  const k = Math.min(4, Math.max(0.15, cam.k * (ev.deltaY < 0 ? 1.12 : 1 / 1.12)));
+  cam.x = sx - (sx - cam.x) * k / cam.k; cam.y = sy - (sy - cam.y) * k / cam.k; cam.k = k;
+}, { passive: false });
+function focusOn(id) { const p = P[id]; cam.x = -p.x * cam.k; cam.y = -p.y * cam.k; }
+
+// ---- details ----
+function list(items, f) { return items.length ? items.map(f).join(", ") : "–"; }
+function select(id) {
+  selected = id;
+  const n = byId[id];
+  const down = DATA.filter(m => ups(m).includes(id)).map(m => m.id);
+  let h = `<h2>${esc(n.kind)}</h2><h3>${esc(n.id)}: ${esc(n.title)}</h3>
+    <p><span class="pill" style="--c:${cvar(n)}">${esc(n.state === "ok" ? n.status : n.state)}</span></p>`;
+  if (n.reasons.length) h += n.reasons.map(r => `<p class="reason">⚠ ${esc(r)}</p>`).join("");
+  h += `<div class="kv"><div>Date</div><div>${esc(n.date)}</div>
+    <div>Builds on</div><div>${list(ups(n), link)}</div>
+    <div>Downstream</div><div>${list(down, link)}</div>`;
+  if (n.kind === "decision") h += `<div>Approval</div><div>${n.approval ? "“" + esc(n.approval) + "”" : "waiting for Samuel"}</div>`;
+  if (n.kind === "task") h += `<div>Assignee</div><div>${esc(n.assignee || "unclaimed")}</div>
+    <div>Closed by</div><div>${list(n.closed_by, link)}</div>
+    <div>Tests</div><div>${n.tests.map(t => `<code>${esc(t)}</code>`).join("<br>") || "–"}</div>`;
+  if (n.kind === "work") h += `<div>Agent</div><div>${esc(n.agent)}</div>
+    <div>Tests</div><div>${esc(n.test_result || "not run")}</div>
+    <div>Files</div><div>${n.files.map(f => `<code>${esc(f)}</code>`).join("<br>") || "–"}</div>`;
+  h += `<div>File</div><div><code>decisions/${esc(n.file)}</code></div></div>`;
+  h += `<h2>Commits</h2>` + (n.commits.length ? n.commits.map(c =>
+    `<div class="item" style="--c:var(--old)"><div><b>${esc(c.sha)}</b> ${esc(c.subject)}<small>${esc(c.date)} · ${esc(c.author)}</small></div></div>`).join("")
+    : `<p class="empty">No commit cites ${esc(n.id)} yet.</p>`);
+  h += `<h2>Content</h2><pre>${esc(n.body)}</pre>`;
+  h += `<h2>Log</h2>` + (n.log.length ? n.log.map(l => `<div class="item" style="--c:var(--old)"><div>${esc(l.text)}<small>${esc(l.date)}</small></div></div>`).join("")
+    : `<p class="empty">No approvals or checks yet.</p>`);
+  document.getElementById("detail").innerHTML = h;
+}
+document.body.addEventListener("click", ev => {
+  const a = ev.target.closest("[data-id]");
+  if (a) { select(a.dataset.id); focusOn(a.dataset.id); }
+});
+
+// ---- side panels ----
+function item(n, sub) {
+  return `<div class="item" data-id="${n.id}" style="--c:${cvar(n)}"><div><b>${esc(n.id)}</b> ${esc(n.title)}<small>${esc(sub)}</small></div></div>`;
+}
+const needs = DATA.filter(n => n.kind === "decision" && (n.status === "proposed" || n.state === "needs approval"));
+document.getElementById("needs").innerHTML = needs.length
+  ? needs.map(n => item(n, n.status === "proposed" ? "proposed: waiting for your yes" : "edited after your yes: approve again")).join("")
+  : `<p class="empty">Nothing waits for you.</p>`;
+const stale = DATA.filter(n => n.state === "STALE");
+document.getElementById("stale").innerHTML = stale.length
+  ? stale.map(n => item(n, n.reasons.join("; "))).join("") : `<p class="empty">Nothing is stale.</p>`;
+const open = DATA.filter(n => n.kind === "task" && n.status === "active" && !n.closed_by.length);
+document.getElementById("open").innerHTML = open.length
+  ? open.map(n => item(n, n.assignee ? "claimed by " + n.assignee : "unclaimed")).join("") : `<p class="empty">No open tasks.</p>`;
+
+// ---- filters ----
+const fAgent = document.getElementById("fAgent"), fStatus = document.getElementById("fStatus"),
+  fDecision = document.getElementById("fDecision");
+const agents = [...new Set(DATA.flatMap(n => [n.agent, n.assignee]).filter(Boolean))].sort();
+const decisions = DATA.filter(n => n.kind === "decision");
+const opt = (v, t) => `<option value="${esc(v)}">${esc(t)}</option>`;
+fAgent.innerHTML = opt("", "all") + agents.map(a => opt(a, a)).join("");
+fStatus.innerHTML = opt("", "all") + ["accepted", "proposed", "active", "done", "STALE", "needs approval", "superseded", "dropped", "reverted"].map(s => opt(s, s)).join("");
+fDecision.innerHTML = opt("", "all") + decisions.map(d => opt(d.id, d.id + ": " + d.title.slice(0, 40))).join("");
+function closure(id, dir) {
+  const out = new Set([id]); let grew = true;
+  while (grew) { grew = false; DATA.forEach(n => {
+    if (out.has(n.id)) return;
+    const hitIt = dir === "down" ? ups(n).some(u => out.has(u)) : [...out].some(o => ups(byId[o]).includes(n.id));
+    if (hitIt) { out.add(n.id); grew = true; } }); }
+  return out;
+}
+function filter() {
+  const a = fAgent.value, s = fStatus.value, d = fDecision.value;
+  const near = d ? new Set([...closure(d, "down"), ...closure(d, "up")]) : null;
+  visible = n => (!a || n.agent === a || n.assignee === a)
+    && (!s || n.status === s || n.state === s) && (!near || near.has(n.id));
+  timeline(visible);
+}
+[fAgent, fStatus, fDecision].forEach(el => el.addEventListener("change", filter));
+
+// ---- timeline ----
+function timeline(keep) {
+  const rows = [];
+  DATA.forEach(n => {
+    if (!keep(n)) return;
+    if (n.kind === "work") rows.push({ date: n.date, who: n.agent, id: n.id,
+      what: "work: " + n.title, extra: (n.test_result || "tests not run") + " · closes " + (n.closes.join(", ") || "–") });
+    n.log.forEach(l => rows.push({ date: l.date,
+      who: (l.text.match(/^by (.+?):/) || l.text.match(/^(approved by Samuel|claimed by [^ (]+)/) || ["", ""])[1],
+      id: n.id, what: l.text, extra: "" }));
+  });
+  rows.sort((x, y) => (y.date + y.id).localeCompare(x.date + x.id));
+  document.getElementById("timeline").innerHTML = `<table><thead><tr><th>Date</th><th>AI / person</th><th>Node</th><th>What happened</th><th>Tests</th></tr></thead><tbody>${
+    rows.map(r => `<tr class="click" data-id="${r.id}"><td>${esc(r.date)}</td><td>${esc(r.who)}</td><td><b>${esc(r.id)}</b></td><td>${esc(r.what)}</td><td>${esc(r.extra)}</td></tr>`).join("")
+    || '<tr><td colspan="5" class="empty">No work or checks yet.</td></tr>'}</tbody></table>`;
+}
+timeline(() => true);
+cv.className = "grab";
+if (needs.length) select(needs[0].id); else if (stale.length) select(stale[0].id);
+selected = null;
+loop();
+</script>
+</body>
+</html>
+"""
+
+
 def write_graph(nodes):
     (DEC_DIR / "GRAPH.md").write_text(render_graph(nodes), encoding="utf-8")
 
@@ -875,6 +1288,7 @@ def main():
         errors += commit_msg(arg("--commit-msg"), nodes)
     if "--no-write" not in sys.argv:
         write_graph(nodes)
+        write_dashboard(nodes)
     count = {k: sum(1 for n in nodes.values() if n["kind"] == k)
              for k in ("decision", "task", "work")}
     print(f"{count['decision']} decisions, {count['task']} tasks, "

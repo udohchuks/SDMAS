@@ -10,7 +10,9 @@ Staleness    an edit to a node or to code/test files makes everything downstream
 Approval     decisions need Samuel's yes, and again after an edit. Tasks do not.
 CommitGate   code commits must cite a work record whose files and tests cover the change.
 SharedGraph  many agents share one graph: free IDs across branches, task claims.
+Dashboard    the local, view-only HTML page shows every node, its state and the timeline.
 """
+import json
 import contextlib
 import importlib.util
 import io
@@ -659,6 +661,72 @@ class SharedGraph(TempGraph):
         quiet(check.cmd_claim, "T003", "agent-a", False)
         nodes, _ = check.load_nodes()
         self.assertIn("| agent-a | open |", check.render_graph(nodes))
+
+
+class Dashboard(TempGraph):
+    def page(self):
+        nodes, _ = check.load_nodes()
+        return check.render_dashboard(nodes, commits={})
+
+    def data(self, html):
+        m = re.search(r"const DATA = (\[.*?\]);\n", html, re.S)
+        self.assertIsNotNone(m, "no embedded data")
+        return json.loads(m.group(1).replace("<\\/", "</"))
+
+    def test_generates_self_contained_page(self):
+        self.build_chain()
+        html = self.page()
+        self.assertTrue(html.startswith("<!DOCTYPE html>"))
+        self.assertNotRegex(html, r"(?i)<script[^>]+src=|<link[^>]+href=|@import|fetch\(|XMLHttpRequest")
+        self.assertNotRegex(html, r"https?://(?!www\.w3\.org/2000/svg)")
+
+    def test_check_writes_the_page(self):
+        self.build_chain()
+        nodes, _ = check.load_nodes()
+        check.write_dashboard(nodes)
+        self.assertTrue((self.tmp / "decisions/dashboard.html").is_file())
+
+    def test_every_node_appears(self):
+        self.build_chain()
+        ids = {n["id"] for n in self.data(self.page())}
+        self.assertEqual(ids, {"D001", "D002", "T001", "T002", "W001", "W002"})
+
+    def test_stale_and_proposed_marked(self):
+        self.build_chain()
+        self.write("decisions/D003-c.md", decision("D003"))
+        self.edit("decisions/D001-a.md", "## Decision\nTest.", "## Decision\nChanged.")
+        by = {n["id"]: n for n in self.data(self.page())}
+        self.assertEqual(by["D003"]["status"], "proposed")
+        self.assertEqual(by["D001"]["state"], "needs approval")
+        self.assertEqual(by["W001"]["state"], "STALE")
+        self.assertTrue(by["W001"]["reasons"])
+        self.assertEqual(by["D002"]["state"], "STALE")
+
+    def test_work_shows_agent_tests_and_files(self):
+        self.build_chain()
+        by = {n["id"]: n for n in self.data(self.page())}
+        self.assertEqual(by["W001"]["agent"], "test")
+        self.assertRegex(by["W001"]["test_result"], r"^1/1 pass")
+        self.assertEqual(by["W001"]["files"], ["src/one.py"])
+        self.assertEqual(by["T001"]["closed_by"], ["W001"])
+
+    def test_commits_are_linked(self):
+        self.build_chain()
+        nodes, _ = check.load_nodes()
+        commits = {"W001": [{"sha": "abc1234", "date": "2026-12-20", "author": "t",
+                             "subject": "Implements D002 via T001, W001"}]}
+        by = {n["id"]: n for n in self.data(check.render_dashboard(nodes, commits))}
+        self.assertEqual(by["W001"]["commits"][0]["sha"], "abc1234")
+
+    def test_text_cannot_break_out_of_the_page(self):
+        self.write("decisions/D001-a.md", decision("D001", title="Evil </script><b>x"))
+        html = self.page()
+        self.assertEqual(html.count("</script>"), 1)
+        self.assertEqual(self.data(html)[0]["title"], "Evil </script><b>x")
+
+    def test_view_only(self):
+        html = self.page()
+        self.assertNotRegex(html, r"(?i)<form|<button|<input|approve\(|method=")
 
 
 if __name__ == "__main__":

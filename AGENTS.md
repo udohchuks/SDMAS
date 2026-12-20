@@ -19,6 +19,13 @@ Every AI that works in this repo uses this one graph. Other agents may be workin
 - After any merge or pull, run `python decisions/check.py`. Never merge `decisions/GRAPH.md` by hand: take either side, then run the checker to regenerate it.
 - If two branches created the same ID, the checker reports a duplicate. The later branch renumbers its node with `--new` and moves its content.
 
+## Keep the live board current
+The live board is `decisions/dashboard.html`. Samuel reads it to see the project, so it must never fall behind the graph.
+- `python decisions/check.py` rebuilds the board and `GRAPH.md` every time it runs.
+- Run it after every change to a node, code file or test, and after every pull, merge, checkout or rebase.
+- The git hooks rebuild it after each commit, merge, checkout and rewrite. Keep them enabled.
+- Never edit the board by hand. Never commit it: it is local and git ignores it.
+
 ## The loop
 1. Read `decisions/GRAPH.md`. Read every node that touches the task.
 2. No accepted decision covers the approach? Write a decision with `status: proposed`. Explain it to Samuel in plain words and stop. Write no task and no code.

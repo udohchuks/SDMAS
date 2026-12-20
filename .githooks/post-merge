@@ -1,0 +1,3 @@
+#!/bin/sh
+# Keep the live board (decisions/dashboard.html) and GRAPH.md current after every graph change.
+python decisions/check.py >/dev/null 2>&1 || true
