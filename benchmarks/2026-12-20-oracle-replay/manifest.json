@@ -1,0 +1,33 @@
+{
+  "backend": "oracle",
+  "cost_usd": 0.01,
+  "dataset": "DorianAtSchool/RoboTalk@v1.1, traj_000000 and traj_000001 per task",
+  "ended": "2026-12-20T18:14:08Z",
+  "model": null,
+  "name": "oracle-replay",
+  "notes": "Setup check: recorded expert solutions replayed in the live simulator. Episode records keep scalar fields, scene and per_agent; step logs stay on the pod. The first attempt failed to build a session because the pod lacked libEGL; fixed by installing libegl1 and libgl1.",
+  "pod": {
+    "gpu": "NVIDIA A40",
+    "id": "3x6bv382wh05j2",
+    "usd_per_hour": 0.59
+  },
+  "robotalk_revision": "f853248dfdadd1bb09639c528ad65ecfda26adb9",
+  "settings": {
+    "layout": 11,
+    "max_consecutive_rejections": 3,
+    "mujoco_gl": "egl",
+    "seed": 42,
+    "step_budget_factor": 2.0,
+    "style": 34,
+    "uniform_durations": true
+  },
+  "started": "2026-12-20T18:13:02Z",
+  "tasks": [
+    "lemon_seasoning_fish",
+    "add_sugar_cubes",
+    "alcohol_serving_prep",
+    "veggie_dip_prep",
+    "serve_steak",
+    "prepare_coffee"
+  ]
+}

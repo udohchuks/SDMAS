@@ -1,0 +1,30 @@
+{
+  "backend": "vllm",
+  "cost_usd": 0.01,
+  "dataset": "DorianAtSchool/RoboTalk@v1.1, prepare_coffee traj_000000",
+  "ended": "2026-12-20T18:20:09Z",
+  "model": "Qwen/Qwen3.5-2B (untrained, bfloat16)",
+  "name": "smoke-leaderless",
+  "notes": "Smoke test that the model can drive the live simulator. vLLM 0.27.1 (RoboTalk's pin) cannot start Qwen3.5-2B: its image processor fails during profiling; vLLM 0.35.0 works. Leaderless uses RoboTalk's 'intermediate' mode, which drops the coordinator handshake. Step logs stay on the pod.",
+  "pod": {
+    "gpu": "NVIDIA A40",
+    "id": "3x6bv382wh05j2",
+    "usd_per_hour": 0.59
+  },
+  "robotalk_revision": "f853248dfdadd1bb09639c528ad65ecfda26adb9",
+  "settings": {
+    "communication_mode": "intermediate",
+    "enable_thinking": false,
+    "evaluation_seed": 20261220,
+    "max_consecutive_rejections": 3,
+    "max_new_tokens": 256,
+    "mujoco_gl": "egl",
+    "server": "vllm 0.35.0, --tool-call-parser qwen3_coder --reasoning-parser qwen3, max-model-len 16384",
+    "step_budget_factor": 2.0,
+    "temperature": 0.3
+  },
+  "started": "2026-12-20T18:19:29Z",
+  "tasks": [
+    "prepare_coffee"
+  ]
+}

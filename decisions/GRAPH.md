@@ -41,6 +41,7 @@ graph TD
   W008["W008: Team return and shared advantage"]:::work
   W009["W009: Paired evaluation scorer"]:::work
   W010["W010: Store and score benchmark runs"]:::work
+  W011["W011: Run and store the untrained benchmark"]:::work
   D001 --> D002
   D004 --> D005
   D005 --> D006
@@ -86,6 +87,8 @@ graph TD
   T009 == closed by ==> W009
   W006 --> W010
   T010 == closed by ==> W010
+  W010 --> W011
+  T010 == closed by ==> W011
   classDef acc fill:#d4f4dd,stroke:#2a7;
   classDef prop fill:#fff4cc,stroke:#c90;
   classDef task fill:#eadcff,stroke:#73c;
@@ -131,6 +134,7 @@ graph TD
 | [W008](work/W008-team-return-and-shared-advantage.md) | work | Team return and shared advantage | done | T008 | ok |
 | [W009](work/W009-paired-evaluation-scorer.md) | work | Paired evaluation scorer | done | T009 | ok |
 | [W010](work/W010-store-and-score-benchmark-runs.md) | work | Store and score benchmark runs | done | W006, T010 | ok |
+| [W011](work/W011-run-and-store-the-untrained-benchmark.md) | work | Run and store the untrained benchmark | done | W010, T010 | ok |
 
 ## Tasks
 
@@ -145,7 +149,7 @@ graph TD
 | [T007](tasks/T007-mastery-estimate-and-adaptive-sampler.md) Mastery estimate and adaptive sampler | D009 | `tests/test_sampler.py::TestSampler::test_mastery_smoothing`<br>`tests/test_sampler.py::TestSampler::test_unreachable_not_counted`<br>`tests/test_sampler.py::TestSampler::test_mix_80_20`<br>`tests/test_sampler.py::TestSampler::test_adaptive_prefers_weak`<br>`tests/test_sampler.py::TestSampler::test_unit_drawn_once`<br>`tests/test_sampler.py::TestSampler::test_empty_buffer_stops`<br>`tests/test_sampler.py::TestSampler::test_draw_log` | Claude (SDMAS session) | W007 | active |
 | [T008](tasks/T008-team-return-and-shared-advantage.md) Team return and shared advantage | D010 | `tests/test_returns.py::TestReturns::test_success_beats_failure`<br>`tests/test_returns.py::TestReturns::test_cost_fractions`<br>`tests/test_returns.py::TestReturns::test_progress_increments`<br>`tests/test_returns.py::TestReturns::test_shared_advantage`<br>`tests/test_returns.py::TestReturns::test_skip_no_variation`<br>`tests/test_returns.py::TestReturns::test_loss` | Claude (SDMAS session) | W008 | active |
 | [T009](tasks/T009-paired-evaluation-scorer.md) Paired evaluation scorer | D011 | `tests/test_evaluate.py::TestEvaluate::test_requires_identical_scenes`<br>`tests/test_evaluate.py::TestEvaluate::test_requires_identical_settings`<br>`tests/test_evaluate.py::TestEvaluate::test_error_free_only`<br>`tests/test_evaluate.py::TestEvaluate::test_paired_change`<br>`tests/test_evaluate.py::TestEvaluate::test_solved_by_one`<br>`tests/test_evaluate.py::TestEvaluate::test_sft_only_label`<br>`tests/test_evaluate.py::TestEvaluate::test_selection_refuses_test_scenes` | Claude (SDMAS session) | W009 | active |
-| [T010](tasks/T010-store-and-score-benchmark-runs.md) Store and score benchmark runs | D013 | `tests/test_bench.py::TestBench::test_scores`<br>`tests/test_bench.py::TestBench::test_refuses_test_tasks`<br>`tests/test_bench.py::TestBench::test_run_folder`<br>`tests/test_bench.py::TestBench::test_manifest_fields`<br>`tests/test_bench.py::TestBench::test_no_overwrite` | Claude (SDMAS session) | W010 | active |
+| [T010](tasks/T010-store-and-score-benchmark-runs.md) Store and score benchmark runs | D013 | `tests/test_bench.py::TestBench::test_scores`<br>`tests/test_bench.py::TestBench::test_refuses_test_tasks`<br>`tests/test_bench.py::TestBench::test_run_folder`<br>`tests/test_bench.py::TestBench::test_manifest_fields`<br>`tests/test_bench.py::TestBench::test_no_overwrite` | Claude (SDMAS session) | W010, W011 | active |
 
 ## Work history
 
@@ -161,6 +165,7 @@ graph TD
 | 2026-12-20 | [W008](work/W008-team-return-and-shared-advantage.md) Team return and shared advantage | Claude (SDMAS session) | T008 | `returns.py`<br>`tests/test_returns.py` | 6/6 pass (pytest) | done |
 | 2026-12-20 | [W009](work/W009-paired-evaluation-scorer.md) Paired evaluation scorer | Claude (SDMAS session) | T009 | `evaluate.py`<br>`tests/test_evaluate.py` | 7/7 pass (pytest) | done |
 | 2026-12-20 | [W010](work/W010-store-and-score-benchmark-runs.md) Store and score benchmark runs | Claude (SDMAS session) | T010 | `bench.py`<br>`tests/test_bench.py` | 5/5 pass (pytest) | done |
+| 2026-12-20 | [W011](work/W011-run-and-store-the-untrained-benchmark.md) Run and store the untrained benchmark | Claude (SDMAS session) | T010 | `benchmarks/2026-12-20-baseline-prompted-qwen35-2b/manifest.json`<br>`benchmarks/2026-12-20-baseline-prompted-qwen35-2b/scores.json`<br>`benchmarks/2026-12-20-baseline-prompted-qwen35-2b/summary.md`<br>`benchmarks/2026-12-20-baseline-prompted-qwen35-2b/trajectories.jsonl`<br>`benchmarks/2026-12-20-diagnostic-image-cap-12/manifest.json`<br>`benchmarks/2026-12-20-diagnostic-image-cap-12/scores.json`<br>`benchmarks/2026-12-20-diagnostic-image-cap-12/summary.md`<br>`benchmarks/2026-12-20-diagnostic-image-cap-12/trajectories.jsonl`<br>`benchmarks/2026-12-20-oracle-replay/manifest.json`<br>`benchmarks/2026-12-20-oracle-replay/scores.json`<br>`benchmarks/2026-12-20-oracle-replay/summary.md`<br>`benchmarks/2026-12-20-oracle-replay/trajectories.jsonl`<br>`benchmarks/2026-12-20-smoke-leaderless/manifest.json`<br>`benchmarks/2026-12-20-smoke-leaderless/scores.json`<br>`benchmarks/2026-12-20-smoke-leaderless/summary.md`<br>`benchmarks/2026-12-20-smoke-leaderless/trajectories.jsonl`<br>`benchmarks/2026-12-20-smoke-native/manifest.json`<br>`benchmarks/2026-12-20-smoke-native/scores.json`<br>`benchmarks/2026-12-20-smoke-native/summary.md`<br>`benchmarks/2026-12-20-smoke-native/trajectories.jsonl`<br>`benchmarks/README.md` | 5/5 pass (pytest) | done |
 
 ## Verification and approval log
 
@@ -250,3 +255,5 @@ graph TD
 | 2026-12-20 | W008 | by Claude (SDMAS session): Read the task and its decision. Ran its tests. (against T008@5a375b; tests 6/6 pass (pytest)) |
 | 2026-12-20 | W009 | by Claude (SDMAS session): Read the task and its decision. Ran its tests. (against T009@97ac4e; tests 7/7 pass (pytest)) |
 | 2026-12-20 | W010 | by Claude (SDMAS session): Read T010, D013 and W006. Ran the five bench tests. (against W006@c0a4fd, T010@6817bc; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W011 | by Claude (SDMAS session): Listed the 21 stored benchmark files. Re-read manifests and summaries against D013 and T010. Ran the bench tests. (against W010@b9088a, T010@6817bc; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W011 | by Claude (SDMAS session): Read every stored manifest and summary against D013 and T010. Ran the bench tests. (against W010@b9088a, T010@6817bc; tests 5/5 pass (pytest)) |

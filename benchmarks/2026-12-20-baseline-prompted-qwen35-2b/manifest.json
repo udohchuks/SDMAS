@@ -1,0 +1,48 @@
+{
+  "backend": "vllm",
+  "cost_usd": 0.04,
+  "dataset": "DorianAtSchool/RoboTalk@v1.1, traj_000000 and traj_000001 per task, 3 passes = 36 episodes",
+  "ended": "2026-12-20T18:23:58Z",
+  "model": "Qwen/Qwen3.5-2B (untrained, bfloat16)",
+  "name": "baseline-prompted-qwen35-2b",
+  "notes": "D013 step 3. Every vLLM request sends seed 42 (RoboTalk ties it to --seed), so passes 2 and 3 repeat pass 1 on 7 and 6 of 12 episodes. Endings: 18 max consecutive rejections, 15 step budget used up, 3 rejection budget used up. Proposals: 970 get_image, 275 communicate, 12 navigate, 4 pick-up, 1 wait, 350 with no parsable tool. Top rejection causes: 319 vLLM HTTP 400 'at most 3 images' (the model keeps asking for images), 203 opening-protocol violations, 6 bad communicate targets. Step logs stay on the pod.",
+  "pod": {
+    "gpu": "NVIDIA A40",
+    "id": "3x6bv382wh05j2",
+    "usd_per_hour": 0.59
+  },
+  "robotalk_revision": "f853248dfdadd1bb09639c528ad65ecfda26adb9",
+  "settings": {
+    "communication_mode": "full",
+    "enable_thinking": false,
+    "max_consecutive_rejections": 3,
+    "max_new_tokens": 256,
+    "mujoco_gl": "egl",
+    "request_seed": 42,
+    "server": "vllm 0.35.0, --limit-mm-per-prompt image:3 (RoboTalk paper setting), --tool-call-parser qwen3_coder --reasoning-parser qwen3, max-model-len 16384",
+    "step_budget_factor": 2.0,
+    "temperature": 0.3
+  },
+  "split": {
+    "dev": [
+      "prepare_coffee"
+    ],
+    "test": "sealed, not run",
+    "train": [
+      "lemon_seasoning_fish",
+      "add_sugar_cubes",
+      "alcohol_serving_prep",
+      "veggie_dip_prep",
+      "serve_steak"
+    ]
+  },
+  "started": "2026-12-20T18:20:17Z",
+  "tasks": [
+    "lemon_seasoning_fish",
+    "add_sugar_cubes",
+    "alcohol_serving_prep",
+    "veggie_dip_prep",
+    "serve_steak",
+    "prepare_coffee"
+  ]
+}
