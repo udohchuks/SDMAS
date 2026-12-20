@@ -7,9 +7,9 @@ agent: Codex
 closes: [T020]
 files: ["claim.py", "delivery.py", "tests/test_team_prompt.py", "benchmarks/claim-nudge-probe.json"]
 depends_on: [W020]
-verified: {"W020": "bc43e4ab8c", "T020": "9eac42b747"}
+verified: {"W020": "5290bdd787", "T020": "9eac42b747"}
 test_result: "5/5 pass (pytest)"
-tested_fp: "871d19a2c7"
+tested_fp: "ea951c735a"
 ---
 
 ## Work
@@ -31,3 +31,5 @@ This was a four-case text diagnostic with scripted claims, an explicit request t
 - 2026-12-20 by Claude (SDMAS session): test_identity now expects 'Your teammate is' instead of 'send messages only to', per Samuel's public-message rule. The nudge is unchanged. (against W020@5fcb7a, T020@d57379; tests 5/5 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): claim.py gained hide_recipients and safer broadcast (T021); this record's behaviour is unchanged. (against W020@5edc53, T020@d57379; tests 5/5 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): claim.py now wires liveboard and has no reminder (T022, D006 rules out injected text). This record's own behaviour is otherwise unchanged. (against W020@bc43e4, T020@9eac42; tests 5/5 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): claim.py edits are T024 only; the team prompt and no-injection rule are unchanged. (against W020@e993c2, T020@9eac42; tests 5/5 pass (pytest))
+- 2026-12-20 by Antigravity: Re-checked claim.py after T024/T027; prompt rules preserved with board-only delivery. (against W020@5290bd, T020@9eac42; tests 5/5 pass (pytest))

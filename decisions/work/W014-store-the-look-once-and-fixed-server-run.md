@@ -7,9 +7,9 @@ agent: Claude (SDMAS session)
 closes: [T012]
 files: ["benchmarks/2026-12-20-baseline-plain-fixed-server/manifest.json", "benchmarks/2026-12-20-baseline-plain-fixed-server/scores.json", "benchmarks/2026-12-20-baseline-plain-fixed-server/summary.md", "benchmarks/2026-12-20-baseline-plain-fixed-server/trajectories.jsonl", "benchmarks/2026-12-20-look-once-prompted-qwen35-2b/manifest.json", "benchmarks/2026-12-20-look-once-prompted-qwen35-2b/scores.json", "benchmarks/2026-12-20-look-once-prompted-qwen35-2b/summary.md", "benchmarks/2026-12-20-look-once-prompted-qwen35-2b/trajectories.jsonl", "benchmarks/README.md"]
 depends_on: [W013]
-verified: {"W013": "ba974b82c4", "T012": "093753c0c8"}
+verified: {"W013": "9e50e0e762", "T012": "093753c0c8"}
 test_result: "5/5 pass (pytest)"
-tested_fp: "945cd5d8f8"
+tested_fp: "01b5b56e74"
 ---
 
 ## Work
@@ -24,3 +24,5 @@ The opening handshake now causes most rejections. The first four D013 runs lacke
 ## Verification log
 
 - 2026-12-20 by Claude (SDMAS session): Read both manifests and summaries; checked the README table against the analysis output. Ran the look-once tests. (against W013@ba974b, T012@093753; tests 5/5 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): Stored benchmark unchanged; look_once fix does not alter recorded runs. (against W013@9e50e0, T012@093753; tests 5/5 pass (pytest))
+- 2026-12-20 by Antigravity: Re-checked upstream W013; archived look-once runs unchanged. (against W013@9e50e0, T012@093753; tests 5/5 pass (pytest))

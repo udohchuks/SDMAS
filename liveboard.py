@@ -10,9 +10,19 @@ Release keys still travel through RoboTalk's scheduler.
 import json
 import threading
 
-from board import Board
+from board import Board, BoardError
 
 AGENTS = ("agent_0", "agent_1")
+_POST_KEYS = frozenset({"to", "message", "releases", "coordination_phase"})
+
+
+def _valid_post(args):
+    """Return normalized message text when a communicate call matches RoboTalk's arg rules."""
+    msg = args.get("message")
+    if not isinstance(msg, str) or not set(args) <= _POST_KEYS:
+        return None
+    normalized = " ".join(msg.strip().split())
+    return normalized or None
 
 READ_TOOL = {"type": "function", "function": {
     "name": "read_messages",
@@ -37,8 +47,9 @@ def tool_call(reply):
 
 
 class LiveBoard:
-    def __init__(self, agents=AGENTS):
+    def __init__(self, agents=AGENTS, defer_posts=False):
         self.agents = tuple(agents)
+        self.defer_posts = defer_posts
         self.lock = threading.RLock()
         self.episodes = []
         self.reset()
@@ -50,15 +61,40 @@ class LiveBoard:
             self.tick = 0
             self.started = False
             self.read_log = {a: [] for a in self.agents}
+            self._staged = {}
             if getattr(self, "events", None) == [] and self.episodes:
                 self.episodes.pop()  # a scheduler built without any turn
             self.events = []
             self.episodes.append(self.events)
 
+    def _reject_locked(self, agent):
+        staged = self._staged.pop(agent, None)
+        if staged is None:
+            return
+        staged["event"].clear()
+        staged["event"].update({"tick": staged["tick"], "agent": agent,
+                                "event": "act", "tool": "communicate"})
+        self.board.act(agent, staged["tick"])
+
+    def confirm(self, agent):
+        """Publish a staged post after RoboTalk accepts it (D006 T027)."""
+        with self.lock:
+            staged = self._staged.pop(agent, None)
+            if staged is None:
+                return
+            self.board.post(agent, staged["text"], staged["tick"], release=staged["release"])
+
+    def reject(self, agent):
+        """Discard a staged post after RoboTalk rejects it (D006 T027)."""
+        with self.lock:
+            self._reject_locked(agent)
+
     def next_cycle(self):
         """Called once at the start of every decision cycle."""
         with self.lock:
             if self.started:
+                for agent in list(self._staged):
+                    self._reject_locked(agent)
                 self.board.commit(self.tick)
                 self.tick += 1
             self.started = True
@@ -99,13 +135,24 @@ class LiveBoard:
             reply = ask(self.view(agent), False)
             name, args = tool_call(reply)
         with self.lock:
-            if name == "communicate":
-                text = args.get("message", "")
-                self.board.post(agent, text, self.tick, release=args.get("releases"))
-                self.events.append({"tick": self.tick, "agent": agent, "event": "post",
-                                    "text": text, "release": args.get("releases")})
-            elif name != "read_messages":
-                # A physical call, wait, observation or unparsable reply spends the slot.
+            # D006 T027: only valid posts publish; unoffered/repeat read_messages
+            # and invalid communicate calls spend the slot and log an act event.
+            text = _valid_post(args) if name == "communicate" else None
+            if text is not None:
+                event = {"tick": self.tick, "agent": agent, "event": "post",
+                         "text": text, "release": args.get("releases")}
+                if self.defer_posts:
+                    if agent in self._staged or (agent, self.tick) in self.board.slots:
+                        raise BoardError(f"{agent} already used its action slot in tick {self.tick}")
+                    self._staged[agent] = {"tick": self.tick, "text": text,
+                                           "release": args.get("releases"), "event": event}
+                else:
+                    self.board.post(agent, text, self.tick, release=args.get("releases"))
+                self.events.append(event)
+            else:
+                # Physical call, wait, observation, bad post, unoffered/repeat read, or unparsable reply.
+                if agent in self._staged:
+                    raise BoardError(f"{agent} already used its action slot in tick {self.tick}")
                 self.board.act(agent, self.tick)
                 self.events.append({"tick": self.tick, "agent": agent, "event": "act", "tool": name})
         return reply
@@ -124,10 +171,16 @@ def ticking(scheduler_cls, live):
     return TickingScheduler
 
 
-def private_deliver(original):
-    """Keep teammate messages off a robot's history: it reads them from the board."""
+def private_deliver(original, live=None):
+    """Keep teammate messages off a robot's history; confirm or reject staged posts (D006 T027)."""
     def deliver(self, step, clock=None):
-        if step.get("tool") == "communicate" and step.get("agent") != self.agent_id:
-            return None
+        if step.get("tool") == "communicate":
+            if step.get("agent") != self.agent_id:
+                return None
+            if live is not None:
+                if step.get("error"):
+                    live.reject(self.agent_id)
+                else:
+                    live.confirm(self.agent_id)
         return original(self, step, clock=clock) if clock is not None else original(self, step)
     return deliver

@@ -69,11 +69,11 @@ class TestSplitProgress(unittest.TestCase):
         key = "sugar_cube_1_at_cake_plate"
         placed = run["final"]
         removed = dict(placed, objects=dict(placed["objects"], sugar_cube_1={"location": "dining_counter"}))
-        run["commits"].append(dict(index=100, after=removed))
+        run["commits"].append(dict(index=100, tool="pick_up_object", before=placed, after=removed))
         run["final"] = removed
         got = progress.milestones(trace, run)
         self.assertEqual(got[key]["credited_at"], [])
         self.assertTrue(got["sugar_cube_2_at_cake_plate"]["held_at_end"])
-        run["commits"].append(dict(index=101, after=placed))
+        run["commits"].append(dict(index=101, tool="place_on_object", before=removed, after=placed))
         run["final"] = placed
         self.assertEqual(progress.milestones(trace, run)[key]["credited_at"], [101])

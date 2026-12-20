@@ -7,7 +7,7 @@ agent: Claude (SDMAS session)
 closes: [T010]
 files: ["benchmarks/2026-12-20-baseline-prompted-qwen35-2b/manifest.json", "benchmarks/2026-12-20-baseline-prompted-qwen35-2b/scores.json", "benchmarks/2026-12-20-baseline-prompted-qwen35-2b/summary.md", "benchmarks/2026-12-20-baseline-prompted-qwen35-2b/trajectories.jsonl", "benchmarks/2026-12-20-diagnostic-image-cap-12/manifest.json", "benchmarks/2026-12-20-diagnostic-image-cap-12/scores.json", "benchmarks/2026-12-20-diagnostic-image-cap-12/summary.md", "benchmarks/2026-12-20-diagnostic-image-cap-12/trajectories.jsonl", "benchmarks/2026-12-20-oracle-replay/manifest.json", "benchmarks/2026-12-20-oracle-replay/scores.json", "benchmarks/2026-12-20-oracle-replay/summary.md", "benchmarks/2026-12-20-oracle-replay/trajectories.jsonl", "benchmarks/2026-12-20-smoke-leaderless/manifest.json", "benchmarks/2026-12-20-smoke-leaderless/scores.json", "benchmarks/2026-12-20-smoke-leaderless/summary.md", "benchmarks/2026-12-20-smoke-leaderless/trajectories.jsonl", "benchmarks/2026-12-20-smoke-native/manifest.json", "benchmarks/2026-12-20-smoke-native/scores.json", "benchmarks/2026-12-20-smoke-native/summary.md", "benchmarks/2026-12-20-smoke-native/trajectories.jsonl", "benchmarks/README.md"]
 depends_on: [W010]
-verified: {"W010": "b9088adcbd", "T010": "6817bc2aa5"}
+verified: {"W010": "681d6a641e", "T010": "6817bc2aa5"}
 test_result: "5/5 pass (pytest)"
 tested_fp: "f85a9bb6ad"
 ---
@@ -26,3 +26,5 @@ vLLM 0.27.1 cannot start Qwen3.5-2B; runs used 0.35.0. Step logs stayed on the p
 - 2026-12-20 by Claude (SDMAS session): Read every stored manifest and summary against D013 and T010. Ran the bench tests. (against W010@b9088a, T010@6817bc; tests 5/5 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): Listed the 21 stored benchmark files. Re-read manifests and summaries against D013 and T010. Ran the bench tests. (against W010@b9088a, T010@6817bc; tests 5/5 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): benchmarks/README.md gained the look-once section and a note that the first runs lacked the 512x512 picture size; earlier rows unchanged. (against W010@b9088a, T010@6817bc; tests 5/5 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): Stored baseline benchmark unchanged; upstream change does not alter it. (against W010@681d6a, T010@6817bc; tests 5/5 pass (pytest))
+- 2026-12-20 by Antigravity: Re-checked upstream W010; archived baseline runs unchanged. (against W010@681d6a, T010@6817bc; tests 5/5 pass (pytest))

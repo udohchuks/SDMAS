@@ -22,4 +22,4 @@ Supervised fine-tuning (SFT) prioritises successful examples of skills the team 
 
 Compare the prompted and trained teams on the same three held-out tasks. Report whether the selected checkpoint includes RL. A teacher-trained reference is optional and requires compatible demonstrations and spare funds. The primary outcome is completing a job without tool errors. Inspect handoffs and workspace conflicts separately to see whether gains extend beyond generating valid calls.
 
-The first paid check is capped at $1. If the team cannot produce replayable demonstrations, report that limitation. No experiments have been run. The [methodology](METHODOLOGY.md) defines the protocol, sampling rule, spending limits and evaluation.
+The first paid check is capped at $1. If the team cannot produce replayable demonstrations, report that limitation. Untrained baseline runs have started; see [benchmarks](benchmarks) and [HANDOFF.md](HANDOFF.md) for results and spend (about $1.25 by 20 Dec 2026, plus a running A40 pod at $0.59/h). No training has been run. The [methodology](METHODOLOGY.md) defines the protocol, sampling rule, spending limits and evaluation.

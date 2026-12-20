@@ -45,5 +45,17 @@ class TestReturns(unittest.TestCase):
             policy_loss(a, la, lb[:1])
 
 
+class TestGuards(unittest.TestCase):
+    # D010 T026 W027
+    def test_bad_inputs_refused(self):
+        from returns import cost_fractions, team_return
+        for call in (lambda: advantages([]), lambda: policy_loss([], [], []),
+                     lambda: cost_fractions(1, 0, {}, 5), lambda: cost_fractions(1, 10, {}, 0),
+                     lambda: team_return(True, 0, 0, 1.2, 0), lambda: team_return(True, 0, 0, 0.5, -0.1)):
+            with self.assertRaises(ValueError):
+                call()
+        self.assertAlmostEqual(team_return(False, 0, 0, 0.0, 0.5), -0.125)
+
+
 if __name__ == "__main__":
     unittest.main()

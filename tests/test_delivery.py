@@ -34,8 +34,11 @@ class TestDelivery(unittest.TestCase):
         for post in delivery.cases():
             other = post["args"]["to"]
             action = dict(agent=other, tool="pick_up_object", args={"object_id": "sugar_cube_2"})
-            rec = dict(steps=[post, action], ticks=[0, 1])
             unit = dict(targets={other: [1]}, ticks=[0, 1])
+            unread = dict(steps=[post, action], ticks=[0, 1])
+            self.assertEqual([e["role"] for e in extract.example(unread, unit, other)], ["own"])
+            # D006: the robot sees the post only after it reads the board.
+            rec = dict(unread, reads={other: [{"before": 1, "posts": [0]}]})
             view = extract.example(rec, unit, other)
             self.assertEqual([(e["role"], e["mask"]) for e in view], [("incoming", 0), ("own", 1)])
             self.assertEqual(view[0]["text"], post["args"]["message"])

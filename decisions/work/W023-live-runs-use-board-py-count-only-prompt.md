@@ -7,9 +7,9 @@ agent: Claude (SDMAS session)
 closes: [T022]
 files: ["liveboard.py", "claim.py", "tests/test_liveboard.py", "tests/test_public.py", "tests/test_team_prompt.py", "benchmarks/2026-12-20-board-smoke/board_log.json", "benchmarks/2026-12-20-board-smoke/live_sim_metrics.json"]
 depends_on: [W004, W022]
-verified: {"W004": "c61ea5b4c4", "W022": "27e0b1a4dd", "T022": "3cbc53d901"}
+verified: {"W004": "c61ea5b4c4", "W022": "f542238c7e", "T022": "3cbc53d901"}
 test_result: "7/7 pass (pytest)"
-tested_fp: "9029d115f8"
+tested_fp: "2ab8880366"
 ---
 
 ## Work
@@ -26,3 +26,4 @@ Posts still reach RoboTalk with a filled recipient so its validator and schedule
 ## Verification log
 
 - 2026-12-20 by Claude (SDMAS session): Read liveboard.py and claim.py against D006 and T022; ran the 7 board tests and checked the live board log on the pod. (against W004@c61ea5, W022@27e0b1, T022@3cbc53; tests 7/7 pass (pytest))
+- 2026-12-20 by Antigravity: Re-checked liveboard.py/claim.py after T027: unoffered/repeat read_messages logs act, invalid posts rejected, deferred posts confirmed on accepted deliver(). (against W004@c61ea5, W022@f54223, T022@3cbc53; tests 7/7 pass (pytest))

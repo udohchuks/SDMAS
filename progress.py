@@ -95,7 +95,8 @@ def _validator(trace):
 
     task = load_task_spec(trace["composite_task"])
     spec = SpecDrivenTaskValidator(task, TaskInstance(initial_state=trace["initial_state"]))
-    recorder = Recorder(spec)
+    # D005 T023 W024: leaderless runs need no opening exchange.
+    recorder = Recorder(spec, require_initial_communication=False)
     recorder.commits = []
     return recorder
 
@@ -120,7 +121,8 @@ def recorded_trail(trace, v, run):
         i = where[number]
         step = trace["steps"][i]
         commits.append({"index": i, "agent": step["agent"], "tool": step["tool"],
-                        "tick": ticks.get(i), "changes": diff(before, after), "after": after})
+                        "tick": ticks.get(i), "changes": diff(before, after),
+                        "before": before, "after": after})
     failed = where[run.step_error.step] if run.step_error is not None else None
     return {"commits": commits, "failed": failed, "goal_at": run.goal_at,
             "conflicts": list(run.conflicts), "final": snapshot(run.runtime_state)}
@@ -137,18 +139,27 @@ def handoffs(trace, base=None):
     """
     base = trail(trace) if base is None else base
     physical = [c for c in base["commits"] if c["tool"] not in _excluded()]
+    partner = {c["index"]: c for c in physical}
     links = []
     for k in physical:
         if not k["changes"]:
             continue
         probe = deepcopy(trace)
         probe["steps"][k["index"]].update(tool="get_image", args={"views": ["top_view"]})
-        failed = trail(probe)["failed"]
-        for j in physical:
-            if j["index"] == failed and j["agent"] != k["agent"]:
-                links.append({"enabler": k["index"], "outcome": j["index"],
-                              "by": k["agent"], "for": j["agent"],
-                              "changes": k["changes"]})
+        # D007 T023 W024: k's own later steps may fail first. Skip them and
+        # replay again until a partner step fails or the replay is clean.
+        while True:
+            failed = trail(probe)["failed"]
+            if failed is None:
+                break
+            if probe["steps"][failed]["agent"] != k["agent"]:
+                j = partner.get(failed)
+                if j is not None:
+                    links.append({"enabler": k["index"], "outcome": j["index"],
+                                  "by": k["agent"], "for": j["agent"],
+                                  "changes": k["changes"]})
+                break
+            probe["steps"][failed].update(tool="get_image", args={"views": ["top_view"]})
     return links
 
 
@@ -159,20 +170,25 @@ def milestones(trace, run=None):
     """
     run = trail(trace) if run is None else run
     rules = MILESTONES[trace["composite_task"]]
+    # D007 T023 W024: only a physical call that makes a condition true earns it.
+    physical = [c for c in run["commits"] if c["tool"] not in _excluded()]
     out = {}
     for name, (kind, holds) in rules.items():
         hits = [c["index"] for c in run["commits"] if holds(c["after"])]
         first = hits[0] if hits else None
         held = (first is not None) if kind == "historical" else holds(run["final"])
-        # Only the start of the surviving streak earns persistent credit.
-        credit = first
+        made = [c["index"] for c in physical if holds(c["after"]) and not holds(c["before"])]
+        credit = made[0] if made else None
         if kind == "persistent":
+            # Only the call that started the surviving streak earns credit.
             credit = None
             if held:
-                for commit in reversed(run["commits"]):
+                for commit in reversed(physical):
                     if not holds(commit["after"]):
                         break
-                    credit = commit["index"]
+                    if not holds(commit["before"]):
+                        credit = commit["index"]
+                        break
         out[name] = {"kind": kind, "first_at": first, "held_at": hits,
                      "credited_at": [credit] if credit is not None else [],
                      "held_at_end": held}

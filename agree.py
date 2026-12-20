@@ -56,10 +56,12 @@ def tool_quality(records):
 
 
 def main():
+    import sys
     from robotalk.evaluation import live_sim_eval as lse
 
     generate = lse.VllmPolicy.generate
     lse.VllmPolicy.generate = lambda self, feature: generate(self, adapt(feature))
+    sys.argv = [sys.argv[0], *look_once.arguments(sys.argv[1:])]  # D005 T025 W026
     lse.main()
 
 

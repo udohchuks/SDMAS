@@ -118,5 +118,71 @@ class TestLiveBoard(unittest.TestCase):
         self.assertEqual(live.tick, 1)
 
 
+class TestBoardSyncFixes(unittest.TestCase):
+    # D006 D018 T027
+    def test_unoffered_and_repeat_read_logs_act(self):
+        live = liveboard.LiveBoard()
+        live.next_cycle()
+        # Unoffered read (0 unread posts) still spends the slot and logs an act event.
+        live.turn("agent_0", Script(call("read_messages")))
+        self.assertIn(("agent_0", 0), live.board.slots)
+        self.assertTrue(live.can_read("agent_0"))
+        self.assertEqual(live.events, [{"tick": 0, "agent": "agent_0", "event": "act", "tool": "read_messages"}])
+        # Second read in the same cycle after reading once also logs an act event.
+        live.turn("agent_1", Script(call("communicate", {"message": "I will take A."})))
+        live.next_cycle()
+        live.turn("agent_0", Script(call("read_messages"), call("read_messages")))
+        self.assertIn(("agent_0", 1), live.board.slots)
+        self.assertEqual(live.events[-2:], [
+            {"tick": 1, "agent": "agent_0", "event": "read", "seqs": [0]},
+            {"tick": 1, "agent": "agent_0", "event": "act", "tool": "read_messages"},
+        ])
+
+    def test_invalid_post_not_published(self):
+        for args in ({"message": None}, {"message": "   "}, {"message": "hi", "extra": 1}):
+            live = liveboard.LiveBoard()
+            live.next_cycle()
+            live.turn("agent_0", Script(call("communicate", args)))
+            live.next_cycle()
+            self.assertEqual(live.board.posts, [])
+            self.assertEqual(live.events, [{"tick": 0, "agent": "agent_0", "event": "act", "tool": "communicate"}])
+
+    def test_deferred_post_requires_confirmation(self):
+        class Runtime:
+            def __init__(self, agent_id):
+                self.agent_id = agent_id
+                self.private_history = []
+
+            def deliver(self, step, clock=None):
+                self.private_history.append(step)
+
+        # 1. Accepted post publishes on next_cycle.
+        live = liveboard.LiveBoard(defer_posts=True)
+        rt = type("RT", (Runtime,), {"deliver": liveboard.private_deliver(Runtime.deliver, live)})
+        a0, a1 = rt("agent_0"), rt("agent_1")
+        live.next_cycle()
+        live.turn("agent_0", Script(call("communicate", {"message": "I will take A.", "releases": "fridge"})))
+        self.assertEqual(live.board.pending, [])
+        a0.deliver({"agent": "agent_0", "tool": "communicate", "args": {"message": "I will take A."}})
+        live.next_cycle()
+        self.assertEqual([(p["sender"], p["text"], p["release"]) for p in live.board.posts],
+                         [("agent_0", "I will take A.", "fridge")])
+        self.assertEqual(live.events, [{"tick": 0, "agent": "agent_0", "event": "post",
+                                        "text": "I will take A.", "release": "fridge"}])
+
+        # 2. Rejected post (error key from _handle_rejection) never publishes and logs act.
+        live.turn("agent_1", Script(call("communicate", {"message": "Bad release.", "releases": "nope"})))
+        a1.deliver({"agent": "agent_1", "tool": "communicate", "args": {"message": "Bad release."}, "error": "bad"})
+        live.next_cycle()
+        self.assertEqual(len(live.board.posts), 1)
+        self.assertEqual(live.events[-1], {"tick": 1, "agent": "agent_1", "event": "act", "tool": "communicate"})
+
+        # 3. Unconfirmed post is dropped and converted to act at next_cycle.
+        live.turn("agent_0", Script(call("communicate", {"message": "Never delivered."})))
+        live.next_cycle()
+        self.assertEqual(len(live.board.posts), 1)
+        self.assertEqual(live.events[-1], {"tick": 2, "agent": "agent_0", "event": "act", "tool": "communicate"})
+
+
 if __name__ == "__main__":
     unittest.main()

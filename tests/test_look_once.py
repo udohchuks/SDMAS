@@ -53,5 +53,27 @@ class TestLookOnce(unittest.TestCase):
         self.assertEqual(original, feature(5))
 
 
+class TestAuditFixes(unittest.TestCase):
+    # D005 D015 T025 W026
+    def test_last_message_is_user(self):
+        f = feature(5)
+        if f["messages"][-1]["role"] != "user":
+            f["messages"] = f["messages"][:-1]
+        out = adapt(f)
+        self.assertEqual(len(out["image_paths"]), 3)
+        self.assertIn(ACT_NOW, text(out["messages"][-1]))
+        self.assertEqual(adapt({"messages": [{"role": "system", "content": "s"}],
+                                "image_paths": [], "tool_schemas": []})["messages"][0]["role"], "system")
+
+    def test_full_mode_rejected(self):
+        import look_once
+        for args in (["--communication-mode", "full"], ["--communication-mode=full"]):
+            with self.assertRaises(ValueError):
+                look_once.arguments(args)
+        self.assertEqual(look_once.arguments(["--x"]), ["--x", "--communication-mode", "intermediate"])
+        self.assertEqual(look_once.arguments(["--communication-mode", "unguided"]),
+                         ["--communication-mode", "unguided"])
+
+
 if __name__ == "__main__":
     unittest.main()

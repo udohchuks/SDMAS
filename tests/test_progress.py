@@ -65,5 +65,39 @@ class TestProgress(unittest.TestCase):
         self.assertFalse(got["lemon_on_fish"]["held_at_end"])
         self.assertTrue(got["lemon_retrieved"]["held_at_end"])
 
+class TestAuditFixes(unittest.TestCase):
+    # D007 T023 W024
+    def test_message_earns_no_credit(self):
+        trace = fixture()
+        trace["initial_state"]["objects"]["lemon_wedge"]["location"] = "fish_plate"
+        trace["steps"] = [trace["steps"][2]]  # one communicate call
+        got = milestones(trace)
+        self.assertTrue(got["lemon_on_fish"]["held_at_end"])
+        self.assertEqual(got["lemon_on_fish"]["credited_at"], [])
+        self.assertEqual(got["lemon_retrieved"]["credited_at"], [])
+
+    def test_handoff_past_own_failure(self):
+        from unittest.mock import patch
+        import progress
+        trace = {"steps": [{"agent": "agent_0", "tool": "open_hinged_part", "args": {}},
+                           {"agent": "agent_0", "tool": "navigate_to_fixture", "args": {}},
+                           {"agent": "agent_1", "tool": "pick_up_object", "args": {}}]}
+        base = {"commits": [dict(index=0, agent="agent_0", tool="open_hinged_part", changes=[1]),
+                            dict(index=1, agent="agent_0", tool="navigate_to_fixture", changes=[1]),
+                            dict(index=2, agent="agent_1", tool="pick_up_object", changes=[1])]}
+
+        def fake(probe):
+            # Without step 0, step 1 fails first; without steps 0 and 1, step 2 fails.
+            removed = [i for i, s in enumerate(probe["steps"]) if s["tool"] == "get_image"]
+            if 0 not in removed:
+                return {"failed": None}
+            return {"failed": 1 if 1 not in removed else 2}
+
+        with patch.object(progress, "trail", fake), \
+                patch.object(progress, "_excluded", lambda: frozenset({"get_image"})):
+            links = progress.handoffs(trace, base)
+        self.assertEqual([(l["enabler"], l["outcome"]) for l in links], [(0, 2)])
+
+
 if __name__ == "__main__":
     unittest.main()

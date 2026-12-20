@@ -38,5 +38,12 @@ class TestSplit(unittest.TestCase):
         self.assertEqual(saved["robotalk_revision"], "f853248dfdadd1bb09639c528ad65ecfda26adb9")
 
 
+class TestSeed(unittest.TestCase):
+    # D012 T026 W027
+    def test_seed_recorded(self):
+        self.assertEqual(freeze(seed=999)["seed"], 999)
+        self.assertEqual(freeze()["seed"], SEED)
+
+
 if __name__ == "__main__":
     unittest.main()

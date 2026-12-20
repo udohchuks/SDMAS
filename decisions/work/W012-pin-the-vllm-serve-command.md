@@ -7,7 +7,7 @@ agent: Claude (SDMAS session)
 closes: [T011]
 files: ["serve.py", "tests/test_serve.py"]
 depends_on: [W011]
-verified: {"W011": "1cf3010bb3", "T011": "997cfa09be"}
+verified: {"W011": "60eba2d131", "T011": "997cfa09be"}
 test_result: "5/5 pass (pytest)"
 tested_fp: "8da3bb4843"
 ---
@@ -26,3 +26,5 @@ Nothing on a pod changes until the next paid run. The stopped pod still has the 
 - 2026-12-20 by Claude (SDMAS session): Compared serve.command() with the D013 server command. Ran the five serve tests. (against W011@868185, T011@87ad1d; tests 5/5 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): Added --mm-processor-kwargs 512x512 and --mm-processor-cache-gb 2 from configs/experiments.yaml. Ran the serve tests. (against W011@868185, T011@997cfa; tests 5/5 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): No change; upstream W011 README edit only. (against W011@1cf301, T011@997cfa; tests 5/5 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): serve.py unchanged; upstream change does not touch serving. (against W011@60eba2, T011@997cfa; tests 5/5 pass (pytest))
+- 2026-12-20 by Antigravity: Re-checked upstream W011; serve.py unchanged. (against W011@60eba2, T011@997cfa; tests 5/5 pass (pytest))

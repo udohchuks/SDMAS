@@ -86,5 +86,41 @@ class TestPublic(unittest.TestCase):
         self.assertEqual(claim.broadcast(bad, "agent_0"), bad)
 
 
+class TestBroadcastFixes(unittest.TestCase):
+    # D018 T024 W025
+    def test_keeps_metadata(self):
+        class Policy(str):
+            def __new__(cls, value, reasoning_text=""):
+                out = super().__new__(cls, value)
+                out.reasoning_text = reasoning_text
+                out.parser_recovery = ""
+                return out
+        reply = Policy('<tool_call>{"name":"communicate","arguments":{"message":"I will move A."}}</tool_call>',
+                       reasoning_text="why")
+        out = claim.broadcast(reply, "agent_0")
+        self.assertIs(type(out), Policy)
+        self.assertEqual((out.reasoning_text, out.parser_recovery), ("why", ""))
+        self.assertIn('"to": "agent_1"', out)
+
+    def test_every_tool_call(self):
+        call = '<tool_call>{"name":"communicate","arguments":{"message":"m%d"}}</tool_call>'
+        out = claim.broadcast("a " + call % 1 + " b " + call % 2 + " c", "agent_1")
+        self.assertEqual(out.count('"to": "agent_0"'), 2)
+        self.assertTrue(out.startswith("a ") and out.endswith(" c"))
+
+    def test_malformed_arguments_unchanged(self):
+        for bad in ("[]", '""', "0", "false", "null"):
+            reply = '<tool_call>{"name":"communicate","arguments":%s}</tool_call>' % bad
+            self.assertEqual(claim.broadcast(reply, "agent_0"), reply)
+
+    def test_history_hiding_parses_json(self):
+        line = '- agent=agent_0 tool=communicate args={"message":"say \\"to\\": \\"x\\" now","to":"agent_1"} FAILED: no'
+        self.assertEqual(claim._strip(line),
+                         '- agent=agent_0 tool=communicate args={"message":"say \\"to\\": \\"x\\" now"} FAILED: no')
+        for text in ('Notes: tool=communicate "to": "agent_1"',
+                     '- agent=agent_0 tool=communicate args=not json "to": "agent_1"'):
+            self.assertEqual(claim._strip(text), text)
+
+
 if __name__ == "__main__":
     unittest.main()

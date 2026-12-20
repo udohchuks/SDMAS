@@ -7,9 +7,9 @@ agent: Claude (SDMAS session)
 closes: [T021]
 files: ["claim.py", "tests/test_public.py", "benchmarks/public-board-probe.json"]
 depends_on: [W021]
-verified: {"W021": "afe56ec393", "T021": "80bbff2bd0"}
+verified: {"W021": "032d322ca6", "T021": "80bbff2bd0"}
 test_result: "6/6 pass (pytest)"
-tested_fp: "3c0cacd25e"
+tested_fp: "50db771bb3"
 ---
 
 ## Work
@@ -29,3 +29,5 @@ hide_recipients() strips `to` from communicate lines in the history the model re
 - 2026-12-20 by Claude (SDMAS session): Added the live public-board probe and its summary. Checked each stored reply: no 'to' from the model, delivered to the claimer. (against W021@ca5168, T021@66860d; tests 5/5 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): Read hide_recipients and the broadcast guards against T021; 6 public tests pass. (against W021@269557, T021@00b0bc; tests 6/6 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): Public schema, broadcast and hidden recipients unchanged; test_no_text_injection replaces the reminder test. (against W021@afe56e, T021@80bbff; tests 6/6 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): Public schema unchanged; recipient hiding now parses the args JSON and broadcast covers every call (T024). (against W021@c0fa7c, T021@80bbff; tests 6/6 pass (pytest))
+- 2026-12-20 by Antigravity: Re-checked claim.py after T024/T027: JSON-parsed recipient hiding and safe multi-call broadcast(). (against W021@032d32, T021@80bbff; tests 6/6 pass (pytest))

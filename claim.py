@@ -48,12 +48,27 @@ def adapt(feature, board_text=None, offer_read=False):
 
 
 # D018 T021 W022: RoboTalk stores a recipient; the model must never see one.
-_RECIPIENT = re.compile(r'"to":\s*"[^"]*",\s*|,\s*"to":\s*"[^"]*"|"to":\s*"[^"]*"')
+_HISTORY = re.compile(r"^(\s*- agent=\S+ tool=communicate args=)(.*)$")
+
+
+def _strip_line(line):
+    """Drop "to" from the JSON args of one communicate history line (T024)."""
+    match = _HISTORY.match(line)
+    if not match:
+        return line
+    try:
+        args, end = json.JSONDecoder().raw_decode(match.group(2))
+    except ValueError:
+        return line
+    if not isinstance(args, dict) or "to" not in args:
+        return line
+    args = {k: v for k, v in args.items() if k != "to"}
+    return (match.group(1) + json.dumps(args, ensure_ascii=True, separators=(",", ":"))
+            + match.group(2)[end:])
 
 
 def _strip(text):
-    return "\n".join(_RECIPIENT.sub("", line) if "tool=communicate" in line else line
-                     for line in text.split("\n"))
+    return "\n".join(_strip_line(line) for line in text.split("\n"))
 
 
 def hide_recipients(message):
@@ -87,25 +102,41 @@ def public_schemas(schemas):
     return out
 
 
+def _same_kind(reply, text):
+    """Rebuilt text keeps the reply's class and diagnostics (T024)."""
+    if type(reply) is str:
+        return text
+    out = str.__new__(type(reply), text)
+    out.__dict__.update(getattr(reply, "__dict__", {}))
+    return out
+
+
+# D018 T021 T024 W022 W025
 def broadcast(reply, actor, agents=("agent_0", "agent_1")):
-    """Address a communicate call to every other robot before RoboTalk sees it."""
-    if not isinstance(reply, str) or "<tool_call>" not in reply or "</tool_call>" not in reply:
+    """Address every communicate call to the other robot before RoboTalk sees it."""
+    if not isinstance(reply, str) or actor not in agents:
         return reply
-    head, rest = reply.split("<tool_call>", 1)
-    body, tail = rest.split("</tool_call>", 1)
-    try:
-        payload = json.loads(body)
-    except ValueError:
+    other = [a for a in agents if a != actor][0]  # two robots: the other one is everyone else
+    parts, rest, changed = [], str(reply), False
+    while "<tool_call>" in rest:
+        head, after = rest.split("<tool_call>", 1)
+        if "</tool_call>" not in after:
+            break
+        body, rest = after.split("</tool_call>", 1)
+        block = "<tool_call>" + body + "</tool_call>"
+        try:
+            payload = json.loads(body)
+        except ValueError:
+            payload = None
+        if (isinstance(payload, dict) and payload.get("name") == "communicate"
+                and isinstance(payload.get("arguments", {}), dict)):
+            payload["arguments"] = {**payload.get("arguments", {}), "to": other}
+            block = "<tool_call>\n" + json.dumps(payload) + "\n</tool_call>"
+            changed = True
+        parts.append(head + block)
+    if not changed:
         return reply
-    if not isinstance(payload, dict) or payload.get("name") != "communicate" or actor not in agents:
-        return reply
-    others = [a for a in agents if a != actor]
-    if not isinstance(payload.get("arguments") or {}, dict):
-        return reply
-    args = dict(payload.get("arguments") or {})
-    args["to"] = others[0]  # RoboTalk delivers to one ID; two robots make that everyone else.
-    payload["arguments"] = args
-    return head + "<tool_call>\n" + json.dumps(payload) + "\n</tool_call>" + tail
+    return _same_kind(reply, "".join(parts) + rest)
 
 
 def arguments(args):
@@ -119,7 +150,7 @@ def main():
     from robotalk.tasks.shared import scheduling  # live_sim_eval imports it per episode
 
     generate = live.VllmPolicy.generate
-    board = liveboard.LiveBoard()
+    board = liveboard.LiveBoard(defer_posts=True)  # D006 T027: publish only accepted posts
 
     # D006 T022 W023: every live turn goes through the shared board.
     def with_board(self, feature):
@@ -130,7 +161,7 @@ def main():
     argv = [sys.argv[0], *arguments(sys.argv[1:])]
     with patch.object(live.VllmPolicy, "generate", with_board), \
             patch.object(scheduling, "ConcurrentScheduler", liveboard.ticking(scheduling.ConcurrentScheduler, board)), \
-            patch.object(live.AgentRuntime, "deliver", liveboard.private_deliver(live.AgentRuntime.deliver)), \
+            patch.object(live.AgentRuntime, "deliver", liveboard.private_deliver(live.AgentRuntime.deliver, board)), \
             patch.object(sys, "argv", argv):
         try:
             live.main()

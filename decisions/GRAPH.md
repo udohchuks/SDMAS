@@ -49,6 +49,11 @@ graph TD
   T020["T020: Clarify teammate roles and useful progress messages"]:::task
   T021["T021: Make every message public: no recipient field, broadcast to all robots"]:::task
   T022["T022: Wire board.py into live runs"]:::task
+  T023["T023: Fix training-data extraction found by the audit"]:::task
+  T024["T024: Fix claim.py reply rewriting found by the audit"]:::task
+  T025["T025: Fix look-once crash and refuse coordinator mode"]:::task
+  T026["T026: Fix split seed, guards and evaluation inputs"]:::task
+  T027["T027: Fix board seq ordering, read_messages slot sync, and post confirmation"]:::task
   W001["W001: Verify native symbolic replay"]:::work
   W002["W002: Leaderless symbolic mode"]:::work
   W003["W003: Progress verifier and handoff credit"]:::work
@@ -72,6 +77,11 @@ graph TD
   W021["W021: Make teammate claims visible at tool selection"]:::work
   W022["W022: Public message board: hide the recipient and broadcast every post"]:::work
   W023["W023: Live runs use board.py: count-only prompts, optional free reads"]:::work
+  W024["W024: Fix training-data extraction"]:::work
+  W025["W025: Fix claim.py reply rewriting"]:::work
+  W026["W026: Fix look-once crash and mode guard"]:::work
+  W027["W027: Fix split seed, guards and evaluation inputs"]:::work
+  W028["W028: Fix board seq ordering, read_messages slot sync, and post confirmation"]:::work
   D001 --> D002
   D004 --> D005
   D005 --> D006
@@ -151,6 +161,37 @@ graph TD
   T021 --> T022
   D006 == implements ==> T022
   D018 == implements ==> T022
+  T003 --> T023
+  T005 --> T023
+  T014 --> T023
+  T015 --> T023
+  T019 --> T023
+  T022 --> T023
+  D005 == implements ==> T023
+  D006 == implements ==> T023
+  D007 == implements ==> T023
+  D008 == implements ==> T023
+  D009 == implements ==> T023
+  T021 --> T024
+  T022 --> T024
+  D006 == implements ==> T024
+  D018 == implements ==> T024
+  T012 --> T025
+  T013 --> T025
+  D005 == implements ==> T025
+  D015 == implements ==> T025
+  D016 == implements ==> T025
+  T006 --> T026
+  T008 --> T026
+  T009 --> T026
+  D010 == implements ==> T026
+  D011 == implements ==> T026
+  D012 == implements ==> T026
+  T022 --> T027
+  T023 --> T027
+  D006 == implements ==> T027
+  D008 == implements ==> T027
+  D018 == implements ==> T027
   T002 == closed by ==> W001
   W001 --> W002
   T001 == closed by ==> W002
@@ -198,6 +239,27 @@ graph TD
   W004 --> W023
   W022 --> W023
   T022 == closed by ==> W023
+  W003 --> W024
+  W005 --> W024
+  W016 --> W024
+  W017 --> W024
+  W020 --> W024
+  W023 --> W024
+  T023 == closed by ==> W024
+  W022 --> W025
+  W023 --> W025
+  T024 == closed by ==> W025
+  W013 --> W026
+  W015 --> W026
+  T025 == closed by ==> W026
+  W006 --> W027
+  W008 --> W027
+  W009 --> W027
+  T026 == closed by ==> W027
+  W023 --> W028
+  W024 --> W028
+  W025 --> W028
+  T027 == closed by ==> W028
   classDef acc fill:#d4f4dd,stroke:#2a7;
   classDef prop fill:#fff4cc,stroke:#c90;
   classDef task fill:#eadcff,stroke:#73c;
@@ -251,6 +313,11 @@ graph TD
 | [T020](tasks/T020-clarify-teammate-roles-and-useful-progre.md) | task | Clarify teammate roles and useful progress messages | active | T018, T019, D018 | ok |
 | [T021](tasks/T021-make-every-message-public-no-recipient-f.md) | task | Make every message public: no recipient field, broadcast to all robots | active | T020, D018 | ok |
 | [T022](tasks/T022-wire-board-py-into-live-runs.md) | task | Wire board.py into live runs | active | T004, T021, D006, D018 | ok |
+| [T023](tasks/T023-fix-training-data-extraction-found-by-th.md) | task | Fix training-data extraction found by the audit | active | T003, T005, T014, T015, T019, T022, D005, D006, D007, D008, D009 | ok |
+| [T024](tasks/T024-fix-claim-py-reply-rewriting-found-by-th.md) | task | Fix claim.py reply rewriting found by the audit | active | T021, T022, D006, D018 | ok |
+| [T025](tasks/T025-fix-look-once-crash-and-refuse-coordinat.md) | task | Fix look-once crash and refuse coordinator mode | active | T012, T013, D005, D015, D016 | ok |
+| [T026](tasks/T026-fix-split-seed-guards-and-evaluation-inp.md) | task | Fix split seed, guards and evaluation inputs | active | T006, T008, T009, D010, D011, D012 | ok |
+| [T027](tasks/T027-fix-board-seq-ordering-read-messages-slo.md) | task | Fix board seq ordering, read_messages slot sync, and post confirmation | active | T022, T023, D006, D008, D018 | ok |
 | [W001](work/W001-verify-native-symbolic-replay.md) | work | Verify native symbolic replay | done | T002 | ok |
 | [W002](work/W002-leaderless-symbolic-mode.md) | work | Leaderless symbolic mode | done | W001, T001 | ok |
 | [W003](work/W003-progress-verifier-and-handoff-credit.md) | work | Progress verifier and handoff credit | done | W001, T003 | ok |
@@ -274,6 +341,11 @@ graph TD
 | [W021](work/W021-make-teammate-claims-visible-at-tool-sel.md) | work | Make teammate claims visible at tool selection | done | W020, T020 | ok |
 | [W022](work/W022-public-message-board-hide-the-recipient-.md) | work | Public message board: hide the recipient and broadcast every post | done | W021, T021 | ok |
 | [W023](work/W023-live-runs-use-board-py-count-only-prompt.md) | work | Live runs use board.py: count-only prompts, optional free reads | done | W004, W022, T022 | ok |
+| [W024](work/W024-fix-training-data-extraction.md) | work | Fix training-data extraction | done | W003, W005, W016, W017, W020, W023, T023 | ok |
+| [W025](work/W025-fix-claim-py-reply-rewriting.md) | work | Fix claim.py reply rewriting | done | W022, W023, T024 | ok |
+| [W026](work/W026-fix-look-once-crash-and-mode-guard.md) | work | Fix look-once crash and mode guard | done | W013, W015, T025 | ok |
+| [W027](work/W027-fix-split-seed-guards-and-evaluation-inp.md) | work | Fix split seed, guards and evaluation inputs | done | W006, W008, W009, T026 | ok |
+| [W028](work/W028-fix-board-seq-ordering-read-messages-slo.md) | work | Fix board seq ordering, read_messages slot sync, and post confirmation | done | W023, W024, W025, T027 | ok |
 
 ## Tasks
 
@@ -301,6 +373,11 @@ graph TD
 | [T020](tasks/T020-clarify-teammate-roles-and-useful-progre.md) Clarify teammate roles and useful progress messages | D018 | `tests/test_team_prompt.py::TestTeamPrompt::test_identity`<br>`tests/test_team_prompt.py::TestTeamPrompt::test_updates`<br>`tests/test_team_prompt.py::TestTeamPrompt::test_complement`<br>`tests/test_team_prompt.py::TestTeamPrompt::test_probe_identity`<br>`tests/test_team_prompt.py::TestTeamPrompt::test_no_claim_injection` | Codex | W021 | active |
 | [T021](tasks/T021-make-every-message-public-no-recipient-f.md) Make every message public: no recipient field, broadcast to all robots | D018 | `tests/test_public.py::TestPublic::test_schema_has_no_recipient`<br>`tests/test_public.py::TestPublic::test_broadcast_fills_partner`<br>`tests/test_public.py::TestPublic::test_prompt_says_public`<br>`tests/test_public.py::TestPublic::test_no_text_injection`<br>`tests/test_public.py::TestPublic::test_history_has_no_recipient`<br>`tests/test_public.py::TestPublic::test_other_tools_unchanged` | unclaimed | W022 | active |
 | [T022](tasks/T022-wire-board-py-into-live-runs.md) Wire board.py into live runs | D006, D018 | `tests/test_liveboard.py::TestLiveBoard::test_post_visible_next_cycle`<br>`tests/test_liveboard.py::TestLiveBoard::test_prompt_shows_count_not_text`<br>`tests/test_liveboard.py::TestLiveBoard::test_read_is_free_and_once`<br>`tests/test_liveboard.py::TestLiveBoard::test_read_posts_stay_in_prompt`<br>`tests/test_liveboard.py::TestLiveBoard::test_no_native_text_delivery`<br>`tests/test_liveboard.py::TestLiveBoard::test_release_kept`<br>`tests/test_liveboard.py::TestLiveBoard::test_turn_flow` | unclaimed | W023 | active |
+| [T023](tasks/T023-fix-training-data-extraction-found-by-th.md) Fix training-data extraction found by the audit | D005, D006, D007, D008, D009 | `tests/test_extract.py::TestAuditFixes::test_silent_trace_accepted`<br>`tests/test_extract.py::TestAuditFixes::test_overlap_keeps_milestone`<br>`tests/test_extract.py::TestAuditFixes::test_prefix_rejects_protocol_error`<br>`tests/test_extract.py::TestAuditFixes::test_view_shows_read_posts_only`<br>`tests/test_extract.py::TestAuditFixes::test_units_feed_sampler`<br>`tests/test_progress.py::TestAuditFixes::test_message_earns_no_credit`<br>`tests/test_progress.py::TestAuditFixes::test_handoff_past_own_failure` | unclaimed | W024 | active |
+| [T024](tasks/T024-fix-claim-py-reply-rewriting-found-by-th.md) Fix claim.py reply rewriting found by the audit | D006, D018 | `tests/test_public.py::TestBroadcastFixes::test_keeps_metadata`<br>`tests/test_public.py::TestBroadcastFixes::test_every_tool_call`<br>`tests/test_public.py::TestBroadcastFixes::test_malformed_arguments_unchanged`<br>`tests/test_public.py::TestBroadcastFixes::test_history_hiding_parses_json` | unclaimed | W025 | active |
+| [T025](tasks/T025-fix-look-once-crash-and-refuse-coordinat.md) Fix look-once crash and refuse coordinator mode | D005, D015, D016 | `tests/test_look_once.py::TestAuditFixes::test_last_message_is_user`<br>`tests/test_look_once.py::TestAuditFixes::test_full_mode_rejected` | unclaimed | W026 | active |
+| [T026](tasks/T026-fix-split-seed-guards-and-evaluation-inp.md) Fix split seed, guards and evaluation inputs | D010, D011, D012 | `tests/test_split.py::TestSeed::test_seed_recorded`<br>`tests/test_returns.py::TestGuards::test_bad_inputs_refused`<br>`tests/test_evaluate.py::TestAuditFixes::test_selection_needs_matching_scenes`<br>`tests/test_evaluate.py::TestAuditFixes::test_from_live` | unclaimed | W027 | active |
+| [T027](tasks/T027-fix-board-seq-ordering-read-messages-slo.md) Fix board seq ordering, read_messages slot sync, and post confirmation | D006, D008, D018 | `tests/test_extract.py::TestBoardSyncFixes::test_board_reads_sorts_same_tick_posts`<br>`tests/test_extract.py::TestBoardSyncFixes::test_prefix_rejects_blocked_wait`<br>`tests/test_liveboard.py::TestBoardSyncFixes::test_unoffered_and_repeat_read_logs_act`<br>`tests/test_liveboard.py::TestBoardSyncFixes::test_invalid_post_not_published`<br>`tests/test_liveboard.py::TestBoardSyncFixes::test_deferred_post_requires_confirmation` | Antigravity | W028 | active |
 
 ## Work history
 
@@ -329,6 +406,11 @@ graph TD
 | 2026-12-20 | [W021](work/W021-make-teammate-claims-visible-at-tool-sel.md) Make teammate claims visible at tool selection | Codex | T020 | `claim.py`<br>`delivery.py`<br>`tests/test_team_prompt.py`<br>`benchmarks/claim-nudge-probe.json` | 5/5 pass (pytest) | done |
 | 2026-12-20 | [W022](work/W022-public-message-board-hide-the-recipient-.md) Public message board: hide the recipient and broadcast every post | Claude (SDMAS session) | T021 | `claim.py`<br>`tests/test_public.py`<br>`benchmarks/public-board-probe.json` | 6/6 pass (pytest) | done |
 | 2026-12-20 | [W023](work/W023-live-runs-use-board-py-count-only-prompt.md) Live runs use board.py: count-only prompts, optional free reads | Claude (SDMAS session) | T022 | `liveboard.py`<br>`claim.py`<br>`tests/test_liveboard.py`<br>`tests/test_public.py`<br>`tests/test_team_prompt.py`<br>`benchmarks/2026-12-20-board-smoke/board_log.json`<br>`benchmarks/2026-12-20-board-smoke/live_sim_metrics.json` | 7/7 pass (pytest) | done |
+| 2026-12-20 | [W024](work/W024-fix-training-data-extraction.md) Fix training-data extraction | Claude (SDMAS session) | T023 | `progress.py`<br>`extract.py`<br>`tests/test_extract.py`<br>`tests/test_progress.py`<br>`tests/test_split_progress.py`<br>`tests/test_reuse.py`<br>`tests/test_delivery.py` | 7/7 pass (pytest) | done |
+| 2026-12-20 | [W025](work/W025-fix-claim-py-reply-rewriting.md) Fix claim.py reply rewriting | Claude (SDMAS session) | T024 | `claim.py`<br>`tests/test_public.py` | 4/4 pass (pytest) | done |
+| 2026-12-20 | [W026](work/W026-fix-look-once-crash-and-mode-guard.md) Fix look-once crash and mode guard | Claude (SDMAS session) | T025 | `look_once.py`<br>`agree.py`<br>`tests/test_look_once.py` | 2/2 pass (pytest) | done |
+| 2026-12-20 | [W027](work/W027-fix-split-seed-guards-and-evaluation-inp.md) Fix split seed, guards and evaluation inputs | Claude (SDMAS session) | T026 | `split.py`<br>`returns.py`<br>`evaluate.py`<br>`tests/test_split.py`<br>`tests/test_returns.py`<br>`tests/test_evaluate.py` | 4/4 pass (pytest) | done |
+| 2026-12-20 | [W028](work/W028-fix-board-seq-ordering-read-messages-slo.md) Fix board seq ordering, read_messages slot sync, and post confirmation | Antigravity | T027 | `liveboard.py`<br>`extract.py`<br>`claim.py`<br>`tests/test_liveboard.py`<br>`tests/test_extract.py` | 5/5 pass (pytest) | done |
 
 ## Verification and approval log
 
@@ -446,38 +528,74 @@ graph TD
 | 2026-12-20 | T021 | by Claude (SDMAS session): Read D018 and T020. Samuel's 21:05 message makes every post public; tests named before code. (against T020@d57379, D018@255a3f) |
 | 2026-12-20 | T022 | by Claude (SDMAS session): Added the unread-only read offer to test_read_is_free_and_once. (against T004@091e3b, T021@80bbff, D006@fa1987, D018@255a3f) |
 | 2026-12-20 | T022 | by Claude (SDMAS session): Read D006, D018, T004 and T021. D006 rules out automatic text injection, so the claim reminder goes. Tests named before code. (against T004@091e3b, T021@00b0bc, D006@fa1987, D018@255a3f) |
+| 2026-12-20 | T023 | by Claude (SDMAS session): Read the audit findings against the implemented decisions and the tasks it depends on. Tests named before the fix was committed. (against T003@7976f0, T005@b6a4da, T014@90f7e4, T015@f98f6a, T019@bbdb68, T022@3cbc53, D005@bdd9bd, D006@fa1987, D007@3abb93, D008@25a075, D009@237d23) |
+| 2026-12-20 | T024 | by Claude (SDMAS session): Read the audit findings against the implemented decisions and the tasks it depends on. Tests named before the fix was committed. (against T021@80bbff, T022@3cbc53, D006@fa1987, D018@255a3f) |
+| 2026-12-20 | T025 | by Claude (SDMAS session): Read the audit findings against the implemented decisions and the tasks it depends on. Tests named before the fix was committed. (against T012@093753, T013@2d2a19, D005@bdd9bd, D015@ff0a16, D016@ba5d76) |
+| 2026-12-20 | T026 | by Claude (SDMAS session): Read the audit findings against the implemented decisions and the tasks it depends on. Tests named before the fix was committed. (against T006@fd5d0e, T008@5a375b, T009@97ac4e, D010@269e0e, D011@60073e, D012@c96b31) |
+| 2026-12-20 | T027 | by Antigravity: Checked D006 (public board, tick-boundary commit, accepted posts only, optional read once per cycle), D008 (clean prefixes and board-aligned local views), D018 (nonblocking claims), T022 and T023. (against T022@3cbc53, T023@6a8c1d, D006@fa1987, D008@25a075, D018@255a3f) |
+| 2026-12-20 | T027 | claimed by Antigravity |
 | 2026-12-20 | W001 | by Codex: Checked D004 and T002 against the native fixture and closed-fridge counterexample. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W001 | by Codex: Extracted fixture loading for reuse. Rechecked both original replay tests. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W002 | by Codex: Reviewed T001 and W001. Verified both start orders and preserved mutual exclusion. (against W001@5c489f, T001@ba6349; tests 3/3 pass (pytest)) |
+| 2026-12-20 | W003 | by Antigravity: Re-checked progress.py after T023/T027: leaderless validator, physical-only milestone transitions, handoff skip-own-failure. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W003 | by Claude (SDMAS session): Read T003 and W001. Ran the five progress tests against RoboTalk f853248. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W003 | by Claude (SDMAS session): progress.py changed under T023: no forced opening exchange, physical-only credit, handoff search past own failures. Original T003 behaviour kept; its tests pass. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W003 | by Codex: Rechecked T003 and W001 after adding machine state and surviving placement credit. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W003 | by Codex: Reviewed upstream records for T015. Rechecked W003 after sharing the original replay across handoff and milestone verification. Prefix and counterfactual replays remain independent. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W004 | by Claude (SDMAS session): Read T004 and D006. Ran the seven board tests. (against T004@091e3b; tests 7/7 pass (pytest)) |
+| 2026-12-20 | W005 | by Antigravity: Re-checked extract.py after T023/T027: board_reads() sorts same-tick posts like Board.commit(); _clean_prefix() rejects conflicts, protocol, and blocked; milestones kept on handoff overlap. (against W003@5b0699, T005@b6a4da; tests 7/7 pass (pytest)) |
 | 2026-12-20 | W005 | by Claude (SDMAS session): Read T005, T003 and W003. Ran the seven extraction tests. (against W003@1f78c2, T005@b6a4da; tests 7/7 pass (pytest)) |
+| 2026-12-20 | W005 | by Claude (SDMAS session): extract.py changed under T023: board-read views, unit ids and milestone lists, stricter clean prefix. T005 intent kept; tests updated for D006 reads. (against W003@5b0699, T005@b6a4da; tests 7/7 pass (pytest)) |
 | 2026-12-20 | W005 | by Codex: Checked T005, W003 and use of surviving credit indices during extraction. (against W003@a084d5, T005@b6a4da; tests 7/7 pass (pytest)) |
 | 2026-12-20 | W005 | by Codex: Reviewed upstream records for T015. Rechecked W005 after sharing the original replay across handoff and milestone verification. Prefix and counterfactual replays remain independent. (against W003@820495, T005@b6a4da; tests 7/7 pass (pytest)) |
+| 2026-12-20 | W006 | by Antigravity: Re-checked split.py after T026: freeze() records the passed seed argument; frozen manifest unchanged. (against W001@5c489f, T006@fd5d0e; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W006 | by Claude (SDMAS session): Read T006, D012 and W001. Ran the four split tests; manifest regenerated and matches. (against W001@5c489f, T006@fd5d0e; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W006 | by Claude (SDMAS session): split.py records the given seed (T026). The frozen manifest used the default seed and is unchanged. (against W001@5c489f, T006@fd5d0e; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W007 | by Antigravity: Re-checked upstream W005; sampler.py unchanged and now fed by extract.record() units. (against W005@014480, T007@0818b6; tests 7/7 pass (pytest)) |
 | 2026-12-20 | W007 | by Claude (SDMAS session): Read the task and its decision. Ran its tests. (against W005@8d7e90, T007@0818b6; tests 7/7 pass (pytest)) |
+| 2026-12-20 | W007 | by Claude (SDMAS session): Sampler code unchanged; upstream records now emit the id, milestones and views fields it reads. (against W005@603a63, T007@0818b6; tests 7/7 pass (pytest)) |
 | 2026-12-20 | W007 | by Codex: Reviewed T007 and W005. The sampler unit format is unchanged. (against W005@99a342, T007@0818b6; tests 7/7 pass (pytest)) |
 | 2026-12-20 | W007 | by Codex: Reviewed upstream records for T015. Rechecked W007 after sharing the original replay across handoff and milestone verification. Prefix and counterfactual replays remain independent. (against W005@a053cd, T007@0818b6; tests 7/7 pass (pytest)) |
+| 2026-12-20 | W008 | by Antigravity: Re-checked returns.py after T026: added input bounds guards; formulas unchanged. (against T008@5a375b; tests 6/6 pass (pytest)) |
 | 2026-12-20 | W008 | by Claude (SDMAS session): Read the task and its decision. Ran its tests. (against T008@5a375b; tests 6/6 pass (pytest)) |
+| 2026-12-20 | W008 | by Claude (SDMAS session): returns.py now refuses empty groups, zero budgets and progress outside 0 to 1 (T026). Formulas unchanged. (against T008@5a375b; tests 6/6 pass (pytest)) |
+| 2026-12-20 | W009 | by Antigravity: Re-checked evaluate.py after T026: added from_live() and matching/non-empty dev-scene checks. (against T009@97ac4e; tests 7/7 pass (pytest)) |
 | 2026-12-20 | W009 | by Claude (SDMAS session): Read the task and its decision. Ran its tests. (against T009@97ac4e; tests 7/7 pass (pytest)) |
+| 2026-12-20 | W009 | by Claude (SDMAS session): evaluate.py adds from_live and scene checks in select_checkpoint (T026). compare unchanged. (against T009@97ac4e; tests 7/7 pass (pytest)) |
+| 2026-12-20 | W010 | by Antigravity: Re-checked upstream W006; bench.py unchanged. (against W006@5601b1, T010@6817bc; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W010 | by Claude (SDMAS session): Read T010, D013 and W006. Ran the five bench tests. (against W006@c0a4fd, T010@6817bc; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W010 | by Claude (SDMAS session): bench.py unchanged; upstream evaluation change does not alter its scoring. (against W006@5601b1, T010@6817bc; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W011 | by Antigravity: Re-checked upstream W010; archived baseline runs unchanged. (against W010@681d6a, T010@6817bc; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W011 | by Claude (SDMAS session): Listed the 21 stored benchmark files. Re-read manifests and summaries against D013 and T010. Ran the bench tests. (against W010@b9088a, T010@6817bc; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W011 | by Claude (SDMAS session): Read every stored manifest and summary against D013 and T010. Ran the bench tests. (against W010@b9088a, T010@6817bc; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W011 | by Claude (SDMAS session): Stored baseline benchmark unchanged; upstream change does not alter it. (against W010@681d6a, T010@6817bc; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W011 | by Claude (SDMAS session): benchmarks/README.md gained the look-once section and a note that the first runs lacked the 512x512 picture size; earlier rows unchanged. (against W010@b9088a, T010@6817bc; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W012 | by Antigravity: Re-checked upstream W011; serve.py unchanged. (against W011@60eba2, T011@997cfa; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W012 | by Claude (SDMAS session): Added --mm-processor-kwargs 512x512 and --mm-processor-cache-gb 2 from configs/experiments.yaml. Ran the serve tests. (against W011@868185, T011@997cfa; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W012 | by Claude (SDMAS session): Compared serve.command() with the D013 server command. Ran the five serve tests. (against W011@868185, T011@87ad1d; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W012 | by Claude (SDMAS session): No change; upstream W011 README edit only. (against W011@1cf301, T011@997cfa; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W012 | by Claude (SDMAS session): serve.py unchanged; upstream change does not touch serving. (against W011@60eba2, T011@997cfa; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W013 | by Antigravity: Re-checked look_once.py after T025: handles last message being user turn and refuses full mode. (against W012@0e1b73, T012@093753; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W013 | by Claude (SDMAS session): No change to look_once; re-ran its tests. (against W012@07d804, T012@093753; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W013 | by Claude (SDMAS session): No change; upstream README edit only. (against W012@ac54b0, T012@093753; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W013 | by Claude (SDMAS session): Read adapt against D015's three rules and RoboTalk's request format (tool_schemas, image slots). Ran the five tests. (against W012@236f25, T012@d90ada; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W013 | by Claude (SDMAS session): look_once.py finds the user turn anywhere and refuses full mode (T025). Picture and act-now rules unchanged. (against W012@0e1b73, T012@093753; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W014 | by Antigravity: Re-checked upstream W013; archived look-once runs unchanged. (against W013@9e50e0, T012@093753; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W014 | by Claude (SDMAS session): Read both manifests and summaries; checked the README table against the analysis output. Ran the look-once tests. (against W013@ba974b, T012@093753; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W014 | by Claude (SDMAS session): Stored benchmark unchanged; look_once fix does not alter recorded runs. (against W013@9e50e0, T012@093753; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W015 | by Antigravity: Re-checked agree.py after T025: uses look_once.arguments() to refuse full mode. (against W014@47ee92, T013@2d2a19; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W015 | by Claude (SDMAS session): Fixed tool_quality: a physical call counts as accepted only when RoboTalk's sim_success is not False, and its cause falls back to sim_error (matches live_sim_eval lines 1789-1799, 1939). Extended test_tool_quality_counts with a simulator failure. (against W014@bec1d3, T013@2d2a19; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W015 | by Claude (SDMAS session): Read agree.py against D016's rules; checked the rule text has no leader words. Ran the five tests and the full suite. (against W014@bec1d3, T013@2d2a19; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W015 | by Claude (SDMAS session): agree.py now refuses full mode through look_once.arguments (T025). The agree rule is unchanged. (against W014@47ee92, T013@2d2a19; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W016 | by Antigravity: Re-checked progress.py/extract.py after T023/T027; split milestone tests updated for before/tool fields. (against W003@5b0699, W005@014480, T014@90f7e4; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W016 | by Claude (SDMAS session): Split milestones unchanged; credit now needs a physical call that made the condition true (T023). Synthetic commits in tests name tool and before state. (against W003@5b0699, W005@603a63, T014@90f7e4; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W016 | by Codex: Checked T014 and W003/W005 against pinned goal conditions and partial, reversed and restored progress. (against W003@a084d5, W005@99a342, T014@90f7e4; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W016 | by Codex: Reviewed upstream records for T015. Rechecked W016 after sharing the original replay across handoff and milestone verification. Prefix and counterfactual replays remain independent. (against W003@820495, W005@a053cd, T014@90f7e4; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W017 | by Antigravity: Re-checked upstream W016; single base replay preserved and test_reuse hashes re-baselined. (against W016@961157, T015@f98f6a; tests 3/3 pass (pytest)) |
+| 2026-12-20 | W017 | by Claude (SDMAS session): Shared replay kept. Record hashes re-baselined for the T023 record format; replay counts unchanged. (against W016@2800fa, T015@f98f6a; tests 3/3 pass (pytest)) |
 | 2026-12-20 | W017 | by Codex: Reviewed upstream records for T015. Rechecked W017 after sharing the original replay across handoff and milestone verification. Prefix and counterfactual replays remain independent. (against W016@f4a005, T015@f98f6a; tests 3/3 pass (pytest)) |
+| 2026-12-20 | W018 | by Antigravity: Re-checked claim.py after T024/T027: broadcast keeps metadata and handles all blocks; main() uses defer_posts=True. (against W002@56719b, W015@e93c36, T018@9ad085; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W018 | by Claude (SDMAS session): claim.py broadcast rewritten under T024; the claim-and-go profile is unchanged. (against W002@56719b, W015@e93c36, T018@9ad085; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W018 | by Claude (SDMAS session): claim.py changed under T020 (rule wording, reminder, nudge). W018's smoke benchmark refers to the earlier prompt, as W021 records. Nonblocking behaviour and the unguided profile are unchanged; test_claim passes. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W018 | by Claude (SDMAS session): claim.py gained hide_recipients and safer broadcast (T021); this record's behaviour is unchanged. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W018 | by Claude (SDMAS session): claim.py gained public_schemas and broadcast (T021). The claim-and-go rule and nonblocking flow are unchanged. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
@@ -486,22 +604,38 @@ graph TD
 | 2026-12-20 | W018 | by Codex: Read W002, W015 and T018. Replayed an announcement followed directly by fridge opening and checked conflicting actions. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W018 | by Codex: Reviewed T020 and upstream records. Checked the shared goal, both identities, next-turn action and latest claim reminder. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W018 | by Codex: Reviewed W002, W015 and T018. The revised prompt keeps the nonblocking profile and resource checks. Smoke results describe the earlier wording. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W019 | by Antigravity: Re-checked upstream W010/W015; archived paired runs unchanged. (against W010@681d6a, W015@e93c36, T016@037c46; tests 3/3 pass (pytest)) |
+| 2026-12-20 | W019 | by Claude (SDMAS session): Paired-run benchmarks unchanged; upstream fixes do not alter stored results. (against W010@681d6a, W015@e93c36, T016@037c46; tests 3/3 pass (pytest)) |
 | 2026-12-20 | W019 | by Codex: Read T016, W010 and W015. Matched all 36 scene-pass keys and recomputed both tool reports. (against W010@b9088a, W015@66ae47, T016@037c46; tests 3/3 pass (pytest)) |
+| 2026-12-20 | W020 | by Antigravity: Re-checked upstream W005/W018; test_delivery updated for explicit board read. (against W005@014480, W018@5ba3f7, T019@bbdb68; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W020 | by Claude (SDMAS session): Re-checked after W018 re-verification; delivery.py and its diagnostic are unchanged. (against W005@a053cd, W018@e2210a, T019@bbdb68; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W020 | by Claude (SDMAS session): claim.py gained hide_recipients and safer broadcast (T021); this record's behaviour is unchanged. (against W005@a053cd, W018@b262f3, T019@bbdb68; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W020 | by Claude (SDMAS session): claim.py now wires liveboard and has no reminder (T022, D006 rules out injected text). This record's own behaviour is otherwise unchanged. (against W005@a053cd, W018@52c92e, T019@bbdb68; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W020 | by Claude (SDMAS session): delivery.py unchanged; its requests now see the public schema through claim.adapt. (against W005@a053cd, W018@7588f6, T019@bbdb68; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W020 | by Claude (SDMAS session): test_delivery now adds the board read before the post is visible, as D006 requires. delivery.py unchanged. (against W005@603a63, W018@23eb52, T019@bbdb68; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W020 | by Codex: Read T019, W005 and W018, checked the native request before and after delivery and ran the four cases on Qwen. (against W005@a053cd, W018@1c89fb, T019@bbdb68; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W020 | by Codex: Reviewed T020 and upstream records. Checked the shared goal, both identities, next-turn action and latest claim reminder. (against W005@a053cd, W018@2f35b3, T019@bbdb68; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W020 | by Codex: Reviewed W005, W018 and T019. The probe now passes agent_id like live evaluation. Original findings describe the previous prompt. (against W005@a053cd, W018@ff83ae, T019@bbdb68; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W021 | by Antigravity: Re-checked claim.py after T024/T027; prompt rules preserved with board-only delivery. (against W020@5290bd, T020@9eac42; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W021 | by Claude (SDMAS session): Added the nudge probe result file and its summary. Read the stored replies against the four delivery cases. (against W020@db4b3f, T020@d57379; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W021 | by Claude (SDMAS session): Continued Codex's T020 work: added the 'use communicate now' nudge when the acting robot has no unfailed claim of its own, as test_latest_claim expects. The nudge never blocks an action (D018). (against W020@db4b3f, T020@d57379; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W021 | by Claude (SDMAS session): claim.py edits are T024 only; the team prompt and no-injection rule are unchanged. (against W020@e993c2, T020@9eac42; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W021 | by Claude (SDMAS session): claim.py gained hide_recipients and safer broadcast (T021); this record's behaviour is unchanged. (against W020@5edc53, T020@d57379; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W021 | by Claude (SDMAS session): claim.py now wires liveboard and has no reminder (T022, D006 rules out injected text). This record's own behaviour is otherwise unchanged. (against W020@bc43e4, T020@9eac42; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W021 | by Claude (SDMAS session): test_identity now expects 'Your teammate is' instead of 'send messages only to', per Samuel's public-message rule. The nudge is unchanged. (against W020@5fcb7a, T020@d57379; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W021 | by Codex: Reviewed T020 and upstream records. Checked the shared goal, both identities, next-turn action and latest claim reminder. (against W020@bc8fc0, T020@d57379; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W022 | by Antigravity: Re-checked claim.py after T024/T027: JSON-parsed recipient hiding and safe multi-call broadcast(). (against W021@032d32, T021@80bbff; tests 6/6 pass (pytest)) |
 | 2026-12-20 | W022 | by Claude (SDMAS session): Added the live public-board probe and its summary. Checked each stored reply: no 'to' from the model, delivered to the claimer. (against W021@ca5168, T021@66860d; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W022 | by Claude (SDMAS session): Public schema unchanged; recipient hiding now parses the args JSON and broadcast covers every call (T024). (against W021@c0fa7c, T021@80bbff; tests 6/6 pass (pytest)) |
 | 2026-12-20 | W022 | by Claude (SDMAS session): Public schema, broadcast and hidden recipients unchanged; test_no_text_injection replaces the reminder test. (against W021@afe56e, T021@80bbff; tests 6/6 pass (pytest)) |
 | 2026-12-20 | W022 | by Claude (SDMAS session): Read claim.py against T021 and ran the five public-message tests. (against W021@ca5168, T021@66860d; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W022 | by Claude (SDMAS session): Read hide_recipients and the broadcast guards against T021; 6 public tests pass. (against W021@269557, T021@00b0bc; tests 6/6 pass (pytest)) |
+| 2026-12-20 | W023 | by Antigravity: Re-checked liveboard.py/claim.py after T027: unoffered/repeat read_messages logs act, invalid posts rejected, deferred posts confirmed on accepted deliver(). (against W004@c61ea5, W022@f54223, T022@3cbc53; tests 7/7 pass (pytest)) |
 | 2026-12-20 | W023 | by Claude (SDMAS session): Read liveboard.py and claim.py against D006 and T022; ran the 7 board tests and checked the live board log on the pod. (against W004@c61ea5, W022@27e0b1, T022@3cbc53; tests 7/7 pass (pytest)) |
+| 2026-12-20 | W024 | by Antigravity: Verified T023 changes in progress.py/extract.py alongside T027 board_reads/blocked fixes. (against W003@5b0699, W005@014480, W016@961157, W017@740822, W020@5290bd, W023@ae0725, T023@6a8c1d; tests 7/7 pass (pytest)) |
+| 2026-12-20 | W025 | by Antigravity: Verified T024 changes in claim.py and tests/test_public.py. (against W022@f54223, W023@ae0725, T024@42a2b9; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W026 | by Antigravity: Verified T025 changes in look_once.py, agree.py, and tests/test_look_once.py. (against W013@9e50e0, W015@e93c36, T025@dcde3d; tests 2/2 pass (pytest)) |
+| 2026-12-20 | W026 | by Claude (SDMAS session): Read look_once.py and agree.py against T025; the 2 new tests fail on the previous look_once.py and pass now. (against W013@9e50e0, W015@e93c36, T025@dcde3d; tests 2/2 pass (pytest)) |
+| 2026-12-20 | W027 | by Antigravity: Verified T026 changes in split.py, returns.py, evaluate.py, and their tests. (against W006@5601b1, W008@e2f2ac, W009@7aa39b, T026@331468; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W027 | by Claude (SDMAS session): Read split.py, returns.py and evaluate.py against T026; the 4 new tests pass. (against W006@5601b1, W008@e2f2ac, W009@7aa39b, T026@331468; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W028 | by Antigravity: Verified T027 changes in liveboard.py, extract.py, claim.py, tests/test_liveboard.py, and tests/test_extract.py. (against W023@ae0725, W024@f28957, W025@08d194, T027@794c2d; tests 5/5 pass (pytest)) |

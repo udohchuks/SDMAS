@@ -58,7 +58,7 @@ def freeze(seed=SEED):
     rest = sorted(set(off["train_tasks"]) - set(train))
     dev = rng.sample(rest, 1)
     test = [rng.choice(phase) for phase in thirds(off["held_out_tasks"], lens)]
-    return {"robotalk_revision": REV, "split_file": SPLIT_FILE, "seed": SEED,
+    return {"robotalk_revision": REV, "split_file": SPLIT_FILE, "seed": seed,  # D012 T026 W027
             "difficulty": "physical skills in the example solution of the verified spec",
             "lengths": lens, "train": train, "development": dev, "test": test}
 

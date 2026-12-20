@@ -30,11 +30,12 @@ class TestReuse(unittest.TestCase):
         self.assertTrue(any(len(c["steps"]) == len(trace["steps"]) and c != trace for c in calls))
 
     def test_same_targets(self):
-        # Canonical records from W016 before sharing the replay.
+        # Canonical records, re-baselined by W024 after the T023 record format
+        # (unit ids, milestone lists, board reads, clean-prefix checks).
         for trace, expected in [
-            (fixture(), "7282af2d64a788a759734a4b2b19db120bc75de34a65ba3aba7c042eb07c4e92"),
-            (failed_trace()[0], "7aacf8a611dc157c326cab0a9748e9a1a18f00c77af2a2a1c17068a94dbce38c"),
-            (clean_trace(), "27ceb9ad498ee3f61ff37a1dcee16f6c983c8be1a916751a076e16be796dc2cc"),
+            (fixture(), "e8d57fd4f7f1f3d612e0eb9821dc1bd5acc5f84a69111ff6c9e9269e8e1a5c95"),
+            (failed_trace()[0], "e5ffeaa302b410d21bc1adad9750071dcd2247ce092963f68d9002e027035441"),
+            (clean_trace(), "4f213feb434633488a1bd95d56137cf5fbed5d747397142286c287f159a76c69"),
         ]:
             data = json.dumps(record(trace), sort_keys=True).encode()
             self.assertEqual(hashlib.sha256(data).hexdigest(), expected)

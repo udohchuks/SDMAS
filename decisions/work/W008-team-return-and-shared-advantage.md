@@ -9,7 +9,7 @@ files: ["returns.py", "tests/test_returns.py"]
 depends_on: []
 verified: {"T008": "5a375b3896"}
 test_result: "6/6 pass (pytest)"
-tested_fp: "410f9cd572"
+tested_fp: "82e56c5c64"
 ---
 
 ## Work
@@ -24,3 +24,5 @@ METHODOLOGY says a maximum-cost success scores "at least 0.55". With weights 0.1
 ## Verification log
 
 - 2026-12-20 by Claude (SDMAS session): Read the task and its decision. Ran its tests. (against T008@5a375b; tests 6/6 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): returns.py now refuses empty groups, zero budgets and progress outside 0 to 1 (T026). Formulas unchanged. (against T008@5a375b; tests 6/6 pass (pytest))
+- 2026-12-20 by Antigravity: Re-checked returns.py after T026: added input bounds guards; formulas unchanged. (against T008@5a375b; tests 6/6 pass (pytest))

@@ -7,9 +7,9 @@ agent: Codex
 closes: [T018]
 files: ["claim.py", "tests/test_claim.py", "benchmarks/2026-12-20-claim-lemon-smoke/manifest.json", "benchmarks/2026-12-20-claim-lemon-smoke/scores.json", "benchmarks/2026-12-20-claim-lemon-smoke/summary.md", "benchmarks/2026-12-20-claim-lemon-smoke/trajectories.jsonl"]
 depends_on: [W002, W015]
-verified: {"W002": "56719b3bae", "W015": "66ae47b88f", "T018": "9ad085abfb"}
+verified: {"W002": "56719b3bae", "W015": "e93c36fe7f", "T018": "9ad085abfb"}
 test_result: "4/4 pass (pytest)"
-tested_fp: "c2f4b3d25f"
+tested_fp: "649aa0634d"
 ---
 
 ## Work
@@ -33,3 +33,5 @@ Live messages still use RoboTalk's two-agent transport. The optional-read public
 - 2026-12-20 by Claude (SDMAS session): claim.py gained public_schemas and broadcast (T021). The claim-and-go rule and nonblocking flow are unchanged. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): claim.py gained hide_recipients and safer broadcast (T021); this record's behaviour is unchanged. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): claim.py now wires liveboard and has no reminder (T022, D006 rules out injected text). This record's own behaviour is otherwise unchanged. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): claim.py broadcast rewritten under T024; the claim-and-go profile is unchanged. (against W002@56719b, W015@e93c36, T018@9ad085; tests 4/4 pass (pytest))
+- 2026-12-20 by Antigravity: Re-checked claim.py after T024/T027: broadcast keeps metadata and handles all blocks; main() uses defer_posts=True. (against W002@56719b, W015@e93c36, T018@9ad085; tests 4/4 pass (pytest))

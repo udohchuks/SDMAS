@@ -7,9 +7,9 @@ agent: Codex
 closes: [T015]
 files: ["progress.py", "extract.py", "tests/test_reuse.py"]
 depends_on: [W016]
-verified: {"W016": "f4a005a808", "T015": "f98f6adb62"}
+verified: {"W016": "961157342d", "T015": "f98f6adb62"}
 test_result: "3/3 pass (pytest)"
-tested_fp: "1f5a4f1243"
+tested_fp: "46564a70a2"
 ---
 
 ## Work
@@ -24,3 +24,5 @@ This measures CPU extraction only. GPU savings are unmeasured.
 ## Verification log
 
 - 2026-12-20 by Codex: Reviewed upstream records for T015. Rechecked W017 after sharing the original replay across handoff and milestone verification. Prefix and counterfactual replays remain independent. (against W016@f4a005, T015@f98f6a; tests 3/3 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): Shared replay kept. Record hashes re-baselined for the T023 record format; replay counts unchanged. (against W016@2800fa, T015@f98f6a; tests 3/3 pass (pytest))
+- 2026-12-20 by Antigravity: Re-checked upstream W016; single base replay preserved and test_reuse hashes re-baselined. (against W016@961157, T015@f98f6a; tests 3/3 pass (pytest))

@@ -62,5 +62,23 @@ class TestEvaluate(unittest.TestCase):
             select_checkpoint(leak, test_tasks=["serve_meal_juice"])
 
 
+class TestAuditFixes(unittest.TestCase):
+    # D011 T026 W027
+    def test_selection_needs_matching_scenes(self):
+        with self.assertRaises(EvaluationError):
+            select_checkpoint({"a": {}}, test_tasks=[])
+        with self.assertRaises(EvaluationError):
+            select_checkpoint({"a": {("x", 0): 1.0}, "b": {("x", 1): 1.0}}, test_tasks=[])
+
+    def test_from_live(self):
+        from evaluate import from_live, solved
+        live = [{"task_name": "t", "trajectory_id": "traj_0", "fsm_goal_satisfied": True, "rejected_total": 0},
+                {"task_name": "t", "trajectory_id": "traj_1", "fsm_goal_satisfied": True, "rejected_total": 2}]
+        got = from_live(live)
+        self.assertEqual([solved(got[k]) for k in sorted(got)], [True, False])
+        with self.assertRaises(EvaluationError):
+            from_live(live + live[:1])
+
+
 if __name__ == "__main__":
     unittest.main()

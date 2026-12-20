@@ -9,7 +9,7 @@ files: ["split.py", "tests/test_split.py", "splits/sdmas_5_1_3.json"]
 depends_on: [W001]
 verified: {"W001": "5c489f918f", "T006": "fd5d0e46a1"}
 test_result: "4/4 pass (pytest)"
-tested_fp: "234972db90"
+tested_fp: "e0724d295a"
 ---
 
 ## Work
@@ -24,3 +24,5 @@ D012 says "the pinned dataset"; the length comes from the example solution in th
 ## Verification log
 
 - 2026-12-20 by Claude (SDMAS session): Read T006, D012 and W001. Ran the four split tests; manifest regenerated and matches. (against W001@5c489f, T006@fd5d0e; tests 4/4 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): split.py records the given seed (T026). The frozen manifest used the default seed and is unchanged. (against W001@5c489f, T006@fd5d0e; tests 4/4 pass (pytest))
+- 2026-12-20 by Antigravity: Re-checked split.py after T026: freeze() records the passed seed argument; frozen manifest unchanged. (against W001@5c489f, T006@fd5d0e; tests 4/4 pass (pytest))

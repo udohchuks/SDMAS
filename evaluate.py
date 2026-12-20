@@ -42,11 +42,31 @@ def compare(prompted, trained):
             "trained_label": "SFT + RL" if trained["includes_rl"] else "SFT-only"}
 
 
+# D011 T026 W027
+def from_live(records):
+    """RoboTalk live records as results keyed by (task, trajectory)."""
+    out = {}
+    for r in records:
+        key = (r["task_name"], r["trajectory_id"])
+        if key in out:
+            raise EvaluationError(f"scene {key} appears twice")
+        out[key] = {"complete": bool(r["fsm_goal_satisfied"]),
+                    "rejected_calls": int(r.get("rejected_total") or 0)}
+    return out
+
+
 def select_checkpoint(dev_scores, test_tasks):
     """Best mean development score; ties go to the earlier checkpoint."""
     held = set(test_tasks)
     best, best_score = None, None
+    scenes = None
     for name, scores in dev_scores.items():
+        if not scores:  # D011 T026 W027
+            raise EvaluationError(f"{name} has no development scores")
+        if scenes is None:
+            scenes = set(scores)
+        elif set(scores) != scenes:
+            raise EvaluationError(f"{name} was scored on different development scenes")
         if any(scene[0] in held for scene in scores):
             raise EvaluationError(f"{name} was scored on a held-out task")
         mean = sum(scores.values()) / len(scores)
