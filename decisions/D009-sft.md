@@ -1,7 +1,7 @@
 ---
 id: D009
 title: Train a shared adapter with adaptive replay
-status: accepted
+status: proposed
 date: 2026-12-20
 depends_on: ["D001", "D008"]
 supersedes: []
@@ -9,8 +9,8 @@ scope: []
 forbid: []
 require: []
 verified: {"D001": "4e99d0f178", "D008": "25a0751b12"}
-approval: "use the decisions the other model listed"
-approved_fp: "4752230501"
+approval: ""
+approved_fp: ""
 ---
 
 ## Decision
@@ -28,3 +28,4 @@ Counting unreachable milestones as failures.
 - 2026-12-20 by Claude: D002 rejected; D009 now rests on D001 (VLM candidates) and D008. Adapter text unchanged and consistent with both. (against D001@4e99d0, D008@25a075)
 - 2026-12-20 approved by Samuel: "use the decisions the other model listed"
 - 2026-12-20 source: Samuel's thread message 2026-12-20 15:53 UTC: "you added no loop transformer, use the decisions the other model listed, read the project to understand what we intend to do and let start"
+- 2026-12-20 by Claude: Reset to proposed. The earlier acceptance was recorded in error. Samuel's message at 15:58 UTC approved only D006 to D008. Waits for Samuel's yes.

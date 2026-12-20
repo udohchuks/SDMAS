@@ -16,9 +16,9 @@ graph TD
   D006["D006: Use a public board with optional reads"]:::acc
   D007["D007: Verify progress from simulator events"]:::acc
   D008["D008: Extract verified partial and complete experience"]:::acc
-  D009["D009: Train a shared adapter with adaptive replay"]:::acc
-  D010["D010: Alternate supervised training and cooperative updates"]:::acc
-  D011["D011: Compare prompted and trained teams on paired scenes"]:::acc
+  D009["D009: Train a shared adapter with adaptive replay"]:::prop
+  D010["D010: Alternate supervised training and cooperative updates"]:::prop
+  D011["D011: Compare prompted and trained teams on paired scenes"]:::prop
   T001["T001: Add a leaderless mode after native replay verification"]:::task
   T002["T002: Verify the pinned RoboTalk native environment"]:::task
   W001["W001: Verify native symbolic replay"]:::work
@@ -60,9 +60,9 @@ graph TD
 | [D006](D006-board.md) | decision | Use a public board with optional reads | accepted | D005 | ok |
 | [D007](D007-progress.md) | decision | Verify progress from simulator events | accepted | D004 | ok |
 | [D008](D008-experience.md) | decision | Extract verified partial and complete experience | accepted | D006, D007 | ok |
-| [D009](D009-sft.md) | decision | Train a shared adapter with adaptive replay | accepted | D001, D008 | ok |
-| [D010](D010-team-update.md) | decision | Alternate supervised training and cooperative updates | accepted | D003, D009 | ok |
-| [D011](D011-evaluation.md) | decision | Compare prompted and trained teams on paired scenes | accepted | D009, D010 | ok |
+| [D009](D009-sft.md) | decision | Train a shared adapter with adaptive replay | proposed | D001, D008 | ok |
+| [D010](D010-team-update.md) | decision | Alternate supervised training and cooperative updates | proposed | D003, D009 | ok |
+| [D011](D011-evaluation.md) | decision | Compare prompted and trained teams on paired scenes | proposed | D009, D010 | ok |
 | [T001](tasks/T001-leaderless.md) | task | Add a leaderless mode after native replay verification | active | D005 | ok |
 | [T002](tasks/T002-verify-the-pinned-robotalk-native-enviro.md) | task | Verify the pinned RoboTalk native environment | active | D004 | ok |
 | [W001](work/W001-verify-native-symbolic-replay.md) | work | Verify native symbolic replay | done | T002 | ok |
@@ -95,24 +95,33 @@ graph TD
 | 2026-12-20 | D005 | approved by Samuel: "go ahead with 5" |
 | 2026-12-20 | D005 | by Codex: Native replay remains a prerequisite. Leadership changes are confined to a separate mode. (against D004@478e9f) |
 | 2026-12-20 | D006 | approved by Samuel: "use the decisions the other model listed" |
+| 2026-12-20 | D006 | approved by Samuel: "you have my approval from 6 - 8, JUst work on everything needed before training" |
 | 2026-12-20 | D006 | by Codex: Optional reading imposes no compulsory opening or leader. (against D005@bdd9bd) |
 | 2026-12-20 | D006 | source: Samuel's thread message 2026-12-20 15:53 UTC: "you added no loop transformer, use the decisions the other model listed, read the project to understand what we intend to do and let start" |
+| 2026-12-20 | D006 | source: Samuel's thread message 2026-12-20 15:58 UTC. The earlier quote "use the decisions the other model listed" is kept for history. |
 | 2026-12-20 | D007 | approved by Samuel: "use the decisions the other model listed" |
+| 2026-12-20 | D007 | approved by Samuel: "you have my approval from 6 - 8, JUst work on everything needed before training" |
 | 2026-12-20 | D007 | by Codex: Milestones consume native events without changing the baseline. (against D004@478e9f) |
 | 2026-12-20 | D007 | source: Samuel's thread message 2026-12-20 15:53 UTC: "you added no loop transformer, use the decisions the other model listed, read the project to understand what we intend to do and let start" |
+| 2026-12-20 | D007 | source: Samuel's thread message 2026-12-20 15:58 UTC. The earlier quote "use the decisions the other model listed" is kept for history. |
 | 2026-12-20 | D008 | approved by Samuel: "use the decisions the other model listed" |
+| 2026-12-20 | D008 | approved by Samuel: "you have my approval from 6 - 8, JUst work on everything needed before training" |
 | 2026-12-20 | D008 | by Codex: Local views respect read cursors and require verified progress. (against D006@fa1987, D007@3abb93) |
 | 2026-12-20 | D008 | source: Samuel's thread message 2026-12-20 15:53 UTC: "you added no loop transformer, use the decisions the other model listed, read the project to understand what we intend to do and let start" |
+| 2026-12-20 | D008 | source: Samuel's thread message 2026-12-20 15:58 UTC. The earlier quote "use the decisions the other model listed" is kept for history. |
 | 2026-12-20 | D009 | approved by Samuel: "use the decisions the other model listed" |
 | 2026-12-20 | D009 | by Claude: D002 rejected; D009 now rests on D001 (VLM candidates) and D008. Adapter text unchanged and consistent with both. (against D001@4e99d0, D008@25a075) |
+| 2026-12-20 | D009 | by Claude: Reset to proposed. The earlier acceptance was recorded in error. Samuel's message at 15:58 UTC approved only D006 to D008. Waits for Samuel's yes. |
 | 2026-12-20 | D009 | by Codex: The adapter uses eligible visual models and verified local targets. (against D002@466493, D008@25a075) |
 | 2026-12-20 | D009 | source: Samuel's thread message 2026-12-20 15:53 UTC: "you added no loop transformer, use the decisions the other model listed, read the project to understand what we intend to do and let start" |
 | 2026-12-20 | D010 | approved by Samuel: "use the decisions the other model listed" |
 | 2026-12-20 | D010 | by Claude: D009 only changed its dependency from D002 to D001; SFT-then-s3 order and shared advantage still fit D003 and D009. (against D003@c18879, D009@237d23) |
+| 2026-12-20 | D010 | by Claude: Reset to proposed. The earlier acceptance was recorded in error. Samuel's message at 15:58 UTC approved only D006 to D008. Waits for Samuel's yes. |
 | 2026-12-20 | D010 | by Codex: Fresh team attempts follow SFT and keep the shared s3 advantage. (against D003@c18879, D009@108c37) |
 | 2026-12-20 | D010 | source: Samuel's thread message 2026-12-20 15:53 UTC: "you added no loop transformer, use the decisions the other model listed, read the project to understand what we intend to do and let start" |
 | 2026-12-20 | D011 | approved by Samuel: "use the decisions the other model listed" |
 | 2026-12-20 | D011 | by Claude: Paired evaluation unaffected by D009's dependency change; still covers SFT-only and RL checkpoints. (against D009@237d23, D010@269e0e) |
+| 2026-12-20 | D011 | by Claude: Reset to proposed. The earlier acceptance was recorded in error. Samuel's message at 15:58 UTC approved only D006 to D008. Waits for Samuel's yes. |
 | 2026-12-20 | D011 | by Codex: Paired evaluation covers both SFT-only and RL checkpoints without requiring RL. (against D009@108c37, D010@4a639f) |
 | 2026-12-20 | D011 | source: Samuel's thread message 2026-12-20 15:53 UTC: "you added no loop transformer, use the decisions the other model listed, read the project to understand what we intend to do and let start" |
 | 2026-12-20 | T001 | by Codex: Checked D005 scope and D004 prerequisite. Tests cover both modes and resource exclusion. (against D005@bdd9bd) |
