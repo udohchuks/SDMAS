@@ -19,6 +19,7 @@ graph TD
   D009["D009: Train a shared adapter with adaptive replay"]:::prop
   D010["D010: Alternate supervised training and cooperative updates"]:::prop
   D011["D011: Compare prompted and trained teams on paired scenes"]:::prop
+  D012["D012: Freeze a 5/1/3 task split ranked by solution length"]:::prop
   T001["T001: Add a leaderless mode after native replay verification"]:::task
   T002["T002: Verify the pinned RoboTalk native environment"]:::task
   T003["T003: Trace a handoff to a verified outcome"]:::task
@@ -41,6 +42,7 @@ graph TD
   D009 --> D010
   D009 --> D011
   D010 --> D011
+  D004 --> D012
   D005 == implements ==> T001
   D004 == implements ==> T002
   D007 == implements ==> T003
@@ -78,6 +80,7 @@ graph TD
 | [D009](D009-sft.md) | decision | Train a shared adapter with adaptive replay | proposed | D001, D008 | ok |
 | [D010](D010-team-update.md) | decision | Alternate supervised training and cooperative updates | proposed | D003, D009 | ok |
 | [D011](D011-evaluation.md) | decision | Compare prompted and trained teams on paired scenes | proposed | D009, D010 | ok |
+| [D012](D012-freeze-a-5-1-3-task-split-ranked-by-solu.md) | decision | Freeze a 5/1/3 task split ranked by solution length | proposed | D004 | ok |
 | [T001](tasks/T001-leaderless.md) | task | Add a leaderless mode after native replay verification | active | D005 | ok |
 | [T002](tasks/T002-verify-the-pinned-robotalk-native-enviro.md) | task | Verify the pinned RoboTalk native environment | active | D004 | ok |
 | [T003](tasks/T003-trace-a-handoff-to-a-verified-outcome.md) | task | Trace a handoff to a verified outcome | active | D007 | ok |
@@ -151,6 +154,7 @@ graph TD
 | 2026-12-20 | D011 | by Claude: Reset to proposed. The earlier acceptance was recorded in error. Samuel's message at 15:58 UTC approved only D006 to D008. Waits for Samuel's yes. |
 | 2026-12-20 | D011 | by Codex: Paired evaluation covers both SFT-only and RL checkpoints without requiring RL. (against D009@108c37, D010@4a639f) |
 | 2026-12-20 | D011 | source: Samuel's thread message 2026-12-20 15:53 UTC: "you added no loop transformer, use the decisions the other model listed, read the project to understand what we intend to do and let start" |
+| 2026-12-20 | D012 | by Claude (SDMAS session): Uses the pinned RoboTalk revision and its official split, as D004 requires. No training or paid step. (against D004@478e9f) |
 | 2026-12-20 | T001 | by Codex: Checked D005 scope and D004 prerequisite. Tests cover both modes and resource exclusion. (against D005@bdd9bd) |
 | 2026-12-20 | T001 | by Codex: Verified native symbolic replay W001 and D005. Implement only a local profile adapter, no changes to native simulator. (against D005@bdd9bd) |
 | 2026-12-20 | T001 | claimed by Codex |
