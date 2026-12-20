@@ -9,7 +9,7 @@ files: ["benchmarks/2026-12-20-baseline-prompted-qwen35-2b/manifest.json", "benc
 depends_on: [W010]
 verified: {"W010": "b9088adcbd", "T010": "6817bc2aa5"}
 test_result: "5/5 pass (pytest)"
-tested_fp: "2eb57c4ffa"
+tested_fp: "f85a9bb6ad"
 ---
 
 ## Work
@@ -25,3 +25,4 @@ vLLM 0.27.1 cannot start Qwen3.5-2B; runs used 0.35.0. Step logs stayed on the p
 
 - 2026-12-20 by Claude (SDMAS session): Read every stored manifest and summary against D013 and T010. Ran the bench tests. (against W010@b9088a, T010@6817bc; tests 5/5 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): Listed the 21 stored benchmark files. Re-read manifests and summaries against D013 and T010. Ran the bench tests. (against W010@b9088a, T010@6817bc; tests 5/5 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): benchmarks/README.md gained the look-once section and a note that the first runs lacked the 512x512 picture size; earlier rows unchanged. (against W010@b9088a, T010@6817bc; tests 5/5 pass (pytest))

@@ -1,0 +1,49 @@
+{
+  "backend": "vllm",
+  "cost_usd": 0.05,
+  "dataset": "DorianAtSchool/RoboTalk@v1.1, traj_000000 and traj_000001 per task, 3 passes = 36 episodes",
+  "ended": "2026-12-20T19:37:31Z",
+  "model": "Qwen/Qwen3.5-2B (untrained, bfloat16)",
+  "name": "baseline-plain-fixed-server",
+  "notes": "Plain RoboTalk prompt on the corrected server (the first baseline lacked the paper's 512x512 picture size). Run beside the look-once run, 12 processes at a time. Endings: 18 max consecutive rejections, 14 step budget used up, 4 rejection budget used up. Proposals: 930 get_image, 442 no tool, 353 communicate, 12 navigate, 10 pick-up, 3 wait. Rejections: 419 HTTP 400 over 3 images, 147+125 opening-protocol. RoboTalk venv resolved to Python 3.12 on this rebuild (3.11 before). Step logs stay on the pod.",
+  "pod": {
+    "gpu": "NVIDIA A40",
+    "id": "3x6bv382wh05j2",
+    "usd_per_hour": 0.59
+  },
+  "robotalk_revision": "f853248dfdadd1bb09639c528ad65ecfda26adb9",
+  "settings": {
+    "communication_mode": "full",
+    "enable_thinking": false,
+    "entry": "python -m robotalk.evaluation.live_sim_eval",
+    "max_consecutive_rejections": 3,
+    "max_new_tokens": 256,
+    "mujoco_gl": "egl",
+    "request_seed": 42,
+    "server": "vllm 0.35.0 via serve.py (D014): --limit-mm-per-prompt image:3 --mm-processor-kwargs min/max_pixels 262144 --mm-processor-cache-gb 2, qwen3_coder and qwen3 parsers, max-model-len 16384",
+    "step_budget_factor": 2.0,
+    "temperature": 0.3
+  },
+  "split": {
+    "dev": [
+      "prepare_coffee"
+    ],
+    "test": "sealed, not run",
+    "train": [
+      "lemon_seasoning_fish",
+      "add_sugar_cubes",
+      "alcohol_serving_prep",
+      "veggie_dip_prep",
+      "serve_steak"
+    ]
+  },
+  "started": "2026-12-20T19:27:06Z",
+  "tasks": [
+    "lemon_seasoning_fish",
+    "add_sugar_cubes",
+    "alcohol_serving_prep",
+    "veggie_dip_prep",
+    "serve_steak",
+    "prepare_coffee"
+  ]
+}

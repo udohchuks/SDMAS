@@ -1,0 +1,50 @@
+{
+  "backend": "vllm",
+  "cost_usd": 0.05,
+  "dataset": "DorianAtSchool/RoboTalk@v1.1, traj_000000 and traj_000001 per task, 3 passes = 36 episodes",
+  "ended": "2026-12-20T19:37:31Z",
+  "model": "Qwen/Qwen3.5-2B (untrained, bfloat16)",
+  "name": "look-once-prompted-qwen35-2b",
+  "notes": "D015 look-once wrapper, paired with baseline-plain-fixed-server (same scenes, seeds and server). Endings: 21 step budget used up, 14 max consecutive rejections, 1 rejection budget used up. Proposals: 1034 get_image, 956 communicate, 260 no tool, 78 navigate, 22 pick-up, 12 open, 6 place, 3 close. Rejections: 342 opening observations mixed with handshake, 199 no tool_call block, 295+75 opening-protocol phase errors, 0 over-image-cap errors. Step logs stay on the pod.",
+  "pod": {
+    "gpu": "NVIDIA A40",
+    "id": "3x6bv382wh05j2",
+    "usd_per_hour": 0.59
+  },
+  "robotalk_revision": "f853248dfdadd1bb09639c528ad65ecfda26adb9",
+  "settings": {
+    "communication_mode": "full",
+    "enable_thinking": false,
+    "entry": "python look_once.py (D015, W013)",
+    "max_consecutive_rejections": 3,
+    "max_new_tokens": 256,
+    "mujoco_gl": "egl",
+    "prompt": "look-once rule; get_image removed on turns with pictures; at most 3 pictures",
+    "request_seed": 42,
+    "server": "vllm 0.35.0 via serve.py (D014): --limit-mm-per-prompt image:3 --mm-processor-kwargs min/max_pixels 262144 --mm-processor-cache-gb 2, qwen3_coder and qwen3 parsers, max-model-len 16384",
+    "step_budget_factor": 2.0,
+    "temperature": 0.3
+  },
+  "split": {
+    "dev": [
+      "prepare_coffee"
+    ],
+    "test": "sealed, not run",
+    "train": [
+      "lemon_seasoning_fish",
+      "add_sugar_cubes",
+      "alcohol_serving_prep",
+      "veggie_dip_prep",
+      "serve_steak"
+    ]
+  },
+  "started": "2026-12-20T19:27:06Z",
+  "tasks": [
+    "lemon_seasoning_fish",
+    "add_sugar_cubes",
+    "alcohol_serving_prep",
+    "veggie_dip_prep",
+    "serve_steak",
+    "prepare_coffee"
+  ]
+}

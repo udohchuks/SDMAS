@@ -52,7 +52,8 @@ Pod `sdmas-robotalk` stops itself. Do not touch it. Samuel trusts the email on i
 ## Benchmark, 2026-12-20 (D013, T010, W010, W011)
 - Runs live in `benchmarks/`; see `benchmarks/README.md`.
 - Oracle replay 12/12. Untrained Qwen3.5-2B baseline 0/36 on 5 train + 1 dev task. Test tasks stay sealed.
-- Pod 3x6bv382wh05j2 (A40) is stopped (EXITED). It ran about 24 minutes, about $0.24. Its setup is lost on terminate.
+- Pod 3x6bv382wh05j2 (A40) is stopped (EXITED). Total spend about $0.52. Stopping wipes its disk: rebuild with serve.py lines plus the RoboTalk setup (about 10 minutes).
+- D015 look-once run: still 0/36, but 0 image-cap errors and 5 times more physical actions. The opening handshake is now the main blocker.
 - vLLM 0.27.1 cannot start Qwen3.5-2B. D014 pins vLLM 0.35.0: run `python serve.py` for the pod install lines and serve command.
 - Pods need `apt-get install libegl1 libgl1` and `MUJOCO_GL=egl`.
 - A zero baseline gives RL no signal: training must start with SFT. Training is still not approved.

@@ -48,6 +48,7 @@ graph TD
   W011["W011: Run and store the untrained benchmark"]:::work
   W012["W012: Pin the vLLM serve command"]:::work
   W013["W013: Look-once wrapper for the prompted model"]:::work
+  W014["W014: Store the look-once and fixed-server runs"]:::work
   D001 --> D002
   D004 --> D005
   D005 --> D006
@@ -107,6 +108,8 @@ graph TD
   T011 == closed by ==> W012
   W012 --> W013
   T012 == closed by ==> W013
+  W013 --> W014
+  T012 == closed by ==> W014
   classDef acc fill:#d4f4dd,stroke:#2a7;
   classDef prop fill:#fff4cc,stroke:#c90;
   classDef task fill:#eadcff,stroke:#73c;
@@ -159,6 +162,7 @@ graph TD
 | [W011](work/W011-run-and-store-the-untrained-benchmark.md) | work | Run and store the untrained benchmark | done | W010, T010 | ok |
 | [W012](work/W012-pin-the-vllm-serve-command.md) | work | Pin the vLLM serve command | done | W011, T011 | ok |
 | [W013](work/W013-look-once-wrapper-for-the-prompted-model.md) | work | Look-once wrapper for the prompted model | done | W012, T012 | ok |
+| [W014](work/W014-store-the-look-once-and-fixed-server-run.md) | work | Store the look-once and fixed-server runs | done | W013, T012 | ok |
 
 ## Tasks
 
@@ -175,7 +179,7 @@ graph TD
 | [T009](tasks/T009-paired-evaluation-scorer.md) Paired evaluation scorer | D011 | `tests/test_evaluate.py::TestEvaluate::test_requires_identical_scenes`<br>`tests/test_evaluate.py::TestEvaluate::test_requires_identical_settings`<br>`tests/test_evaluate.py::TestEvaluate::test_error_free_only`<br>`tests/test_evaluate.py::TestEvaluate::test_paired_change`<br>`tests/test_evaluate.py::TestEvaluate::test_solved_by_one`<br>`tests/test_evaluate.py::TestEvaluate::test_sft_only_label`<br>`tests/test_evaluate.py::TestEvaluate::test_selection_refuses_test_scenes` | Claude (SDMAS session) | W009 | active |
 | [T010](tasks/T010-store-and-score-benchmark-runs.md) Store and score benchmark runs | D013 | `tests/test_bench.py::TestBench::test_scores`<br>`tests/test_bench.py::TestBench::test_refuses_test_tasks`<br>`tests/test_bench.py::TestBench::test_run_folder`<br>`tests/test_bench.py::TestBench::test_manifest_fields`<br>`tests/test_bench.py::TestBench::test_no_overwrite` | Claude (SDMAS session) | W010, W011 | active |
 | [T011](tasks/T011-pin-the-vllm-serve-command.md) Pin the vLLM serve command | D014 | `tests/test_serve.py::TestServe::test_pinned_version`<br>`tests/test_serve.py::TestServe::test_paper_settings`<br>`tests/test_serve.py::TestServe::test_parsers`<br>`tests/test_serve.py::TestServe::test_image_cap_guard`<br>`tests/test_serve.py::TestServe::test_install_lines` | Claude (SDMAS session) | W012 | active |
-| [T012](tasks/T012-look-once-wrapper-for-the-prompted-model.md) Look-once wrapper for the prompted model | D015 | `tests/test_look_once.py::TestLookOnce::test_rule_added`<br>`tests/test_look_once.py::TestLookOnce::test_no_look_after_pictures`<br>`tests/test_look_once.py::TestLookOnce::test_look_allowed_without_pictures`<br>`tests/test_look_once.py::TestLookOnce::test_picture_cap`<br>`tests/test_look_once.py::TestLookOnce::test_input_unchanged` | Claude (SDMAS session) | W013 | active |
+| [T012](tasks/T012-look-once-wrapper-for-the-prompted-model.md) Look-once wrapper for the prompted model | D015 | `tests/test_look_once.py::TestLookOnce::test_rule_added`<br>`tests/test_look_once.py::TestLookOnce::test_no_look_after_pictures`<br>`tests/test_look_once.py::TestLookOnce::test_look_allowed_without_pictures`<br>`tests/test_look_once.py::TestLookOnce::test_picture_cap`<br>`tests/test_look_once.py::TestLookOnce::test_input_unchanged` | Claude (SDMAS session) | W013, W014 | active |
 
 ## Work history
 
@@ -194,6 +198,7 @@ graph TD
 | 2026-12-20 | [W011](work/W011-run-and-store-the-untrained-benchmark.md) Run and store the untrained benchmark | Claude (SDMAS session) | T010 | `benchmarks/2026-12-20-baseline-prompted-qwen35-2b/manifest.json`<br>`benchmarks/2026-12-20-baseline-prompted-qwen35-2b/scores.json`<br>`benchmarks/2026-12-20-baseline-prompted-qwen35-2b/summary.md`<br>`benchmarks/2026-12-20-baseline-prompted-qwen35-2b/trajectories.jsonl`<br>`benchmarks/2026-12-20-diagnostic-image-cap-12/manifest.json`<br>`benchmarks/2026-12-20-diagnostic-image-cap-12/scores.json`<br>`benchmarks/2026-12-20-diagnostic-image-cap-12/summary.md`<br>`benchmarks/2026-12-20-diagnostic-image-cap-12/trajectories.jsonl`<br>`benchmarks/2026-12-20-oracle-replay/manifest.json`<br>`benchmarks/2026-12-20-oracle-replay/scores.json`<br>`benchmarks/2026-12-20-oracle-replay/summary.md`<br>`benchmarks/2026-12-20-oracle-replay/trajectories.jsonl`<br>`benchmarks/2026-12-20-smoke-leaderless/manifest.json`<br>`benchmarks/2026-12-20-smoke-leaderless/scores.json`<br>`benchmarks/2026-12-20-smoke-leaderless/summary.md`<br>`benchmarks/2026-12-20-smoke-leaderless/trajectories.jsonl`<br>`benchmarks/2026-12-20-smoke-native/manifest.json`<br>`benchmarks/2026-12-20-smoke-native/scores.json`<br>`benchmarks/2026-12-20-smoke-native/summary.md`<br>`benchmarks/2026-12-20-smoke-native/trajectories.jsonl`<br>`benchmarks/README.md` | 5/5 pass (pytest) | done |
 | 2026-12-20 | [W012](work/W012-pin-the-vllm-serve-command.md) Pin the vLLM serve command | Claude (SDMAS session) | T011 | `serve.py`<br>`tests/test_serve.py` | 5/5 pass (pytest) | done |
 | 2026-12-20 | [W013](work/W013-look-once-wrapper-for-the-prompted-model.md) Look-once wrapper for the prompted model | Claude (SDMAS session) | T012 | `look_once.py`<br>`tests/test_look_once.py` | 5/5 pass (pytest) | done |
+| 2026-12-20 | [W014](work/W014-store-the-look-once-and-fixed-server-run.md) Store the look-once and fixed-server runs | Claude (SDMAS session) | T012 | `benchmarks/2026-12-20-baseline-plain-fixed-server/manifest.json`<br>`benchmarks/2026-12-20-baseline-plain-fixed-server/scores.json`<br>`benchmarks/2026-12-20-baseline-plain-fixed-server/summary.md`<br>`benchmarks/2026-12-20-baseline-plain-fixed-server/trajectories.jsonl`<br>`benchmarks/2026-12-20-look-once-prompted-qwen35-2b/manifest.json`<br>`benchmarks/2026-12-20-look-once-prompted-qwen35-2b/scores.json`<br>`benchmarks/2026-12-20-look-once-prompted-qwen35-2b/summary.md`<br>`benchmarks/2026-12-20-look-once-prompted-qwen35-2b/trajectories.jsonl`<br>`benchmarks/README.md` | 5/5 pass (pytest) | done |
 
 ## Verification and approval log
 
@@ -295,7 +300,11 @@ graph TD
 | 2026-12-20 | W010 | by Claude (SDMAS session): Read T010, D013 and W006. Ran the five bench tests. (against W006@c0a4fd, T010@6817bc; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W011 | by Claude (SDMAS session): Listed the 21 stored benchmark files. Re-read manifests and summaries against D013 and T010. Ran the bench tests. (against W010@b9088a, T010@6817bc; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W011 | by Claude (SDMAS session): Read every stored manifest and summary against D013 and T010. Ran the bench tests. (against W010@b9088a, T010@6817bc; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W011 | by Claude (SDMAS session): benchmarks/README.md gained the look-once section and a note that the first runs lacked the 512x512 picture size; earlier rows unchanged. (against W010@b9088a, T010@6817bc; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W012 | by Claude (SDMAS session): Added --mm-processor-kwargs 512x512 and --mm-processor-cache-gb 2 from configs/experiments.yaml. Ran the serve tests. (against W011@868185, T011@997cfa; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W012 | by Claude (SDMAS session): Compared serve.command() with the D013 server command. Ran the five serve tests. (against W011@868185, T011@87ad1d; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W012 | by Claude (SDMAS session): No change; upstream W011 README edit only. (against W011@1cf301, T011@997cfa; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W013 | by Claude (SDMAS session): No change to look_once; re-ran its tests. (against W012@07d804, T012@093753; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W013 | by Claude (SDMAS session): No change; upstream README edit only. (against W012@ac54b0, T012@093753; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W013 | by Claude (SDMAS session): Read adapt against D015's three rules and RoboTalk's request format (tool_schemas, image slots). Ran the five tests. (against W012@236f25, T012@d90ada; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W014 | by Claude (SDMAS session): Read both manifests and summaries; checked the README table against the analysis output. Ran the look-once tests. (against W013@ba974b, T012@093753; tests 5/5 pass (pytest)) |
