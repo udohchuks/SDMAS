@@ -1,0 +1,26 @@
+---
+id: W013
+title: Look-once wrapper for the prompted model
+status: done
+date: 2026-12-20
+agent: Claude (SDMAS session)
+closes: [T012]
+files: ["look_once.py", "tests/test_look_once.py"]
+depends_on: [W012]
+verified: {"W012": "236f252d8d", "T012": "d90adad63a"}
+test_result: "5/5 pass (pytest)"
+tested_fp: "ab07652824"
+---
+
+## Work
+`look_once.adapt` copies each RoboTalk request, adds the look-once rule to the system message, cuts pictures to 3 with matching slots, and on a turn with pictures removes get_image and tells the model to act now. `python look_once.py` patches `VllmPolicy.generate` and runs RoboTalk's live evaluation with the same flags.
+
+## How it closes the tasks
+T012: all five tests pass.
+
+## Open issues
+The live rerun of the 36-episode baseline is stored as its own benchmark run.
+
+## Verification log
+
+- 2026-12-20 by Claude (SDMAS session): Read adapt against D015's three rules and RoboTalk's request format (tool_schemas, image slots). Ran the five tests. (against W012@236f25, T012@d90ada; tests 5/5 pass (pytest))
