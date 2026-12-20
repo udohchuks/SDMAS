@@ -276,9 +276,11 @@ graph TD
 | 2026-12-20 | T009 | claimed by Claude (SDMAS session) |
 | 2026-12-20 | T010 | by Claude (SDMAS session): Checked against D013: run folder layout, sealed test tasks, manifest with revision, settings and cost. (against D013@32b6e0) |
 | 2026-12-20 | T010 | claimed by Claude (SDMAS session) |
+| 2026-12-20 | T011 | by Claude (SDMAS session): Test description now names the 512x512 picture size and cache that the paper server used. (against T010@6817bc, D014@35d428) |
 | 2026-12-20 | T011 | by Claude (SDMAS session): Tests cover every rule in D014: version, paper settings, parsers, image cap guard, install. (against T010@6817bc, D014@35d428) |
 | 2026-12-20 | T011 | claimed by Claude (SDMAS session) |
 | 2026-12-20 | T012 | by Claude (SDMAS session): Each D015 rule has a test: prompt rule, no look after pictures, 3-picture cap. (against T011@87ad1d, D015@ff0a16) |
+| 2026-12-20 | T012 | by Claude (SDMAS session): T011 change is server settings only; look-once tests unaffected. (against T011@997cfa, D015@ff0a16) |
 | 2026-12-20 | T012 | claimed by Claude (SDMAS session) |
 | 2026-12-20 | W001 | by Codex: Checked D004 and T002 against the native fixture and closed-fridge counterexample. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W001 | by Codex: Extracted fixture loading for reuse. Rechecked both original replay tests. (against T002@a3c894; tests 2/2 pass (pytest)) |
@@ -293,5 +295,7 @@ graph TD
 | 2026-12-20 | W010 | by Claude (SDMAS session): Read T010, D013 and W006. Ran the five bench tests. (against W006@c0a4fd, T010@6817bc; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W011 | by Claude (SDMAS session): Listed the 21 stored benchmark files. Re-read manifests and summaries against D013 and T010. Ran the bench tests. (against W010@b9088a, T010@6817bc; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W011 | by Claude (SDMAS session): Read every stored manifest and summary against D013 and T010. Ran the bench tests. (against W010@b9088a, T010@6817bc; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W012 | by Claude (SDMAS session): Added --mm-processor-kwargs 512x512 and --mm-processor-cache-gb 2 from configs/experiments.yaml. Ran the serve tests. (against W011@868185, T011@997cfa; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W012 | by Claude (SDMAS session): Compared serve.command() with the D013 server command. Ran the five serve tests. (against W011@868185, T011@87ad1d; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W013 | by Claude (SDMAS session): No change to look_once; re-ran its tests. (against W012@07d804, T012@093753; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W013 | by Claude (SDMAS session): Read adapt against D015's three rules and RoboTalk's request format (tool_schemas, image slots). Ran the five tests. (against W012@236f25, T012@d90ada; tests 5/5 pass (pytest)) |

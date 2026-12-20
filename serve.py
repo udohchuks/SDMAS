@@ -24,6 +24,8 @@ def command(image_cap=PAPER_IMAGE_CAP, diagnostic=False, port=8000):
             "--dtype", "bfloat16", "--max-model-len", "16384",
             "--gpu-memory-utilization", "0.70", "--enable-prefix-caching",
             "--limit-mm-per-prompt", json.dumps({"image": image_cap}, separators=(",", ":")),
+            "--mm-processor-kwargs", '{"min_pixels":262144,"max_pixels":262144}',
+            "--mm-processor-cache-gb", "2",
             "--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder",
             "--reasoning-parser", "qwen3", "--port", str(port)]
 

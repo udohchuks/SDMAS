@@ -12,7 +12,9 @@ class TestServe(unittest.TestCase):
     def test_paper_settings(self):
         cmd = serve.command()
         for pair in (["--dtype", "bfloat16"], ["--max-model-len", "16384"],
-                     ["--gpu-memory-utilization", "0.70"], ["--limit-mm-per-prompt", '{"image":3}']):
+                     ["--gpu-memory-utilization", "0.70"], ["--limit-mm-per-prompt", '{"image":3}'],
+                     ["--mm-processor-kwargs", '{"min_pixels":262144,"max_pixels":262144}'],
+                     ["--mm-processor-cache-gb", "2"]):
             i = cmd.index(pair[0])
             self.assertEqual(cmd[i + 1], pair[1])
         self.assertIn("--enable-prefix-caching", cmd)
