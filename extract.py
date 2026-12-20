@@ -11,7 +11,7 @@ from copy import deepcopy
 import hashlib
 import json
 
-from progress import _validator, handoffs, milestones
+from progress import _validator, handoffs, milestones, recorded_trail
 
 
 def _key(trace):
@@ -35,7 +35,8 @@ def _clean_prefix(trace, ticks, end):
 def record(trace):
     """Replay one episode and index its verified units."""
     trace = deepcopy(trace)
-    run = _replay(trace)
+    recorder = _validator(trace)  # D007 D008 T015 W017
+    run = recorder.replay(trace)
     ticks = [None] * len(trace["steps"])
     for e in run.events:
         ticks[e.index] = e.tick
@@ -55,13 +56,14 @@ def record(trace):
     else:
         taken = set()
         candidates = []
-        for link in handoffs(trace):
+        base = recorded_trail(trace, recorder, run)
+        for link in handoffs(trace, base):
             k, j = link["enabler"], link["outcome"]
             candidates.append(("handoff", None, [ticks[k], ticks[j]],
                                {link["by"]: [k], link["for"]: [j]}))
-        for name, m in milestones(trace).items():
-            i = m["first_at"]
-            if i is not None and m["held_at_end"]:
+        for name, m in milestones(trace, base).items():
+            if m["credited_at"]:  # D007 D008 T014 W016
+                i = m["credited_at"][0]
                 candidates.append(("milestone", name, [ticks[i], ticks[i]],
                                    {trace["steps"][i]["agent"]: [i]}))
         for kind, name, span, targets in candidates:

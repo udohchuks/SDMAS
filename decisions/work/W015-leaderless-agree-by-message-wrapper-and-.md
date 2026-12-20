@@ -9,7 +9,7 @@ files: ["agree.py", "tests/test_agree.py", "tests/__init__.py"]
 depends_on: [W014]
 verified: {"W014": "bec1d36895", "T013": "2d2a19ffb8"}
 test_result: "5/5 pass (pytest)"
-tested_fp: "9c899b10a7"
+tested_fp: "f7a7ab0c92"
 ---
 
 ## Work
@@ -24,3 +24,4 @@ The live leaderless run is stored as its own benchmark run.
 ## Verification log
 
 - 2026-12-20 by Claude (SDMAS session): Read agree.py against D016's rules; checked the rule text has no leader words. Ran the five tests and the full suite. (against W014@bec1d3, T013@2d2a19; tests 5/5 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): Fixed tool_quality: a physical call counts as accepted only when RoboTalk's sim_success is not False, and its cause falls back to sim_error (matches live_sim_eval lines 1789-1799, 1939). Extended test_tool_quality_counts with a simulator failure. (against W014@bec1d3, T013@2d2a19; tests 5/5 pass (pytest))

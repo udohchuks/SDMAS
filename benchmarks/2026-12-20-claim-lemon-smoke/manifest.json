@@ -1,0 +1,56 @@
+{
+  "backend": "vllm",
+  "cost_usd": 0.0,
+  "dataset": "DorianAtSchool/RoboTalk v1.1, traj_000000 and traj_000001",
+  "ended": "2026-12-20T20:23:04Z",
+  "model": "Qwen/Qwen3.5-2B (untrained, bfloat16)",
+  "name": "claim-lemon-smoke",
+  "notes": "Concurrent with paired runs on the same GPU. No separate charge assigned. Only the unguided profile with the claim prompt was tested here. Retained tool evidence without raw responses.",
+  "pod": {
+    "gpu": "NVIDIA A40",
+    "id": "46e6b5o6swcmcz",
+    "usd_per_hour": 0.59
+  },
+  "robotalk_revision": "f853248dfdadd1bb09639c528ad65ecfda26adb9",
+  "settings": {
+    "communication_mode": "unguided",
+    "enable_thinking": false,
+    "entry": "claim.py",
+    "evaluation_seed": 20261220,
+    "max_new_tokens": 256,
+    "server": "vLLM 0.35.0, serve.py, 512x512, 3 images",
+    "temperature": 0.3
+  },
+  "started": "2026-12-20T20:21:33Z",
+  "tasks": [
+    "lemon_seasoning_fish"
+  ],
+  "tool_quality": {
+    "by_tool": {
+      "navigate_to_fixture": {
+        "accepted": 5,
+        "proposed": 9
+      },
+      "open_hinged_part": {
+        "accepted": 1,
+        "proposed": 1
+      },
+      "pick_up_object": {
+        "accepted": 1,
+        "proposed": 4
+      },
+      "place_on_object": {
+        "accepted": 0,
+        "proposed": 1
+      }
+    },
+    "physical_accepted": 7,
+    "physical_proposed": 15,
+    "physical_rejections": {
+      "NavigationSemanticValidationError: agent_0 is at fridge and must use navigate_to_fixture to reach co": 1,
+      "resource conflict: another agent holds a required resource": 7
+    },
+    "replies": 40,
+    "valid_tool_calls": 40
+  }
+}

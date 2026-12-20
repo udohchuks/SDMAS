@@ -1,0 +1,65 @@
+{
+  "overall": {
+    "episodes": 36,
+    "error_free": 0,
+    "error_free_rate": 0.0,
+    "final": 0,
+    "final_rate": 0.0
+  },
+  "tasks": {
+    "add_sugar_cubes": {
+      "episodes": 6,
+      "error_free": 0,
+      "error_free_rate": 0.0,
+      "final": 0,
+      "goal_fraction": 0.16666666666666666,
+      "messages": 58,
+      "rejected_calls": 84
+    },
+    "alcohol_serving_prep": {
+      "episodes": 6,
+      "error_free": 0,
+      "error_free_rate": 0.0,
+      "final": 0,
+      "goal_fraction": 0.0,
+      "messages": 28,
+      "rejected_calls": 35
+    },
+    "lemon_seasoning_fish": {
+      "episodes": 6,
+      "error_free": 0,
+      "error_free_rate": 0.0,
+      "final": 0,
+      "goal_fraction": 0.0,
+      "messages": 49,
+      "rejected_calls": 40
+    },
+    "prepare_coffee": {
+      "episodes": 6,
+      "error_free": 0,
+      "error_free_rate": 0.0,
+      "final": 0,
+      "goal_fraction": 0.0,
+      "messages": 40,
+      "rejected_calls": 33
+    },
+    "serve_steak": {
+      "episodes": 6,
+      "error_free": 0,
+      "error_free_rate": 0.0,
+      "final": 0,
+      "goal_fraction": 0.08333333333333333,
+      "messages": 54,
+      "rejected_calls": 67
+    },
+    "veggie_dip_prep": {
+      "episodes": 6,
+      "error_free": 0,
+      "error_free_rate": 0.0,
+      "final": 0,
+      "goal_fraction": 0.0,
+      "messages": 34,
+      "rejected_calls": 60
+    }
+  }
+}

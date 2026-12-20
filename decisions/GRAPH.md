@@ -24,6 +24,9 @@ graph TD
   D014["D014: Serve Qwen3.5-2B with vLLM 0.35.0"]:::acc
   D015["D015: Make the prompted model act after it looks"]:::acc
   D016["D016: Leaderless prompt: agree by message, then test tool calls"]:::acc
+  D017["D017: Persist pinned simulator downloads between GPU sessions"]:::acc
+  D018["D018: Claim and go: no blocking handshake"]:::acc
+  D019["D019: Counterbalance opening opportunities in training rollouts"]:::prop
   T001["T001: Add a leaderless mode after native replay verification"]:::task
   T002["T002: Verify the pinned RoboTalk native environment"]:::task
   T003["T003: Trace a handoff to a verified outcome"]:::task
@@ -37,6 +40,13 @@ graph TD
   T011["T011: Pin the vLLM serve command"]:::task
   T012["T012: Look-once wrapper for the prompted model"]:::task
   T013["T013: Leaderless agree-by-message wrapper and tool-call scoring"]:::task
+  T014["T014: Verify milestones across the frozen train and development tasks"]:::task
+  T015["T015: Reuse one base replay per extracted episode"]:::task
+  T016["T016: Archive paired leaderless tool-call benchmarks"]:::task
+  T017["T017: Rebuild pinned environments on mounted storage and validate reuse"]:::task
+  T018["T018: Run nonblocking claims in a separate live prompt mode"]:::task
+  T019["T019: Verify both opening speakers and recipient prompt visibility"]:::task
+  T020["T020: Clarify teammate roles and useful progress messages"]:::task
   W001["W001: Verify native symbolic replay"]:::work
   W002["W002: Leaderless symbolic mode"]:::work
   W003["W003: Progress verifier and handoff credit"]:::work
@@ -52,6 +62,12 @@ graph TD
   W013["W013: Look-once wrapper for the prompted model"]:::work
   W014["W014: Store the look-once and fixed-server runs"]:::work
   W015["W015: Leaderless agree-by-message wrapper and tool-call scoring"]:::work
+  W016["W016: Verify progress across the frozen train and development split"]:::work
+  W017["W017: Reuse recorded state for partial episode verification"]:::work
+  W018["W018: Nonblocking claim prompt with leaderless live entry point"]:::work
+  W019["W019: Archive two paired leaderless prompt runs"]:::work
+  W020["W020: Check bidirectional claims and recipient choices"]:::work
+  W021["W021: Make teammate claims visible at tool selection"]:::work
   D001 --> D002
   D004 --> D005
   D005 --> D006
@@ -76,6 +92,14 @@ graph TD
   D014 --> D015
   D005 --> D016
   D015 --> D016
+  D004 --> D017
+  D014 --> D017
+  D005 --> D018
+  D006 --> D018
+  D016 --> D018
+  D005 --> D019
+  D008 --> D019
+  D018 --> D019
   D005 == implements ==> T001
   D004 == implements ==> T002
   D007 == implements ==> T003
@@ -93,6 +117,30 @@ graph TD
   D015 == implements ==> T012
   T012 --> T013
   D016 == implements ==> T013
+  T003 --> T014
+  D007 == implements ==> T014
+  D012 == implements ==> T014
+  T005 --> T015
+  T014 --> T015
+  D007 == implements ==> T015
+  D008 == implements ==> T015
+  T010 --> T016
+  T013 --> T016
+  D013 == implements ==> T016
+  D016 == implements ==> T016
+  T011 --> T017
+  D017 == implements ==> T017
+  T013 --> T018
+  T001 --> T018
+  D018 == implements ==> T018
+  T005 --> T019
+  T018 --> T019
+  D005 == implements ==> T019
+  D008 == implements ==> T019
+  D018 == implements ==> T019
+  T018 --> T020
+  T019 --> T020
+  D018 == implements ==> T020
   T002 == closed by ==> W001
   W001 --> W002
   T001 == closed by ==> W002
@@ -119,6 +167,22 @@ graph TD
   T012 == closed by ==> W014
   W014 --> W015
   T013 == closed by ==> W015
+  W003 --> W016
+  W005 --> W016
+  T014 == closed by ==> W016
+  W016 --> W017
+  T015 == closed by ==> W017
+  W002 --> W018
+  W015 --> W018
+  T018 == closed by ==> W018
+  W010 --> W019
+  W015 --> W019
+  T016 == closed by ==> W019
+  W005 --> W020
+  W018 --> W020
+  T019 == closed by ==> W020
+  W020 --> W021
+  T020 == closed by ==> W021
   classDef acc fill:#d4f4dd,stroke:#2a7;
   classDef prop fill:#fff4cc,stroke:#c90;
   classDef task fill:#eadcff,stroke:#73c;
@@ -147,6 +211,9 @@ graph TD
 | [D014](D014-serve-qwen3-5-2b-with-vllm-0-35-0.md) | decision | Serve Qwen3.5-2B with vLLM 0.35.0 | accepted | D004, D013 | ok |
 | [D015](D015-make-the-prompted-model-act-after-it-loo.md) | decision | Make the prompted model act after it looks | accepted | D013, D014 | ok |
 | [D016](D016-leaderless-prompt-agree-by-message-then-.md) | decision | Leaderless prompt: agree by message, then test tool calls | accepted | D005, D015 | ok |
+| [D017](D017-persist-pinned-simulator-downloads-betwe.md) | decision | Persist pinned simulator downloads between GPU sessions | accepted | D004, D014 | ok |
+| [D018](D018-claim-and-go-no-blocking-handshake.md) | decision | Claim and go: no blocking handshake | accepted | D005, D006, D016 | ok |
+| [D019](D019-counterbalance-opening-opportunities-in-.md) | decision | Counterbalance opening opportunities in training rollouts | proposed | D005, D008, D018 | ok |
 | [T001](tasks/T001-leaderless.md) | task | Add a leaderless mode after native replay verification | active | D005 | ok |
 | [T002](tasks/T002-verify-the-pinned-robotalk-native-enviro.md) | task | Verify the pinned RoboTalk native environment | active | D004 | ok |
 | [T003](tasks/T003-trace-a-handoff-to-a-verified-outcome.md) | task | Trace a handoff to a verified outcome | active | D007 | ok |
@@ -160,6 +227,13 @@ graph TD
 | [T011](tasks/T011-pin-the-vllm-serve-command.md) | task | Pin the vLLM serve command | active | T010, D014 | ok |
 | [T012](tasks/T012-look-once-wrapper-for-the-prompted-model.md) | task | Look-once wrapper for the prompted model | active | T011, D015 | ok |
 | [T013](tasks/T013-leaderless-agree-by-message-wrapper-and-.md) | task | Leaderless agree-by-message wrapper and tool-call scoring | active | T012, D016 | ok |
+| [T014](tasks/T014-verify-milestones-across-the-frozen-trai.md) | task | Verify milestones across the frozen train and development tasks | active | T003, D007, D012 | ok |
+| [T015](tasks/T015-reuse-one-base-replay-per-extracted-epis.md) | task | Reuse one base replay per extracted episode | active | T005, T014, D007, D008 | ok |
+| [T016](tasks/T016-archive-paired-leaderless-tool-call-benc.md) | task | Archive paired leaderless tool-call benchmarks | active | T010, T013, D013, D016 | ok |
+| [T017](tasks/T017-rebuild-pinned-environments-on-mounted-s.md) | task | Rebuild pinned environments on mounted storage and validate reuse | active | T011, D017 | ok |
+| [T018](tasks/T018-run-nonblocking-claims-in-a-separate-liv.md) | task | Run nonblocking claims in a separate live prompt mode | active | T013, T001, D018 | ok |
+| [T019](tasks/T019-verify-both-opening-speakers-and-recipie.md) | task | Verify both opening speakers and recipient prompt visibility | active | T005, T018, D005, D008, D018 | ok |
+| [T020](tasks/T020-clarify-teammate-roles-and-useful-progre.md) | task | Clarify teammate roles and useful progress messages | active | T018, T019, D018 | ok |
 | [W001](work/W001-verify-native-symbolic-replay.md) | work | Verify native symbolic replay | done | T002 | ok |
 | [W002](work/W002-leaderless-symbolic-mode.md) | work | Leaderless symbolic mode | done | W001, T001 | ok |
 | [W003](work/W003-progress-verifier-and-handoff-credit.md) | work | Progress verifier and handoff credit | done | W001, T003 | ok |
@@ -175,6 +249,12 @@ graph TD
 | [W013](work/W013-look-once-wrapper-for-the-prompted-model.md) | work | Look-once wrapper for the prompted model | done | W012, T012 | ok |
 | [W014](work/W014-store-the-look-once-and-fixed-server-run.md) | work | Store the look-once and fixed-server runs | done | W013, T012 | ok |
 | [W015](work/W015-leaderless-agree-by-message-wrapper-and-.md) | work | Leaderless agree-by-message wrapper and tool-call scoring | done | W014, T013 | ok |
+| [W016](work/W016-verify-progress-across-the-frozen-train-.md) | work | Verify progress across the frozen train and development split | done | W003, W005, T014 | ok |
+| [W017](work/W017-reuse-recorded-state-for-partial-episode.md) | work | Reuse recorded state for partial episode verification | done | W016, T015 | ok |
+| [W018](work/W018-nonblocking-claim-prompt-with-leaderless.md) | work | Nonblocking claim prompt with leaderless live entry point | done | W002, W015, T018 | ok |
+| [W019](work/W019-archive-two-paired-leaderless-prompt-run.md) | work | Archive two paired leaderless prompt runs | done | W010, W015, T016 | ok |
+| [W020](work/W020-check-bidirectional-claims-and-recipient.md) | work | Check bidirectional claims and recipient choices | done | W005, W018, T019 | ok |
+| [W021](work/W021-make-teammate-claims-visible-at-tool-sel.md) | work | Make teammate claims visible at tool selection | done | W020, T020 | ok |
 
 ## Tasks
 
@@ -193,6 +273,13 @@ graph TD
 | [T011](tasks/T011-pin-the-vllm-serve-command.md) Pin the vLLM serve command | D014 | `tests/test_serve.py::TestServe::test_pinned_version`<br>`tests/test_serve.py::TestServe::test_paper_settings`<br>`tests/test_serve.py::TestServe::test_parsers`<br>`tests/test_serve.py::TestServe::test_image_cap_guard`<br>`tests/test_serve.py::TestServe::test_install_lines` | Claude (SDMAS session) | W012 | active |
 | [T012](tasks/T012-look-once-wrapper-for-the-prompted-model.md) Look-once wrapper for the prompted model | D015 | `tests/test_look_once.py::TestLookOnce::test_rule_added`<br>`tests/test_look_once.py::TestLookOnce::test_no_look_after_pictures`<br>`tests/test_look_once.py::TestLookOnce::test_look_allowed_without_pictures`<br>`tests/test_look_once.py::TestLookOnce::test_picture_cap`<br>`tests/test_look_once.py::TestLookOnce::test_input_unchanged` | Claude (SDMAS session) | W013, W014 | active |
 | [T013](tasks/T013-leaderless-agree-by-message-wrapper-and-.md) Leaderless agree-by-message wrapper and tool-call scoring | D016 | `tests/test_agree.py::TestAgree::test_agree_rule_added`<br>`tests/test_agree.py::TestAgree::test_keeps_look_once`<br>`tests/test_agree.py::TestAgree::test_rule_names_no_leader`<br>`tests/test_agree.py::TestAgree::test_tool_quality_counts`<br>`tests/test_agree.py::TestAgree::test_tool_quality_parse_failures` | Claude (SDMAS session) | W015 | active |
+| [T014](tasks/T014-verify-milestones-across-the-frozen-trai.md) Verify milestones across the frozen train and development tasks | D007, D012 | `tests/test_split_progress.py::TestSplitProgress::test_coverage`<br>`tests/test_split_progress.py::TestSplitProgress::test_replay`<br>`tests/test_split_progress.py::TestSplitProgress::test_partial`<br>`tests/test_split_progress.py::TestSplitProgress::test_revocation` | Codex | W016 | active |
+| [T015](tasks/T015-reuse-one-base-replay-per-extracted-epis.md) Reuse one base replay per extracted episode | D007, D008 | `tests/test_reuse.py::TestReuse::test_single_base`<br>`tests/test_reuse.py::TestReuse::test_same_targets`<br>`tests/test_reuse.py::TestReuse::test_clean` | Codex | W017 | active |
+| [T016](tasks/T016-archive-paired-leaderless-tool-call-benc.md) Archive paired leaderless tool-call benchmarks | D013, D016 | `tests/test_paired_runs.py::TestPairedRuns::test_paired_scenes`<br>`tests/test_paired_runs.py::TestPairedRuns::test_scores`<br>`tests/test_paired_runs.py::TestPairedRuns::test_tool_counts` | Codex | W019 | active |
+| [T017](tasks/T017-rebuild-pinned-environments-on-mounted-s.md) Rebuild pinned environments on mounted storage and validate reuse | D017 | `tests/test_persistent.py::TestPersistent::test_mount_guard`<br>`tests/test_persistent.py::TestPersistent::test_fresh`<br>`tests/test_persistent.py::TestPersistent::test_reuse`<br>`tests/test_persistent.py::TestPersistent::test_partial`<br>`tests/test_persistent.py::TestPersistent::test_health` | Codex | open | active |
+| [T018](tasks/T018-run-nonblocking-claims-in-a-separate-liv.md) Run nonblocking claims in a separate live prompt mode | D018 | `tests/test_claim.py::TestClaim::test_claim_rule`<br>`tests/test_claim.py::TestClaim::test_mode`<br>`tests/test_claim.py::TestClaim::test_no_reply`<br>`tests/test_claim.py::TestClaim::test_contention` | Codex | W018 | active |
+| [T019](tasks/T019-verify-both-opening-speakers-and-recipie.md) Verify both opening speakers and recipient prompt visibility | D005, D008, D018 | `tests/test_delivery.py::TestDelivery::test_both_speakers`<br>`tests/test_delivery.py::TestDelivery::test_visibility`<br>`tests/test_delivery.py::TestDelivery::test_training_mask`<br>`tests/test_delivery.py::TestDelivery::test_simultaneous` | Codex | W020 | active |
+| [T020](tasks/T020-clarify-teammate-roles-and-useful-progre.md) Clarify teammate roles and useful progress messages | D018 | `tests/test_team_prompt.py::TestTeamPrompt::test_identity`<br>`tests/test_team_prompt.py::TestTeamPrompt::test_updates`<br>`tests/test_team_prompt.py::TestTeamPrompt::test_complement`<br>`tests/test_team_prompt.py::TestTeamPrompt::test_probe_identity`<br>`tests/test_team_prompt.py::TestTeamPrompt::test_latest_claim` | Codex | W021 | active |
 
 ## Work history
 
@@ -213,6 +300,12 @@ graph TD
 | 2026-12-20 | [W013](work/W013-look-once-wrapper-for-the-prompted-model.md) Look-once wrapper for the prompted model | Claude (SDMAS session) | T012 | `look_once.py`<br>`tests/test_look_once.py` | 5/5 pass (pytest) | done |
 | 2026-12-20 | [W014](work/W014-store-the-look-once-and-fixed-server-run.md) Store the look-once and fixed-server runs | Claude (SDMAS session) | T012 | `benchmarks/2026-12-20-baseline-plain-fixed-server/manifest.json`<br>`benchmarks/2026-12-20-baseline-plain-fixed-server/scores.json`<br>`benchmarks/2026-12-20-baseline-plain-fixed-server/summary.md`<br>`benchmarks/2026-12-20-baseline-plain-fixed-server/trajectories.jsonl`<br>`benchmarks/2026-12-20-look-once-prompted-qwen35-2b/manifest.json`<br>`benchmarks/2026-12-20-look-once-prompted-qwen35-2b/scores.json`<br>`benchmarks/2026-12-20-look-once-prompted-qwen35-2b/summary.md`<br>`benchmarks/2026-12-20-look-once-prompted-qwen35-2b/trajectories.jsonl`<br>`benchmarks/README.md` | 5/5 pass (pytest) | done |
 | 2026-12-20 | [W015](work/W015-leaderless-agree-by-message-wrapper-and-.md) Leaderless agree-by-message wrapper and tool-call scoring | Claude (SDMAS session) | T013 | `agree.py`<br>`tests/test_agree.py`<br>`tests/__init__.py` | 5/5 pass (pytest) | done |
+| 2026-12-20 | [W016](work/W016-verify-progress-across-the-frozen-train-.md) Verify progress across the frozen train and development split | Codex | T014 | `progress.py`<br>`extract.py`<br>`tests/test_split_progress.py` | 4/4 pass (pytest) | done |
+| 2026-12-20 | [W017](work/W017-reuse-recorded-state-for-partial-episode.md) Reuse recorded state for partial episode verification | Codex | T015 | `progress.py`<br>`extract.py`<br>`tests/test_reuse.py` | 3/3 pass (pytest) | done |
+| 2026-12-20 | [W018](work/W018-nonblocking-claim-prompt-with-leaderless.md) Nonblocking claim prompt with leaderless live entry point | Codex | T018 | `claim.py`<br>`tests/test_claim.py`<br>`benchmarks/2026-12-20-claim-lemon-smoke/manifest.json`<br>`benchmarks/2026-12-20-claim-lemon-smoke/scores.json`<br>`benchmarks/2026-12-20-claim-lemon-smoke/summary.md`<br>`benchmarks/2026-12-20-claim-lemon-smoke/trajectories.jsonl` | 4/4 pass (pytest) | done |
+| 2026-12-20 | [W019](work/W019-archive-two-paired-leaderless-prompt-run.md) Archive two paired leaderless prompt runs | Codex | T016 | `tests/test_paired_runs.py`<br>`benchmarks/2026-12-20-leaderless-agree/manifest.json`<br>`benchmarks/2026-12-20-leaderless-agree/scores.json`<br>`benchmarks/2026-12-20-leaderless-agree/summary.md`<br>`benchmarks/2026-12-20-leaderless-agree/trajectories.jsonl`<br>`benchmarks/2026-12-20-leaderless-look/manifest.json`<br>`benchmarks/2026-12-20-leaderless-look/scores.json`<br>`benchmarks/2026-12-20-leaderless-look/summary.md`<br>`benchmarks/2026-12-20-leaderless-look/trajectories.jsonl` | 3/3 pass (pytest) | done |
+| 2026-12-20 | [W020](work/W020-check-bidirectional-claims-and-recipient.md) Check bidirectional claims and recipient choices | Codex | T019 | `delivery.py`<br>`tests/test_delivery.py`<br>`benchmarks/claim-delivery-cycles.json` | 4/4 pass (pytest) | done |
+| 2026-12-20 | [W021](work/W021-make-teammate-claims-visible-at-tool-sel.md) Make teammate claims visible at tool selection | Codex | T020 | `claim.py`<br>`delivery.py`<br>`tests/test_team_prompt.py` | 5/5 pass (pytest) | done |
 
 ## Verification and approval log
 
@@ -274,6 +367,11 @@ graph TD
 | 2026-12-20 | D015 | by Claude (SDMAS session): Fits D013 (same tasks, sealed test set) and D014 (same server). Pinned RoboTalk untouched. (against D013@32b6e0, D014@35d428) |
 | 2026-12-20 | D016 | approved by Samuel: "in our set up there is no leader and follower, so it must be in the prompt that they have to communicate to agree, also test pass the handshake can the model do tool call properly" |
 | 2026-12-20 | D016 | by Claude (SDMAS session): Fits D005 (no coordinator, no mandatory opening) and D015 (look-once kept). (against D005@bdd9bd, D015@ff0a16) |
+| 2026-12-20 | D017 | approved by Samuel: "work on the persistent, and rebuild cleanly." |
+| 2026-12-20 | D017 | by Codex: Reviewed D004 and D014. Preserve isolated runtimes, fixed paths and version checks. Storage spending window requires separate approval. (against D004@478e9f, D014@35d428) |
+| 2026-12-20 | D018 | approved by Samuel: "the handshake should not be a blockage, if one agent says it would do the job let it go ahead, so we would do the training" |
+| 2026-12-20 | D018 | by Claude (SDMAS session): Fits D005 (no leader) and D006 (public board, posts seen next tick); narrows D016 by removing the wait for a reply. (against D005@bdd9bd, D006@fa1987, D016@ba5d76) |
+| 2026-12-20 | D019 | by Codex: Compared D005, D008 and D018. Both agents retain action access. The proposed invitation is limited to training collection. (against D005@bdd9bd, D008@25a075, D018@255a3f) |
 | 2026-12-20 | T001 | by Codex: Checked D005 scope and D004 prerequisite. Tests cover both modes and resource exclusion. (against D005@bdd9bd) |
 | 2026-12-20 | T001 | by Codex: Verified native symbolic replay W001 and D005. Implement only a local profile adapter, no changes to native simulator. (against D005@bdd9bd) |
 | 2026-12-20 | T001 | claimed by Codex |
@@ -305,14 +403,35 @@ graph TD
 | 2026-12-20 | T012 | claimed by Claude (SDMAS session) |
 | 2026-12-20 | T013 | by Claude (SDMAS session): One test per D016 rule plus the two scoring rules. (against T012@093753, D016@ba5d76) |
 | 2026-12-20 | T013 | claimed by Claude (SDMAS session) |
+| 2026-12-20 | T014 | by Codex: Read D007, D012 and T003. Test only train and development goals with committed events. (against T003@7976f0, D007@3abb93, D012@c96b31) |
+| 2026-12-20 | T014 | claimed by Codex |
+| 2026-12-20 | T015 | by Codex: Reviewed T005, T014, D007, D008. Only reuse identical base state within the same extraction. (against T005@b6a4da, T014@90f7e4, D007@3abb93, D008@25a075) |
+| 2026-12-20 | T015 | claimed by Codex |
+| 2026-12-20 | T016 | by Codex: Reviewed D013, D016, T010 and T013. Both prompts use the same intermediate mode and paired train and dev scenes. (against T010@6817bc, T013@2d2a19, D013@32b6e0, D016@ba5d76) |
+| 2026-12-20 | T016 | claimed by Codex |
+| 2026-12-20 | T017 | by Codex: Read D017, D014, D004 and T011. Verify a real mount and isolate code, pinned versions and runtime checks. (against T011@997cfa, D017@8045e6) |
+| 2026-12-20 | T017 | claimed by Codex |
+| 2026-12-20 | T018 | by Codex: Read D018, T001 and T013. Preserve the old paired arms while allowing immediate action after a claim. (against T013@2d2a19, T001@ba6349, D018@255a3f) |
+| 2026-12-20 | T018 | claimed by Codex |
+| 2026-12-20 | T019 | by Codex: Read D005, D008, D018 and T005, T018. Check bidirectional delivery and supervision without assigning a permanent opener. (against T005@b6a4da, T018@9ad085, D005@bdd9bd, D008@25a075, D018@255a3f) |
+| 2026-12-20 | T019 | claimed by Codex |
+| 2026-12-20 | T020 | by Codex: Added coverage of latest incoming intent before incorporating the successful reminder wording. (against T018@9ad085, T019@bbdb68, D018@255a3f) |
+| 2026-12-20 | T020 | by Codex: Reviewed D018, T018 and T019. Only clarify the prompt and pass the same agent ID in the diagnostic. No forced opening. (against T018@9ad085, T019@bbdb68, D018@255a3f) |
+| 2026-12-20 | T020 | claimed by Codex |
 | 2026-12-20 | W001 | by Codex: Checked D004 and T002 against the native fixture and closed-fridge counterexample. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W001 | by Codex: Extracted fixture loading for reuse. Rechecked both original replay tests. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W002 | by Codex: Reviewed T001 and W001. Verified both start orders and preserved mutual exclusion. (against W001@5c489f, T001@ba6349; tests 3/3 pass (pytest)) |
 | 2026-12-20 | W003 | by Claude (SDMAS session): Read T003 and W001. Ran the five progress tests against RoboTalk f853248. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W003 | by Codex: Rechecked T003 and W001 after adding machine state and surviving placement credit. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W003 | by Codex: Reviewed upstream records for T015. Rechecked W003 after sharing the original replay across handoff and milestone verification. Prefix and counterfactual replays remain independent. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W004 | by Claude (SDMAS session): Read T004 and D006. Ran the seven board tests. (against T004@091e3b; tests 7/7 pass (pytest)) |
 | 2026-12-20 | W005 | by Claude (SDMAS session): Read T005, T003 and W003. Ran the seven extraction tests. (against W003@1f78c2, T005@b6a4da; tests 7/7 pass (pytest)) |
+| 2026-12-20 | W005 | by Codex: Checked T005, W003 and use of surviving credit indices during extraction. (against W003@a084d5, T005@b6a4da; tests 7/7 pass (pytest)) |
+| 2026-12-20 | W005 | by Codex: Reviewed upstream records for T015. Rechecked W005 after sharing the original replay across handoff and milestone verification. Prefix and counterfactual replays remain independent. (against W003@820495, T005@b6a4da; tests 7/7 pass (pytest)) |
 | 2026-12-20 | W006 | by Claude (SDMAS session): Read T006, D012 and W001. Ran the four split tests; manifest regenerated and matches. (against W001@5c489f, T006@fd5d0e; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W007 | by Claude (SDMAS session): Read the task and its decision. Ran its tests. (against W005@8d7e90, T007@0818b6; tests 7/7 pass (pytest)) |
+| 2026-12-20 | W007 | by Codex: Reviewed T007 and W005. The sampler unit format is unchanged. (against W005@99a342, T007@0818b6; tests 7/7 pass (pytest)) |
+| 2026-12-20 | W007 | by Codex: Reviewed upstream records for T015. Rechecked W007 after sharing the original replay across handoff and milestone verification. Prefix and counterfactual replays remain independent. (against W005@a053cd, T007@0818b6; tests 7/7 pass (pytest)) |
 | 2026-12-20 | W008 | by Claude (SDMAS session): Read the task and its decision. Ran its tests. (against T008@5a375b; tests 6/6 pass (pytest)) |
 | 2026-12-20 | W009 | by Claude (SDMAS session): Read the task and its decision. Ran its tests. (against T009@97ac4e; tests 7/7 pass (pytest)) |
 | 2026-12-20 | W010 | by Claude (SDMAS session): Read T010, D013 and W006. Ran the five bench tests. (against W006@c0a4fd, T010@6817bc; tests 5/5 pass (pytest)) |
@@ -326,4 +445,20 @@ graph TD
 | 2026-12-20 | W013 | by Claude (SDMAS session): No change; upstream README edit only. (against W012@ac54b0, T012@093753; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W013 | by Claude (SDMAS session): Read adapt against D015's three rules and RoboTalk's request format (tool_schemas, image slots). Ran the five tests. (against W012@236f25, T012@d90ada; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W014 | by Claude (SDMAS session): Read both manifests and summaries; checked the README table against the analysis output. Ran the look-once tests. (against W013@ba974b, T012@093753; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W015 | by Claude (SDMAS session): Fixed tool_quality: a physical call counts as accepted only when RoboTalk's sim_success is not False, and its cause falls back to sim_error (matches live_sim_eval lines 1789-1799, 1939). Extended test_tool_quality_counts with a simulator failure. (against W014@bec1d3, T013@2d2a19; tests 5/5 pass (pytest)) |
 | 2026-12-20 | W015 | by Claude (SDMAS session): Read agree.py against D016's rules; checked the rule text has no leader words. Ran the five tests and the full suite. (against W014@bec1d3, T013@2d2a19; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W016 | by Codex: Checked T014 and W003/W005 against pinned goal conditions and partial, reversed and restored progress. (against W003@a084d5, W005@99a342, T014@90f7e4; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W016 | by Codex: Reviewed upstream records for T015. Rechecked W016 after sharing the original replay across handoff and milestone verification. Prefix and counterfactual replays remain independent. (against W003@820495, W005@a053cd, T014@90f7e4; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W017 | by Codex: Reviewed upstream records for T015. Rechecked W017 after sharing the original replay across handoff and milestone verification. Prefix and counterfactual replays remain independent. (against W016@f4a005, T015@f98f6a; tests 3/3 pass (pytest)) |
+| 2026-12-20 | W018 | by Claude (SDMAS session): claim.py changed under T020 (rule wording, reminder, nudge). W018's smoke benchmark refers to the earlier prompt, as W021 records. Nonblocking behaviour and the unguided profile are unchanged; test_claim passes. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W018 | by Codex: Added the D018 live smoke evidence and checked its two episodes against the recorded tool calls. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W018 | by Codex: Read W002, W015 and T018. Replayed an announcement followed directly by fridge opening and checked conflicting actions. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W018 | by Codex: Reviewed T020 and upstream records. Checked the shared goal, both identities, next-turn action and latest claim reminder. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W018 | by Codex: Reviewed W002, W015 and T018. The revised prompt keeps the nonblocking profile and resource checks. Smoke results describe the earlier wording. (against W002@56719b, W015@66ae47, T018@9ad085; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W019 | by Codex: Read T016, W010 and W015. Matched all 36 scene-pass keys and recomputed both tool reports. (against W010@b9088a, W015@66ae47, T016@037c46; tests 3/3 pass (pytest)) |
+| 2026-12-20 | W020 | by Claude (SDMAS session): Re-checked after W018 re-verification; delivery.py and its diagnostic are unchanged. (against W005@a053cd, W018@e2210a, T019@bbdb68; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W020 | by Codex: Read T019, W005 and W018, checked the native request before and after delivery and ran the four cases on Qwen. (against W005@a053cd, W018@1c89fb, T019@bbdb68; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W020 | by Codex: Reviewed T020 and upstream records. Checked the shared goal, both identities, next-turn action and latest claim reminder. (against W005@a053cd, W018@2f35b3, T019@bbdb68; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W020 | by Codex: Reviewed W005, W018 and T019. The probe now passes agent_id like live evaluation. Original findings describe the previous prompt. (against W005@a053cd, W018@ff83ae, T019@bbdb68; tests 4/4 pass (pytest)) |
+| 2026-12-20 | W021 | by Claude (SDMAS session): Continued Codex's T020 work: added the 'use communicate now' nudge when the acting robot has no unfailed claim of its own, as test_latest_claim expects. The nudge never blocks an action (D018). (against W020@db4b3f, T020@d57379; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W021 | by Codex: Reviewed T020 and upstream records. Checked the shared goal, both identities, next-turn action and latest claim reminder. (against W020@bc8fc0, T020@d57379; tests 5/5 pass (pytest)) |

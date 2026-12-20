@@ -1,0 +1,75 @@
+{
+  "backend": "vllm",
+  "cost_usd": 0.0614,
+  "dataset": "DorianAtSchool/RoboTalk v1.1, traj_000000 and traj_000001 per task, 3 passes",
+  "ended": "2026-12-20T20:25:52Z",
+  "model": "Qwen/Qwen3.5-2B (untrained, bfloat16)",
+  "name": "leaderless-look",
+  "notes": "Half of shared benchmark wall time per condition, excluding setup. Repeated scenes are paired, not independent. Retained step evidence for tool scoring, excluding raw model responses. FSM success is scored separately from physical action acceptance.",
+  "pod": {
+    "gpu": "NVIDIA A40",
+    "id": "46e6b5o6swcmcz",
+    "usd_per_hour": 0.59
+  },
+  "robotalk_revision": "f853248dfdadd1bb09639c528ad65ecfda26adb9",
+  "settings": {
+    "communication_mode": "intermediate",
+    "enable_thinking": false,
+    "entry": "look_once.py",
+    "evaluation_seed": 20261220,
+    "max_new_tokens": 256,
+    "server": "vLLM 0.35.0, serve.py, 512x512, 3 images",
+    "temperature": 0.3
+  },
+  "started": "2026-12-20T20:13:23Z",
+  "tasks": [
+    "lemon_seasoning_fish",
+    "add_sugar_cubes",
+    "alcohol_serving_prep",
+    "veggie_dip_prep",
+    "serve_steak",
+    "prepare_coffee"
+  ],
+  "tool_quality": {
+    "by_tool": {
+      "navigate_to_fixture": {
+        "accepted": 666,
+        "proposed": 689
+      },
+      "open_hinged_part": {
+        "accepted": 18,
+        "proposed": 41
+      },
+      "pick_up_object": {
+        "accepted": 15,
+        "proposed": 171
+      },
+      "place_on_object": {
+        "accepted": 0,
+        "proposed": 21
+      },
+      "place_on_surface": {
+        "accepted": 0,
+        "proposed": 29
+      },
+      "place_under": {
+        "accepted": 0,
+        "proposed": 1
+      }
+    },
+    "physical_accepted": 699,
+    "physical_proposed": 952,
+    "physical_rejections": {
+      "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding cucu": 23,
+      "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding mug.": 19,
+      "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding pan.": 33,
+      "HeldObjectSemanticValidationError: agent_0 must be holding sugar_cube_1 before placing it.": 12,
+      "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding cucu": 41,
+      "HeldObjectSemanticValidationError: agent_1 cannot pick up mug; it is already held by agent_0.": 9,
+      "HeldObjectSemanticValidationError: agent_1 must be holding cucumber before placing it.": 10,
+      "resource conflict: another agent holds a required resource": 58
+    },
+    "replies": 1709,
+    "valid_tool_calls": 1631
+  }
+}

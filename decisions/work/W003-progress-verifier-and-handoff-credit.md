@@ -9,7 +9,7 @@ files: ["progress.py", "tests/test_progress.py"]
 depends_on: [W001]
 verified: {"W001": "5c489f918f", "T003": "7976f0e880"}
 test_result: "5/5 pass (pytest)"
-tested_fp: "02cb4011bf"
+tested_fp: "bd02b2cc27"
 ---
 
 ## Work
@@ -24,3 +24,5 @@ Milestone rules exist for AddLemonToFish only. The revocation test edits the fin
 ## Verification log
 
 - 2026-12-20 by Claude (SDMAS session): Read T003 and W001. Ran the five progress tests against RoboTalk f853248. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest))
+- 2026-12-20 by Codex: Rechecked T003 and W001 after adding machine state and surviving placement credit. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest))
+- 2026-12-20 by Codex: Reviewed upstream records for T015. Rechecked W003 after sharing the original replay across handoff and milestone verification. Prefix and counterfactual replays remain independent. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest))

@@ -11,9 +11,35 @@ from native import fixture  # noqa: F401  (puts the pinned RoboTalk on sys.path)
 
 PHYSICAL_EXCLUDED = None  # filled lazily from RoboTalk's own tool sets
 
+# D007 D012 T014 W016
+def _placements(**destinations):
+    """Only goal objects count. Capture each ID separately for multi-object tasks."""
+    rules = {}
+    for obj, destination in destinations.items():
+        def held(state, obj=obj):
+            return any(a["held_object"] == obj for a in state["agents"].values())
+
+        def placed(state, obj=obj, destination=destination):
+            return state["objects"][obj]["location"] == destination
+
+        rules[f"{obj}_retrieved"] = ("historical", held)
+        rules[f"{obj}_at_{destination}"] = ("persistent", placed)
+    return rules
+
+
 # Milestones per composite task. "historical" is credited once, the first
 # time it holds. "persistent" is judged by the final state.
 MILESTONES = {
+    "LemonSeasoningFish": _placements(lemon="cutting_board"),
+    "AddSugarCubes": _placements(sugar_cube_1="cake_plate", sugar_cube_2="cake_plate"),
+    "AlcoholServingPrep": _placements(alcohol="dining_table", cup="dining_table"),
+    "VeggieDipPrep": _placements(cucumber="tray", carrot="tray", bowl="tray"),
+    "ServeSteak": _placements(steak="plate", pan="dining_table"),
+    "PrepareCoffee": {
+        **_placements(mug="coffee_machine"),
+        "coffee_machine_on": ("persistent",
+                              lambda s: s["machine_state"]["coffee_machine"]["turned_on"]),
+    },
     "AddLemonToFish": {
         "lemon_retrieved": ("historical",
                             lambda s: any(a["held_object"] == "lemon_wedge"
@@ -37,6 +63,7 @@ def snapshot(state):
     return {
         "objects": deepcopy(state.objects),
         "fixtures": deepcopy(state.fixtures),
+        "machine_state": deepcopy(state.machine_state),
         "agents": {a: {"location": s.location, "held_object": s.held_object}
                    for a, s in state.agents.items()},
     }
@@ -75,12 +102,18 @@ def _validator(trace):
 
 def trail(trace):
     """Replay once. Return every committed call with its state change."""
+    v = _validator(trace)
+    run = v.replay(trace)
+    return recorded_trail(trace, v, run)
+
+
+# D007 D008 T015 W017
+def recorded_trail(trace, v, run):
+    """Index a completed recorder and its matching replay result."""
     numbers = [s["step"] for s in trace["steps"]]
     if len(set(numbers)) != len(numbers):
         raise ValueError("step numbers must be unique")
     where = {n: i for i, n in enumerate(numbers)}
-    v = _validator(trace)
-    run = v.replay(trace)
     ticks = {e.index: e.tick for e in run.events}
     commits = []
     for number, before, after in v.commits:
@@ -93,7 +126,7 @@ def trail(trace):
             "conflicts": list(run.conflicts), "final": snapshot(run.runtime_state)}
 
 
-def handoffs(trace):
+def handoffs(trace, base=None):
     """Enabling actions by one robot that a partner's later action needed.
 
     A link (k, j) is credited when k and j were both committed by different
@@ -102,7 +135,7 @@ def handoffs(trace):
     credits the restoration, because removing the first action no longer
     breaks j.
     """
-    base = trail(trace)
+    base = trail(trace) if base is None else base
     physical = [c for c in base["commits"] if c["tool"] not in _excluded()]
     links = []
     for k in physical:
@@ -131,7 +164,16 @@ def milestones(trace, run=None):
         hits = [c["index"] for c in run["commits"] if holds(c["after"])]
         first = hits[0] if hits else None
         held = (first is not None) if kind == "historical" else holds(run["final"])
+        # Only the start of the surviving streak earns persistent credit.
+        credit = first
+        if kind == "persistent":
+            credit = None
+            if held:
+                for commit in reversed(run["commits"]):
+                    if not holds(commit["after"]):
+                        break
+                    credit = commit["index"]
         out[name] = {"kind": kind, "first_at": first, "held_at": hits,
-                     "credited_at": [first] if first is not None else [],
+                     "credited_at": [credit] if credit is not None else [],
                      "held_at_end": held}
     return out

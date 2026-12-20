@@ -1,4 +1,4 @@
-# Handoff (2026-12-20, ~18:30 UTC)
+# Handoff (2026-12-20)
 
 Read AGENTS.md first. Run `python decisions/check.py` to confirm the graph is sound and to rebuild the live board (`decisions/dashboard.html`).
 
@@ -9,7 +9,7 @@ Read AGENTS.md first. Run `python decisions/check.py` to confirm the graph is so
 | D001, D003–D005 | accepted | VLM candidates, s3-style RL, reproducible RoboTalk, no assigned leader |
 | D002 | rejected | No looped transformers (retired; kept in history) |
 | D006–D008 | accepted | Board, progress verification, experience extraction. Quote: "you have my approval from 6 - 8, JUst work on everything needed before training" (Samuel, 15:58 UTC) |
-| D009–D012 | accepted | Shared adapter with 80/20 replay, SFT then s3 updates, paired evaluation, 5/1/3 split. Quote: "i approve all except the training yet" (Samuel, 17:47 UTC). No training or spending yet |
+| D009–D012 | accepted | Shared adapter with 80/20 replay, SFT then s3 updates, paired evaluation, 5/1/3 split. Quote: "i approve all except the training yet" (Samuel, 17:47 UTC). Training remains pending |
 | T001/W002, T002/W001 | done | Leaderless mode, native replay (Codex) |
 | T003/W003 | done | progress.py: handoff credit and milestones, 5/5 tests |
 | T004/W004 | done | board.py: public board with optional reads, 7/7 tests |
@@ -19,13 +19,26 @@ Read AGENTS.md first. Run `python decisions/check.py` to confirm the graph is so
 | T008/W008 | done | returns.py: team return, advantage, loss, 6/6 tests |
 | T009/W009 | done | evaluate.py: paired scorer, checkpoint guard, 7/7 tests |
 
+## Spending and training rules
+
+- Training is not approved. Start no training run without Samuel's explicit go.
+- The paid-check cap was $1. Spend reached about $1.20 on 2026-12-20 (pods 3x6bv382wh05j2 and 46e6b5o6swcmcz). Any further spend needs Samuel's go, with the cost stated first.
+- Before each paid or long step, post the plan (what, why, time, cost) to Samuel first.
+
 ## Live board
 
 check.py writes `decisions/dashboard.html` on every run. Hooks rebuild it after commit, merge, checkout and rewrite. AGENTS.md makes this a rule. The file is git-ignored.
 
-## Git
+## Integration status
 
-Branch `research/proposal`, pushed to origin (Samuel at 16:50 UTC: "yes commit and push").
+Branch `research/proposal`. Check git status before assuming local work has been pushed.
+
+- D013-D015 cover the stored benchmarks and serving setup below.
+- D016 agreement prompt and tool scoring are implemented (W015). W019 archives both paired runs. Three agreement episodes reached half the goal. Neither arm finished a task.
+- W016 verifies 23 symbolic milestones across five training tasks and development coffee. The steak example needs a timing correction in tests. Coffee has resource conflicts.
+- W017 reuses the original replay for milestone and handoff checks. The partial fixture uses nine replays including counterfactuals and prefix checks.
+
+- D018 uses claim.py for nonblocking intent messages. W018 records two lemon smoke episodes with native delivery and no mandatory opening. Both attempted action before sending a message.
 
 ## Found
 
@@ -37,13 +50,10 @@ Train: lemon_seasoning_fish, add_sugar_cubes, alcohol_serving_prep, veggie_dip_p
 
 ## Next (local, free)
 
-- Milestone rules for the five training tasks and the development task (progress.MILESTONES).
-- Turn extract.py records into sampler units with views.
-- Recovery and prevention views from hint-guided retries (D008).
-
-## Waiting for Samuel's go
-
-The $1 paid check (stage 1 of the training plan). Samuel said "except the training yet": start no paid or training step.
+- Connect the board to the live scheduler and capture per-step local images, messages, tool results and committed changes. Stored benchmark summaries alone cannot reconstruct training examples.
+- Turn extract.py records into sampler units with views and verify the target masks.
+- Build recovery and prevention views from hint-guided retries (D008).
+- Check the multimodal training batch locally before paid training.
 
 ## Runpod
 
@@ -53,7 +63,7 @@ Pod `sdmas-robotalk` stops itself. Do not touch it. Samuel trusts the email on i
 - Runs live in `benchmarks/`; see `benchmarks/README.md`.
 - Oracle replay 12/12. Untrained Qwen3.5-2B baseline 0/36 on 5 train + 1 dev task. Test tasks stay sealed.
 - Pod 3x6bv382wh05j2 (A40) is stopped (EXITED). Total spend about $0.52. Stopping wipes its disk: rebuild with serve.py lines plus the RoboTalk setup (about 10 minutes).
-- D015 look-once run: still 0/36, but 0 image-cap errors and 5 times more physical actions. The opening handshake is now the main blocker.
+- D015 look-once run: still 0/36, but 0 image-cap errors and 5 times more physical actions. The full profile rejected opening exchanges. The leaderless runs isolate later failures in pickup, placement and resource sharing.
 - vLLM 0.27.1 cannot start Qwen3.5-2B. D014 pins vLLM 0.35.0: run `python serve.py` for the pod install lines and serve command.
 - Pods need `apt-get install libegl1 libgl1` and `MUJOCO_GL=egl`.
 - A zero baseline gives RL no signal: training must start with SFT. Training is still not approved.

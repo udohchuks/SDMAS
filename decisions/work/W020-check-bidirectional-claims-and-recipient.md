@@ -1,0 +1,29 @@
+---
+id: W020
+title: Check bidirectional claims and recipient choices
+status: done
+date: 2026-12-20
+agent: Codex
+closes: [T019]
+files: ["delivery.py", "tests/test_delivery.py", "benchmarks/claim-delivery-cycles.json"]
+depends_on: [W005, W018]
+verified: {"W005": "a053cde8ee", "W018": "e2210a4781", "T019": "bbdb68b429"}
+test_result: "4/4 pass (pytest)"
+tested_fp: "3e671f3eb4"
+---
+
+## Work
+delivery.py alternates both senders across both sugar cube claims in a controlled diagnostic. The live server was Qwen3.5-2B at temperature zero, seed 42, no images. The prompt requests the unclaimed cube after a scripted message. In all four cases the model attempted to pick up the claimed cube. Switching to an explicit remaining-cube instruction instead yielded four communication calls and no pickups.
+
+## How it closes the tasks
+T019 checks both recipient prompts with native AgentRuntime, timing and local supervision masks. For each of 74 archived episodes, the audit verified that every executed communication had delivered_to equal to the intended partner. All 753 matched. The audit file stores the run, scene ID and chronological list of sending cycles. 0 and 1 identify senders. 01 marks both in one decision cycle. Empty lists mean silence.
+
+## Open issues
+No acknowledgement is required. Both agents initiated in the paired benchmark but agent_0 opened both lemon smoke episodes. The controlled probe balances first speakers only in the diagnostic. It does not impose a runtime opening order, train weights or demonstrate general understanding. The public board remains separate from native delivery.
+
+## Verification log
+
+- 2026-12-20 by Codex: Read T019, W005 and W018, checked the native request before and after delivery and ran the four cases on Qwen. (against W005@a053cd, W018@1c89fb, T019@bbdb68; tests 4/4 pass (pytest))
+- 2026-12-20 by Codex: Reviewed W005, W018 and T019. The probe now passes agent_id like live evaluation. Original findings describe the previous prompt. (against W005@a053cd, W018@ff83ae, T019@bbdb68; tests 4/4 pass (pytest))
+- 2026-12-20 by Codex: Reviewed T020 and upstream records. Checked the shared goal, both identities, next-turn action and latest claim reminder. (against W005@a053cd, W018@2f35b3, T019@bbdb68; tests 4/4 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): Re-checked after W018 re-verification; delivery.py and its diagnostic are unchanged. (against W005@a053cd, W018@e2210a, T019@bbdb68; tests 4/4 pass (pytest))

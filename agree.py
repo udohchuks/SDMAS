@@ -40,14 +40,16 @@ def tool_quality(records):
             q["valid_tool_calls"] += 1
             if tool in OBSERVE_OR_TALK:
                 continue
-            ok = s.get("legal") is not False and s.get("executed") is not False
+            # RoboTalk rejects a call when it is illegal or the simulator fails it.
+            ok = (s.get("legal") is not False and s.get("executed") is not False
+                  and s.get("sim_success") is not False)
             t = by_tool.setdefault(tool, {"proposed": 0, "accepted": 0})
             t["proposed"] += 1
             t["accepted"] += ok
             q["physical_proposed"] += 1
             q["physical_accepted"] += ok
             if not ok:
-                causes[str(s.get("reason"))[:100]] += 1
+                causes[str(s.get("reason") or s.get("sim_error"))[:100]] += 1
     q["by_tool"] = dict(sorted(by_tool.items()))
     q["physical_rejections"] = dict(causes.most_common(8))
     return q
