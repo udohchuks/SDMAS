@@ -1,51 +1,78 @@
 # SDMAS implementation plan
 
-**Indaba 2027 · Planning stage · $0 spent of $10**
+**Indaba 2027 | Planning | $10 total spending ceiling**
 
-The first deliverable is one replayable example in which two robots complete a useful handoff, the job later fails, and the training data preserves the contributing actions without rewarding the failure.
+[Research question](README.md) · [Experiment design and budget](METHODOLOGY.md) · [Live decision graph](decisions/GRAPH.md) · [Repository rules](AGENTS.md)
 
-[Research question](README.md) · [Experimental protocol and spending limits](METHODOLOGY.md)
+## Start here
 
-## 1. Prove the data path locally
+The first deliverable is a replayable handoff from a failed two-robot episode. The training examples must preserve both robots' useful actions and exclude the later mistake. Start locally. No GPU spending is authorised by this plan.
 
-- [ ] Obtain RoboTalk and pin its revision. Inspect the concurrent validator, scheduler, task definitions and event logs. Identify where a proposed action becomes an executed state change. Record any missing state or replay hooks.
-- [ ] Save the five training, one development and three test task IDs and seeds. Check split isolation. Select one training task with a verifiable dependency between robots.
-- [ ] Replay a native example separately from learning. Verify the goal checker and a rejected action. If source access remains blocked, use a synthetic trace for unit tests only. Leave simulator integration open.
-- [ ] Implement one milestone and extract the two local training views. Keep both enabling and completing actions. Mask the later error, incoming messages and observations.
+**Next decision to propose:** use RoboTalk's native replay and symbolic state to verify one handoff before modifying the communication protocol. First identify what the validator actually exposes. A synthetic trace can test the extraction logic while access is blocked, but cannot establish simulator compatibility.
 
-**Pass when** replay confirms the milestone, removing the enabling condition breaks the test, and neither agent sees future or private teammate information. If replay fails, resolve it before expanding to five tasks.
+## Which decisions govern the work?
 
-## 2. Build and test the team loop locally
+| Accepted decision | Applies to | Evidence to include in the work record |
+|---|---|---|
+| [D001](decisions/D001-vlm-only.md) | Candidate selection and inference | The checkpoint accepts an image in the actual agent context. |
+| [D002](decisions/D002-no-looped-transformer.md) | Architecture screening | Check the model configuration against the exclusion before running it. |
+| [D003](decisions/D003-s3-rl.md) | RL stage | Compare the implemented objective, team reward and update rule with s³. Document any proposed simplification before coding. |
 
-- [ ] Add the leaderless protocol behind a separate mode. Test simultaneous proposals, sequential execution, public posts, unread counts, optional reads and independent cursors.
-- [ ] Run scripted cases for a silent handoff, a message-assisted handoff, a conflicting grab, a deadlock and an invalid call followed by a repair. Check that reversing inference order cannot reveal a same-tick post.
-- [ ] Implement the other training-task milestones. Check reversals, duplicates and wrong objects. Verify that a repaired success cannot count as an error-free evaluation.
-- [ ] Test buffer deduplication, adaptive sampling, uniform replay and loss masks. Test reward bounds and skip RL updates when all returns tie.
-- [ ] Prepare a resumable run script, cost ledger, checkpoint export and evaluation report. Test on fixture data without querying the held-out tasks.
+These decisions leave the exact checkpoint, simulator changes, training data selection and evaluation protocol open. The graph is authoritative. The checklist below describes intended work, not approval. Update decision links as choices are accepted.
 
-**Pass when** a scripted episode produces auditable training examples and a reproducible score. The CPU checks do not establish GPU compatibility.
+## Workflow for each implementation task
 
-## 3. Measure feasibility on Runpod
+1. Read the graph and every relevant upstream node. Resolve stale dependencies from the top down. If an accepted decision changes, obtain Samuel's approval again.
+2. For each uncovered approach, create one proposed decision from the repository template. Explain it and stop before coding. Record approval with the checker only after Samuel explicitly agrees, quoting his exact words.
+3. Tag the implementation with its decision and work IDs. Run the milestone checks below and record actual results, limitations, upstream work and agent name in the work record.
+4. Verify the record with the checker. Run both commands below from the repository root. Commit only after both pass, citing the actual decision and work IDs. Keep hooks enabled and let the checker generate the graph.
 
-- [ ] Before deployment, confirm authorisation, actual A40 price, funding requirements, storage, disabled auto-pay and shutdown deadline. Include installation time in the first **$1**.
-- [ ] Test Qwen3.5-2B image input, valid tool calls, one live team attempt and a masked LoRA step if affordable. Record peak memory, wall time, retained examples and all charges.
-- [ ] Forecast remaining spend from measured throughput. Reserve $1.50 for final evaluation and $1 for overhead. Fix the number of scenes per task before opening the test split.
+```powershell
+python -m unittest discover -s decisions/tests
+python decisions/check.py
+```
 
-**Stop** if the first $1 is reached, essential measurements are missing or the forecast cannot cover the core comparison. Report the blocker and preserve logs. A failed setup is not a negative research result.
+## Milestones
 
-## 4. Train only within measured limits
+### 1. Verify one handoff locally
 
-- [ ] Collect on training scenes only ($3 maximum). Record first-attempt, corrected and clean-replay outcomes separately. If no examples survive, report bootstrap feasibility only. If all examples are individual skills, do not claim demonstrated teamwork.
-- [ ] Train one shared LoRA adapter on verified partial and complete experience. Save the SFT checkpoint and development scores ($2 maximum including development).
-- [ ] If affordable, run fresh team attempts for a shared-advantage update ($0.50 maximum including any extra evaluation). Log reward variation. Skip if a group cannot fit. A second cycle must fit the original caps.
-- [ ] Consider a teacher reference only if converted demonstrations replay faithfully and training plus evaluation fits $1. Otherwise omit it.
+- [ ] Pin RoboTalk and inspect the validator, scheduler, state transitions and replay hooks. Identify how to distinguish proposed, accepted and executed actions.
+- [ ] Select one training task. Replay a native example in isolation and test a rejection. Trace an enabling action by one robot to a verified outcome by the other.
+- [ ] Extract both local views. Check that no private teammate observations, future events or failed actions become imitation targets.
 
-**Pass when** the selected checkpoint, actual training stages and evaluation configuration are frozen. No held-out outcomes may influence selection.
+**Pass when** the valid sequence reaches the milestone and a controlled example missing its prerequisite does not. Record any missing hooks before expanding to other tasks.
 
-## 5. Evaluate and write
+### 2. Validate the team loop and training data locally
 
-- [ ] Run prompted and selected teams on identical held-out scenes within the reserved $1.50. Record per-task successes, paired wins and losses, handoffs, conflicts, invalid calls and token use.
-- [ ] Export and verify artifacts before terminating the Pod. Check remaining storage and reconcile spending.
-- [ ] Produce one paired results table, one annotated interaction and one failure analysis. State whether any improvement reflects coordination, tool use or both. Report the limits of a one-seed pilot.
+- [ ] Freeze five training tasks, one development task and three held-out tasks. Check split isolation.
+- [ ] Test the leaderless board, optional reads and independent cursors. Reverse proposal order and check that neither robot sees a same-tick post. Preserve sequential physical execution.
+- [ ] Test silent and explicit handoffs, conflicting grabs, deadlock, prevention and recovery. Replay cleaned traces without privileged hints.
+- [ ] Check deduplication, conditional mastery, adaptive sampling with uniform replay and per-agent loss masks. Exercise the reward bounds and tied-return handling on fixtures.
+- [ ] Prepare resumable runs, cost tracking, checkpoint export and scoring without accessing held-out outcomes.
 
-**Done when** every reported result is traceable to a run, or a documented feasibility limit explains why the comparison could not be completed.
+**Pass when** one scripted episode yields reproducible training examples and a score. Keep synthetic and simulator evidence separate.
+
+### 3. Check paid feasibility under D001 and D002
+
+- [ ] Obtain spending authorisation separately. Verify live A40 pricing, storage, funding, disabled auto-pay and a shutdown deadline.
+- [ ] Test the proposed Qwen3.5-2B checkpoint with images, tool calls and a live rollout. Time a masked LoRA step if affordable. Record peak memory, throughput and total charges.
+- [ ] Fix the paired evaluation size from measured costs. Protect $1.50 for evaluation and $1 for overhead.
+
+**Stop at $1 including setup.** If measurements are missing or the core comparison cannot fit, report the feasibility limit before further spending.
+
+### 4. Train and freeze the checkpoint
+
+- [ ] Collect verified experience on training scenes only ($3 cap). Count complete successes, useful partial segments and verified repairs separately. Stop if none survive.
+- [ ] Train the shared adapter on partial and complete experience ($2 including development). Save the SFT checkpoint.
+- [ ] Under D003, attempt s³-style RL only if fresh grouped attempts fit $0.50. Record reward variation and completed updates. If infeasible, report SFT-only results. A second cycle must fit existing limits.
+- [ ] Include a separate teacher reference only if converted traces replay faithfully and training plus evaluation fits $1.
+
+**Pass when** the selected checkpoint, training stages and evaluation settings are frozen without using test outcomes.
+
+### 5. Evaluate and report
+
+- [ ] Run prompted and trained teams on identical held-out scenes. Report paired outcomes, handoffs, conflicts, tool failures and tokens.
+- [ ] Export and verify artifacts before terminating the Pod. Reconcile storage and total charges.
+- [ ] Produce a results table, an annotated interaction and a failure analysis. Distinguish better tool use from evidence of collaboration. State the limits of one seed.
+
+**Done when** each result links to a run and verified work record, or the report identifies the measured blocker that prevented completion.

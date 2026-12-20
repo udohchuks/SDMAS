@@ -1,3 +1,3 @@
 #!/bin/sh
-# Decision-traced development: every code change must cite a live decision (e.g. "Implements D002").
-python decisions/check.py --no-write --commit-msg "$1" || { echo "Commit blocked: cite the decision this change implements."; exit 1; }
+# Decision-traced development: every code change must cite a work record (e.g. "Implements D004 via T001, W002").
+python decisions/check.py --no-write --commit-msg "$1" || { echo "Commit blocked: cite the work record (W###) for this change and stage it."; exit 1; }

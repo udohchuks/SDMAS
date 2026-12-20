@@ -1,36 +1,44 @@
 #!/usr/bin/env python3
 """Decision-traced development: the project graph and its checker.
 
-The graph has two kinds of node:
-  Decision  decisions/D###-slug.md       an approach. Needs Samuel's yes before code.
-  Work      decisions/work/W###-slug.md  an agent's report of finished work.
+The graph has three kinds of node:
+  Decision  decisions/D###-slug.md        an approach. Needs Samuel's yes before code.
+  Task      decisions/tasks/T###-slug.md  what to build under a decision, and the
+                                          named tests that prove it. Written before code.
+  Work      decisions/work/W###-slug.md   an agent's report of finished work. It closes
+                                          tasks and lists the code files it changed.
+
+    Decision --implements--> Task --closes--> Work
 
 Every node stores the fingerprint of each node it depends on, as it was when the
 node was last verified. A fingerprint covers the node's own content and the
-fingerprints of everything upstream of it, so an edit to any node makes every
-node downstream of it STALE until someone verifies it again.
+fingerprints of everything upstream of it. A work node's fingerprint also covers
+its code files and the test files of the tasks it closes. So an edit to any node,
+or to any code or test file, makes every node downstream STALE until it is
+verified again. Verifying a work node runs its tasks' tests; the machine, not the
+agent, writes the result.
 
 Usage (from the repo root):
   python decisions/check.py                    check everything, rewrite GRAPH.md
   python decisions/check.py --no-write         check only
+  python decisions/check.py --run-tests        run the tests of every closed task
   python decisions/check.py --verify W001 --by "agent name" --note "what was checked"
   python decisions/check.py --approve D004 --quote "Samuel's exact words"
-  python decisions/check.py --trace D004       commits, code lines and nodes linked to D004
+  python decisions/check.py --new task "title" [--by "agent"]   next free ID, from the template
+  python decisions/check.py --claim T001 --by "agent" [--force]  take a task
+  python decisions/check.py --trace D004       nodes, commits and code lines linked to D004
   python decisions/check.py --history          git commits that touched or cited each node
   python decisions/check.py --no-write --commit-msg FILE   (used by the commit-msg hook)
 
 Exit code 0 = no problems, 1 = problems found.
 
 Front matter (flat keys; lists and maps as JSON):
-  id, title, status, date
-  depends_on: [D001]          nodes this one builds on
-  implements: [D002]          (work only) decisions this work carries out
-  supersedes: [D001]          (decisions only)
-  scope / forbid / require    (decisions only) regex rules checked against code
-  approval: "Samuel's words"  (decisions only) required when status is accepted
-  approved_fp: "..."          (decisions only) written by --approve
-  agent, tests                (work only)
-  verified: {"D001": "..."}   written by --verify
+  all:        id, title, status, date, depends_on, verified (written by --verify)
+  decision:   supersedes, scope, forbid, require, approval, approved_fp (by --approve)
+  task:       implements [D###], tests ["tests/test_x.py::TestX::test_y", ...],
+              assignee (written by --claim)
+  work:       closes [T###], files ["src/x.py", ...], agent,
+              test_result and tested_fp (written by --verify)
 """
 import datetime
 import fnmatch
@@ -44,15 +52,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEC_DIR = ROOT / "decisions"
 SKIP_DIRS = {".git", "decisions", ".githooks", ".github", "node_modules",
-             "__pycache__", ".venv", "venv"}
+             "__pycache__", ".venv", "venv", ".pytest_cache"}
 DEFAULT_SCOPE = ["**/*.py", "**/*.yaml", "**/*.yml", "**/*.json", "**/*.toml", "**/*.sh"]
 LIVE = {"proposed", "accepted"}
-DECISION_STATUS = {"proposed", "accepted", "superseded", "rejected"}
-WORK_STATUS = {"done", "reverted"}
-VOLATILE = {"status", "approval", "approved_fp", "verified", "date"}
-LIST_KEYS = ("depends_on", "implements", "supersedes", "scope", "forbid", "require")
-ID_RX = re.compile(r"\b[DW]\d{3}\b")
-FREE_PREFIXES = ("decisions/", ".githooks/", ".github/", ".gitattributes")
+STATUS = {"decision": {"proposed", "accepted", "superseded", "rejected"},
+          "task": {"active", "dropped"},
+          "work": {"done", "reverted"}}
+DEFAULT_STATUS = {"decision": "proposed", "task": "active", "work": "done"}
+KIND_BY_PREFIX = {"D": "decision", "T": "task", "W": "work"}
+VOLATILE = {"status", "approval", "approved_fp", "verified", "date",
+            "test_result", "tested_fp", "assignee"}
+FOLDER = {"decision": "", "task": "tasks/", "work": "work/"}
+PREFIX = {"decision": "D", "task": "T", "work": "W"}
+LIST_KEYS = ("depends_on", "implements", "closes", "supersedes", "scope", "forbid",
+             "require", "tests", "files")
+ID_RX = re.compile(r"\b[DTW]\d{3}\b")
+FREE_PREFIXES = ("decisions/", ".githooks/", ".github/", ".gitattributes", ".gitignore")
 LOG_HEADING = "## Verification log"
 
 
@@ -83,7 +98,8 @@ def split_file(text):
 
 
 def node_paths():
-    return sorted(DEC_DIR.glob("D*.md")) + sorted((DEC_DIR / "work").glob("W*.md"))
+    return (sorted(DEC_DIR.glob("D*.md")) + sorted((DEC_DIR / "tasks").glob("T*.md"))
+            + sorted((DEC_DIR / "work").glob("W*.md")))
 
 
 def load_nodes():
@@ -108,8 +124,12 @@ def load_nodes():
         if not nid:
             errors.append(f"{path.name}: missing id")
             continue
-        meta["kind"] = "work" if nid.startswith("W") else "decision"
-        meta.setdefault("status", "done" if meta["kind"] == "work" else "proposed")
+        kind = KIND_BY_PREFIX.get(str(nid)[:1])
+        if not kind:
+            errors.append(f"{path.name}: id {nid} must start with D, T or W")
+            continue
+        meta["kind"] = kind
+        meta.setdefault("status", DEFAULT_STATUS[kind])
         meta["file"] = path.relative_to(DEC_DIR).as_posix()
         meta["path"] = path
         meta["body"] = body
@@ -122,12 +142,42 @@ def load_nodes():
 
 
 def deps(n):
-    return list(dict.fromkeys(n["depends_on"] + n["implements"]))
+    return list(dict.fromkeys(n["depends_on"] + n["implements"] + n["closes"]))
+
+
+def test_file(test_id):
+    return test_id.split("::", 1)[0]
+
+
+def work_files(n, nodes):
+    """Code files of a work node plus the test files of the tasks it closes."""
+    files = list(n["files"])
+    for t in n["closes"]:
+        if t in nodes:
+            files += [test_file(x) for x in nodes[t]["tests"]]
+    return sorted(set(files))
+
+
+def work_tests(n, nodes):
+    tests = []
+    for t in n["closes"]:
+        if t in nodes:
+            tests += nodes[t]["tests"]
+    return list(dict.fromkeys(tests))
 
 
 # ---------- fingerprints ----------
 
-def content_fp(n):
+def files_fp(paths):
+    h = hashlib.sha256()
+    for rel in sorted(paths):
+        p = ROOT / rel
+        h.update(rel.encode())
+        h.update(p.read_bytes().replace(b"\r\n", b"\n") if p.is_file() else b"<missing>")
+    return h.hexdigest()[:10]
+
+
+def content_fp(n, nodes=None):
     keep = []
     for line in n["front"].splitlines():
         key = line.split(":", 1)[0].strip()
@@ -135,11 +185,13 @@ def content_fp(n):
             keep.append(line.rstrip())
     body = n["body"].split(LOG_HEADING)[0].strip()
     blob = "\n".join(sorted(keep)) + "\n\n" + body
+    if n["kind"] == "work" and nodes is not None:
+        blob += "\n\nfiles:" + files_fp(work_files(n, nodes))
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:10]
 
 
 def effective_fps(nodes):
-    """Merkle fingerprint: own content plus the fingerprints of all upstream nodes."""
+    """Merkle fingerprint: own content (and files) plus all upstream fingerprints."""
     memo, active = {}, set()
 
     def eff(nid):
@@ -148,7 +200,7 @@ def effective_fps(nodes):
         if nid in active or nid not in nodes:
             return "missing"
         active.add(nid)
-        parts = [content_fp(nodes[nid])]
+        parts = [content_fp(nodes[nid], nodes)]
         parts += [f"{d}:{eff(d)}" for d in sorted(deps(nodes[nid]))]
         active.discard(nid)
         memo[nid] = hashlib.sha256("|".join(parts).encode()).hexdigest()[:10]
@@ -169,58 +221,89 @@ def stale_deps(nid, nodes, eff):
     return [d for d in deps(n) if d in nodes and n["verified"].get(d) != eff[d]]
 
 
+def files_changed(nid, nodes):
+    n = nodes[nid]
+    return n["kind"] == "work" and n["status"] == "done" and \
+        n.get("tested_fp") != files_fp(work_files(n, nodes))
+
+
+def is_stale(nid, nodes, eff):
+    return bool(stale_deps(nid, nodes, eff)) or files_changed(nid, nodes)
+
+
+# ---------- tests ----------
+
+def test_defined(test_id):
+    """True if the test file exists and defines every name in the id."""
+    parts = test_id.split("::")
+    p = ROOT / parts[0]
+    if not p.is_file():
+        return False
+    text = p.read_text(encoding="utf-8", errors="ignore")
+    return all(re.search(rf"^\s*(def|class)\s+{re.escape(name)}\b", text, re.M)
+               for name in parts[1:])
+
+
+_PYTEST = None
+
+
+def have_pytest():
+    global _PYTEST
+    if _PYTEST is None:
+        r = subprocess.run([sys.executable, "-c", "import pytest"], capture_output=True)
+        _PYTEST = r.returncode == 0
+    return _PYTEST
+
+
+def run_ids(test_ids, use_pytest):
+    if use_pytest:
+        cmd = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *test_ids]
+    else:
+        names = []
+        for test_id in test_ids:
+            parts = test_id.split("::")
+            module = parts[0][:-3].replace("/", ".") if parts[0].endswith(".py") else parts[0]
+            names.append(".".join([module] + parts[1:]))
+        cmd = [sys.executable, "-m", "unittest", *names]
+    r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
+                       encoding="utf-8", errors="ignore", timeout=900)
+    return r.returncode == 0, (r.stdout + r.stderr).strip()
+
+
+def run_tests(test_ids):
+    """Run each test id. Returns (passed, total, runner, failures)."""
+    use_pytest = have_pytest()
+    runner = "pytest" if use_pytest else "unittest"
+    failures = [(t, "test not found") for t in test_ids if not test_defined(t)]
+    found = [t for t in test_ids if test_defined(t)]
+    if found:
+        ok, _ = run_ids(found, use_pytest)
+        if not ok:  # run one by one to name the failures
+            for t in found:
+                ok_one, out = run_ids([t], use_pytest)
+                if not ok_one:
+                    failures.append((t, out[-800:]))
+    return len(test_ids) - len(failures), len(test_ids), runner, failures
+
+
 # ---------- checks ----------
 
 def check_graph(nodes):
     errors = []
     eff = effective_fps(nodes)
     for nid, n in nodes.items():
-        is_work = n["kind"] == "work"
-        allowed = WORK_STATUS if is_work else DECISION_STATUS
-        if n["status"] not in allowed:
-            errors.append(f"{nid}: unknown status '{n['status']}'")
+        kind = n["kind"]
+        if n["status"] not in STATUS[kind]:
+            errors.append(f"{nid}: unknown status '{n['status']}' for a {kind}")
         for ref in deps(n) + n["supersedes"]:
             if ref not in nodes:
                 errors.append(f"{nid}: refers to unknown node {ref}")
-        if not is_work:
-            if n["implements"]:
-                errors.append(f"{nid}: a decision cannot 'implement'. Use depends_on.")
-            for d in n["depends_on"]:
-                if d in nodes and nodes[d]["kind"] == "work":
-                    errors.append(f"{nid}: a decision cannot depend on work node {d}")
-            if n["status"] == "accepted" and not n.get("approval"):
-                errors.append(f"{nid}: accepted without Samuel's approval quote")
-            elif n["status"] == "accepted" and not approval_ok(n):
-                errors.append(f"{nid}: edited after approval. It counts as proposed until "
-                              f"Samuel says yes again (then run --approve {nid}).")
-            if n["status"] in LIVE:
-                for d in n["depends_on"]:
-                    if d in nodes and nodes[d]["status"] not in LIVE:
-                        errors.append(f"{nid}: depends on {d}, which is "
-                                      f"{nodes[d]['status']}. Revisit {nid}.")
-            for old in n["supersedes"]:
-                if old in nodes and nodes[old]["status"] != "superseded":
-                    errors.append(f"{nid}: supersedes {old}, but {old} is not marked superseded")
+        if kind == "decision":
+            errors += check_decision(nid, n, nodes)
+        elif kind == "task":
+            errors += check_task(nid, n, nodes)
         else:
-            if n["supersedes"]:
-                errors.append(f"{nid}: work cannot supersede. Edit the node instead.")
-            if n["status"] == "done":
-                if not n["implements"]:
-                    errors.append(f"{nid}: work must implement at least one decision")
-                for d in n["implements"]:
-                    if d not in nodes:
-                        continue
-                    if nodes[d]["kind"] != "decision":
-                        errors.append(f"{nid}: implements {d}, which is not a decision")
-                    elif nodes[d]["status"] in ("superseded", "rejected"):
-                        errors.append(f"{nid}: implements {d}, which is {nodes[d]['status']}. "
-                                      f"Review the work, then re-point it or mark it reverted.")
-                    elif not approval_ok(nodes[d]):
-                        errors.append(f"{nid}: implements {d}, which has no valid approval "
-                                      f"from Samuel")
-                for d in n["depends_on"]:
-                    if d in nodes and nodes[d]["kind"] == "work" and nodes[d]["status"] != "done":
-                        errors.append(f"{nid}: depends on {d}, which is reverted")
+            errors += check_work(nid, n, nodes)
         for d in stale_deps(nid, nodes, eff):
             if d not in n["verified"]:
                 errors.append(f"STALE {nid}: never verified against {d}. "
@@ -228,7 +311,100 @@ def check_graph(nodes):
             else:
                 errors.append(f"STALE {nid}: {d} changed since {nid} was last verified. "
                               f"Re-check {nid}, then run --verify {nid}.")
+        if files_changed(nid, nodes):
+            errors.append(f"STALE {nid}: its code or test files changed since it was last "
+                          f"verified. Re-check {nid}, then run --verify {nid}.")
     errors += find_cycles(nodes)
+    return errors
+
+
+def check_decision(nid, n, nodes):
+    errors = []
+    if n["implements"] or n["closes"] or n["tests"] or n["files"]:
+        errors.append(f"{nid}: a decision cannot have implements, closes, tests or files")
+    for d in n["depends_on"]:
+        if d in nodes and nodes[d]["kind"] != "decision":
+            errors.append(f"{nid}: a decision can only depend on decisions, not {d}")
+    if n["status"] == "accepted" and not n.get("approval"):
+        errors.append(f"{nid}: accepted without Samuel's approval quote")
+    elif n["status"] == "accepted" and not approval_ok(n):
+        errors.append(f"{nid}: edited after approval. It counts as proposed until "
+                      f"Samuel says yes again (then run --approve {nid}).")
+    if n["status"] in LIVE:
+        for d in n["depends_on"]:
+            if d in nodes and nodes[d]["status"] not in LIVE:
+                errors.append(f"{nid}: depends on {d}, which is "
+                              f"{nodes[d]['status']}. Revisit {nid}.")
+    for old in n["supersedes"]:
+        if old in nodes and nodes[old]["status"] != "superseded":
+            errors.append(f"{nid}: supersedes {old}, but {old} is not marked superseded")
+    return errors
+
+
+def check_task(nid, n, nodes):
+    errors = []
+    if n["supersedes"] or n["closes"] or n["files"]:
+        errors.append(f"{nid}: a task cannot have supersedes, closes or files")
+    for d in n["depends_on"]:
+        if d in nodes and nodes[d]["kind"] != "task":
+            errors.append(f"{nid}: a task can only depend on tasks, not {d}. "
+                          f"Use implements for decisions.")
+    if n["status"] == "dropped":
+        return errors
+    if not n["tests"]:
+        errors.append(f"{nid}: a task must name at least one test")
+    for t in n["tests"]:
+        if "::" not in t:
+            errors.append(f"{nid}: test '{t}' must look like path/test_x.py::TestX::test_y")
+    if not n["implements"]:
+        errors.append(f"{nid}: a task must implement at least one decision")
+    for d in n["implements"]:
+        if d not in nodes:
+            continue
+        if nodes[d]["kind"] != "decision":
+            errors.append(f"{nid}: implements {d}, which is not a decision")
+        elif nodes[d]["status"] in ("superseded", "rejected"):
+            errors.append(f"{nid}: implements {d}, which is {nodes[d]['status']}. "
+                          f"Review the task, then re-point it or drop it.")
+        elif not approval_ok(nodes[d]):
+            errors.append(f"{nid}: implements {d}, which has no valid approval from Samuel. "
+                          f"No task or code until Samuel says yes.")
+    return errors
+
+
+def check_work(nid, n, nodes):
+    errors = []
+    if n["supersedes"] or n["implements"] or n["tests"]:
+        errors.append(f"{nid}: work cannot have supersedes, implements or tests. "
+                      f"Close a task instead; the task holds the decisions and tests.")
+    for d in n["depends_on"]:
+        if d in nodes and nodes[d]["kind"] != "work":
+            errors.append(f"{nid}: work can only depend on work, not {d}")
+        elif d in nodes and nodes[d]["status"] != "done" and n["status"] == "done":
+            errors.append(f"{nid}: depends on {d}, which is reverted")
+    if n["status"] != "done":
+        return errors
+    if not n["closes"]:
+        errors.append(f"{nid}: work must close at least one task")
+    if not n["files"]:
+        errors.append(f"{nid}: work must list the code files it changed")
+    for f in n["files"]:
+        if not (ROOT / f).is_file():
+            errors.append(f"{nid}: listed file {f} does not exist")
+    for t in n["closes"]:
+        if t not in nodes:
+            continue
+        if nodes[t]["kind"] != "task":
+            errors.append(f"{nid}: closes {t}, which is not a task")
+            continue
+        if nodes[t]["status"] == "dropped":
+            errors.append(f"{nid}: closes {t}, which is dropped. Revert the work or re-open "
+                          f"the task.")
+        for test in nodes[t]["tests"]:
+            if not test_defined(test):
+                errors.append(f"{nid}: test {test} of {t} does not exist")
+    if not str(n.get("test_result", "")).strip():
+        errors.append(f"{nid}: no test result. Run --verify {nid}; it runs the tests.")
     return errors
 
 
@@ -330,24 +506,44 @@ def cmd_verify(nid, by, note):
     if not by or not note:
         print("--verify needs --by \"who\" and --note \"what you checked\"")
         return 1
+    n = nodes[nid]
     eff = effective_fps(nodes)
     blockers = []
-    for d in deps(nodes[nid]):
+    for d in deps(n):
         if d not in nodes:
             blockers.append(f"{d} does not exist")
-        elif stale_deps(d, nodes, eff):
+        elif is_stale(d, nodes, eff):
             blockers.append(f"{d} is stale. Verify {d} first.")
         elif nodes[d]["kind"] == "decision" and nodes[d]["status"] == "accepted" \
                 and not approval_ok(nodes[d]):
             blockers.append(f"{d} was edited after approval. Samuel must approve it again.")
+    if n["kind"] == "work" and n["status"] == "done":
+        missing = [f for f in n["files"] if not (ROOT / f).is_file()]
+        blockers += [f"listed file {f} does not exist" for f in missing]
+        if not n["closes"]:
+            blockers.append("work closes no task, so there are no tests to run")
     if blockers:
         print(f"Cannot verify {nid}:\n  " + "\n  ".join(blockers))
         return 1
-    stamp = {d: eff[d] for d in deps(nodes[nid])}
-    set_fields(nodes[nid]["path"], {"verified": stamp})
-    against = ", ".join(f"{d}@{v[:6]}" for d, v in stamp.items()) or "no dependencies"
-    append_log(nodes[nid]["path"], f"- {today()} by {by}: {note} (against {against})")
-    print(f"{nid} verified against {against}.")
+    updates = {"verified": {d: eff[d] for d in deps(n)}}
+    result = ""
+    if n["kind"] == "work" and n["status"] == "done":
+        tests = work_tests(n, nodes)
+        passed, total, runner, failures = run_tests(tests)
+        if failures or total == 0:
+            print(f"Cannot verify {nid}: {passed}/{total} tests pass.")
+            for t, out in failures:
+                print(f"  FAILED {t}\n    " + out.replace("\n", "\n    "))
+            return 1
+        result = f"{passed}/{total} pass ({runner})"
+        updates["test_result"] = result
+        updates["tested_fp"] = files_fp(work_files(n, nodes))
+    set_fields(n["path"], updates)
+    against = ", ".join(f"{d}@{v[:6]}" for d, v in updates["verified"].items()) \
+        or "no dependencies"
+    tail = f"; tests {result}" if result else ""
+    append_log(n["path"], f"- {today()} by {by}: {note} (against {against}{tail})")
+    print(f"{nid} verified against {against}{tail}.")
     return 0
 
 
@@ -358,7 +554,7 @@ def cmd_approve(nid, quote):
         return 1
     n = nodes[nid]
     if n["kind"] != "decision":
-        print(f"{nid} is a work node. Only decisions are approved.")
+        print(f"{nid} is a {n['kind']} node. Only decisions are approved.")
         return 1
     if not quote:
         print("--approve needs --quote with Samuel's exact words")
@@ -368,6 +564,89 @@ def cmd_approve(nid, quote):
     append_log(n["path"], f"- {today()} approved by Samuel: \"{quote}\"")
     print(f"{nid} accepted.")
     return 0
+
+
+def known_ids():
+    """IDs in the local graph and in every branch git knows, local and fetched."""
+    ids = {p.name.split("-")[0] for p in node_paths()}
+    refs = git("for-each-ref", "--format=%(refname)", "refs/heads", "refs/remotes").split()
+    for ref in refs:
+        for f in git("ls-tree", "-r", "--name-only", ref, "decisions/").splitlines():
+            m = re.match(r"^[DTW]\d{3}", Path(f).name)
+            if m:
+                ids.add(m.group(0))
+    return ids
+
+
+def slug(title):
+    return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:40] or "node"
+
+
+def cmd_new(kind, title, by):
+    if kind not in PREFIX or not title:
+        print('usage: --new decision|task|work "title" [--by "agent"]')
+        return 1
+    prefix = PREFIX[kind]
+    used = [int(i[1:]) for i in known_ids() if i.startswith(prefix)]
+    nid = f"{prefix}{(max(used) if used else 0) + 1:03d}"
+    template = DEC_DIR / f"TEMPLATE-{kind}.md"
+    if not template.is_file():
+        print(f"missing {template}")
+        return 1
+    text = template.read_text(encoding="utf-8").replace("\r\n", "\n")
+    text = re.sub(r"^id: .*$", f"id: {nid}", text, count=1, flags=re.M)
+    text = re.sub(r"^title: .*$", f"title: {title}", text, count=1, flags=re.M)
+    text = re.sub(r"^date: .*$", f"date: {today()}", text, count=1, flags=re.M)
+    if kind == "work" and by:
+        text = re.sub(r"^agent: .*$", f"agent: {by}", text, count=1, flags=re.M)
+    path = DEC_DIR / FOLDER[kind] / f"{nid}-{slug(title)}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+    print(f"{nid} created: {path.relative_to(ROOT).as_posix()}")
+    return 0
+
+
+def cmd_claim(nid, by, force):
+    nodes, errors = load_nodes()
+    if errors or nid not in nodes:
+        print("\n".join(errors) or f"unknown node {nid}")
+        return 1
+    n = nodes[nid]
+    if n["kind"] != "task":
+        print(f"{nid} is a {n['kind']}. Only tasks are claimed.")
+        return 1
+    if not by:
+        print("--claim needs --by \"agent name\"")
+        return 1
+    if n["status"] != "active" or closed_by(nid, nodes):
+        print(f"{nid} is {n['status']} or already closed. Write a new task instead.")
+        return 1
+    holder = str(n.get("assignee", "")).strip()
+    if holder and holder != by and not force:
+        print(f"{nid} is claimed by {holder}. Ask them, or Samuel, before using --force.")
+        return 1
+    set_fields(n["path"], {"assignee": by})
+    note = f" (taken over from {holder})" if holder and holder != by else ""
+    append_log(n["path"], f"- {today()} claimed by {by}{note}")
+    print(f"{nid} claimed by {by}{note}.")
+    return 0
+
+
+def cmd_run_tests():
+    nodes, _ = load_nodes()
+    tests = []
+    for n in nodes.values():
+        if n["kind"] == "work" and n["status"] == "done":
+            tests += work_tests(n, nodes)
+    tests = list(dict.fromkeys(tests))
+    if not tests:
+        print("No closed tasks, so no task tests to run.")
+        return 0
+    passed, total, runner, failures = run_tests(tests)
+    for t, out in failures:
+        print(f"FAILED {t}\n    " + out.replace("\n", "\n    "))
+    print(f"Task tests: {passed}/{total} pass ({runner}).")
+    return 0 if not failures else 1
 
 
 # ---------- reporting ----------
@@ -380,36 +659,51 @@ def git(*args):
 
 def node_state(nid, nodes, eff):
     n = nodes[nid]
-    if stale_deps(nid, nodes, eff):
+    if is_stale(nid, nodes, eff):
         return "STALE"
     if n["kind"] == "decision" and n["status"] == "accepted" and not approval_ok(n):
         return "needs approval"
     return "ok"
 
 
+def closed_by(tid, nodes):
+    return [w for w, n in nodes.items()
+            if n["kind"] == "work" and n["status"] == "done" and tid in n["closes"]]
+
+
+def cell(text):
+    return str(text).replace("|", "/")
+
+
 def render_graph(nodes):
     eff = effective_fps(nodes)
     style = {"accepted": ":::acc", "proposed": ":::prop", "superseded": ":::old",
-             "rejected": ":::old", "done": ":::work", "reverted": ":::old"}
+             "rejected": ":::old", "active": ":::task", "dropped": ":::old",
+             "done": ":::work", "reverted": ":::old"}
     lines = ["# Project graph", "",
              "Generated by `python decisions/check.py`. Do not edit by hand.", "",
-             "Green: accepted decision. Yellow: proposed decision. Blue: work. "
-             "Grey: superseded, rejected or reverted. Red: stale, must be verified again.", "",
+             "Decision (approach, needs Samuel's yes) → Task (goal and named tests) → "
+             "Work (code, closes the task).", "",
+             "Green: accepted decision. Yellow: proposed decision. Purple: task. Blue: work. "
+             "Grey: superseded, rejected, dropped or reverted. "
+             "Red: stale, must be verified again.", "",
              "```mermaid", "graph TD"]
     for nid, n in nodes.items():
         title = str(n.get("title", "")).replace('"', "'")
-        state = node_state(nid, nodes, eff)
-        cls = ":::stale" if state != "ok" else style.get(n["status"], "")
+        cls = ":::stale" if node_state(nid, nodes, eff) != "ok" else style.get(n["status"], "")
         lines.append(f'  {nid}["{nid}: {title}"]{cls}')
     for nid, n in nodes.items():
         for d in n["depends_on"]:
             lines.append(f"  {d} --> {nid}")
         for d in n["implements"]:
             lines.append(f"  {d} == implements ==> {nid}")
+        for t in n["closes"]:
+            lines.append(f"  {t} == closed by ==> {nid}")
         for old in n["supersedes"]:
             lines.append(f"  {nid} -. supersedes .-> {old}")
     lines += ["  classDef acc fill:#d4f4dd,stroke:#2a7;",
               "  classDef prop fill:#fff4cc,stroke:#c90;",
+              "  classDef task fill:#eadcff,stroke:#73c;",
               "  classDef work fill:#dbe9ff,stroke:#36c;",
               "  classDef stale fill:#ffd6d6,stroke:#c00,stroke-width:2px;",
               "  classDef old fill:#eee,stroke:#999,color:#888;", "```", "",
@@ -417,19 +711,32 @@ def render_graph(nodes):
               "| ID | Kind | Title | Status | Depends on | State |",
               "|---|---|---|---|---|---|"]
     for nid, n in nodes.items():
-        up = ", ".join(deps(n)) or "-"
-        lines.append(f"| [{nid}]({n['file']}) | {n['kind']} | {n.get('title', '')} | "
-                     f"{n['status']} | {up} | {node_state(nid, nodes, eff)} |")
+        lines.append(f"| [{nid}]({n['file']}) | {n['kind']} | {cell(n.get('title', ''))} | "
+                     f"{n['status']} | {', '.join(deps(n)) or '-'} | "
+                     f"{node_state(nid, nodes, eff)} |")
+    tasks = [n for n in nodes.values() if n["kind"] == "task"]
+    lines += ["", "## Tasks", "",
+              "| Task | Implements | Tests | Assignee | Closed by | Status |",
+              "|---|---|---|---|---|---|"]
+    for n in tasks:
+        tests = "<br>".join(f"`{cell(t)}`" for t in n["tests"]) or "-"
+        lines.append(f"| [{n['id']}]({n['file']}) {cell(n.get('title', ''))} | "
+                     f"{', '.join(n['implements']) or '-'} | {tests} | "
+                     f"{cell(n.get('assignee', '')) or 'unclaimed'} | "
+                     f"{', '.join(closed_by(n['id'], nodes)) or 'open'} | {n['status']} |")
+    if not tasks:
+        lines.append("| No tasks yet | | | | | |")
     work = sorted((n for n in nodes.values() if n["kind"] == "work"),
                   key=lambda n: (str(n.get("date", "")), n["id"]))
     lines += ["", "## Work history", "",
-              "| Date | Work | Agent | Implements | Builds on | Tests | Status |",
+              "| Date | Work | Agent | Closes | Files | Tests | Status |",
               "|---|---|---|---|---|---|---|"]
     for n in work:
-        lines.append(f"| {n.get('date', '')} | [{n['id']}]({n['file']}) {n.get('title', '')} | "
-                     f"{n.get('agent', '')} | {', '.join(n['implements']) or '-'} | "
-                     f"{', '.join(n['depends_on']) or '-'} | {n.get('tests', '')} | "
-                     f"{n['status']} |")
+        files = "<br>".join(f"`{cell(f)}`" for f in n["files"]) or "-"
+        lines.append(f"| {n.get('date', '')} | [{n['id']}]({n['file']}) "
+                     f"{cell(n.get('title', ''))} | {cell(n.get('agent', ''))} | "
+                     f"{', '.join(n['closes']) or '-'} | {files} | "
+                     f"{cell(n.get('test_result', '')) or 'not run'} | {n['status']} |")
     if not work:
         lines.append("| - | No work recorded yet | | | | | |")
     events = []
@@ -442,7 +749,7 @@ def render_graph(nodes):
     lines += ["", "## Verification and approval log", "", "| Date | Node | Entry |",
               "|---|---|---|"]
     for date, nid, text in sorted(events):
-        lines.append(f"| {date} | {nid} | {text.replace('|', '/')} |")
+        lines.append(f"| {date} | {nid} | {cell(text)} |")
     if not events:
         lines.append("| - | - | No entries yet |")
     return "\n".join(lines) + "\n"
@@ -452,13 +759,30 @@ def write_graph(nodes):
     (DEC_DIR / "GRAPH.md").write_text(render_graph(nodes), encoding="utf-8")
 
 
+def downstream(nid, nodes):
+    out, todo = [], [nid]
+    while todo:
+        cur = todo.pop()
+        for k, n in nodes.items():
+            if cur in deps(n) and k not in out:
+                out.append(k)
+                todo.append(k)
+    return out
+
+
 def cmd_trace(nid):
     nodes, _ = load_nodes()
     if nid in nodes:
-        down = [k for k, n in nodes.items() if nid in deps(n)]
-        print(f"{nid}: {nodes[nid].get('title', '')} [{nodes[nid]['status']}]")
-        print(f"  depends on: {', '.join(deps(nodes[nid])) or '-'}")
-        print(f"  used by:    {', '.join(down) or '-'}")
+        n = nodes[nid]
+        print(f"{nid}: {n.get('title', '')} [{n['kind']}, {n['status']}]")
+        print(f"  builds on:  {', '.join(deps(n)) or '-'}")
+        print(f"  downstream: {', '.join(downstream(nid, nodes)) or '-'}")
+        if n["kind"] == "task":
+            print(f"  tests:      {', '.join(n['tests']) or '-'}")
+            print(f"  closed by:  {', '.join(closed_by(nid, nodes)) or 'open'}")
+        if n["kind"] == "work":
+            print(f"  files:      {', '.join(n['files']) or '-'}")
+            print(f"  tests:      {n.get('test_result', 'not run')}")
     print(f"\nCommits that cite {nid}:")
     print(git("log", "--all", "--format=  %h %ad %s", "--date=short",
               f"--grep={nid}").rstrip() or "  (none)")
@@ -500,17 +824,25 @@ def commit_msg(msg_file, nodes):
     errors = [f"commit message cites unknown node {c}" for c in sorted(cited) if c not in nodes]
     if not code:
         return errors
-    approved = {c for c in cited if c in nodes and approval_ok(nodes[c])}
-    work = {c for c in cited if c in nodes and nodes[c]["kind"] == "work"}
-    if not approved:
-        errors.append("this commit changes code but cites no decision that Samuel approved. "
-                      "Add e.g. 'Implements D002'. Code files: " + ", ".join(code[:5]))
+    work = [c for c in sorted(cited)
+            if c in nodes and nodes[c]["kind"] == "work" and nodes[c]["status"] == "done"]
     if not work:
-        errors.append("this commit changes code but cites no work record. "
-                      "Add a W### report in decisions/work/ and cite it.")
-    elif not any(f.startswith("decisions/work/") for f in staged):
-        errors.append("this commit changes code but adds or updates no work record "
-                      "in decisions/work/.")
+        errors.append("this commit changes code but cites no work record. Write a W### that "
+                      "closes a task, run --verify, and cite it, e.g. 'Implements D004 via "
+                      "T001, W002'. Code files: " + ", ".join(code[:5]))
+        return errors
+    staged_work = {f for f in staged if f.startswith("decisions/work/")}
+    for w in work:
+        if f"decisions/{nodes[w]['file']}" not in staged_work:
+            errors.append(f"{w} is cited but its record is not part of this commit. "
+                          f"Update and stage decisions/{nodes[w]['file']}.")
+    covered = set()
+    for w in work:
+        covered |= set(work_files(nodes[w], nodes))
+    loose = [f for f in code if f not in covered]
+    if loose:
+        errors.append("these code files belong to no cited work record or task test: "
+                      + ", ".join(loose[:8]) + ". List them in the work record's files.")
     return errors
 
 
@@ -527,6 +859,14 @@ def main():
         return cmd_trace(arg("--trace"))
     if "--history" in sys.argv:
         return cmd_history()
+    if "--run-tests" in sys.argv:
+        return cmd_run_tests()
+    if "--new" in sys.argv:
+        i = sys.argv.index("--new")
+        title = sys.argv[i + 2] if len(sys.argv) > i + 2 else ""
+        return cmd_new(sys.argv[i + 1], title, arg("--by"))
+    if "--claim" in sys.argv:
+        return cmd_claim(arg("--claim"), arg("--by"), "--force" in sys.argv)
     nodes, errors = load_nodes()
     errors += check_graph(nodes)
     code_errors, notes = check_code(nodes)
@@ -535,8 +875,10 @@ def main():
         errors += commit_msg(arg("--commit-msg"), nodes)
     if "--no-write" not in sys.argv:
         write_graph(nodes)
-    n_dec = sum(1 for n in nodes.values() if n["kind"] == "decision")
-    print(f"{n_dec} decisions, {len(nodes) - n_dec} work records loaded.")
+    count = {k: sum(1 for n in nodes.values() if n["kind"] == k)
+             for k in ("decision", "task", "work")}
+    print(f"{count['decision']} decisions, {count['task']} tasks, "
+          f"{count['work']} work records loaded.")
     for n in notes:
         print("NOTE  " + n)
     for e in errors:
