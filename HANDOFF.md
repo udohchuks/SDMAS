@@ -22,7 +22,7 @@ Read AGENTS.md first. Run `python decisions/check.py` to confirm the graph is so
 ## Spending and training rules
 
 - Training is not approved. Start no training run without Samuel's explicit go.
-- The paid-check cap was $1. Spend reached about $1.20 on 2026-12-20 (pods 3x6bv382wh05j2 and 46e6b5o6swcmcz). Any further spend needs Samuel's go, with the cost stated first.
+- The paid-check cap was $1. Spend reached about $1.25 on 2026-12-20 (pods 3x6bv382wh05j2 and 46e6b5o6swcmcz, both stopped; stopping wipes their disks). Any further spend needs Samuel's go, with the cost stated first.
 - Before each paid or long step, post the plan (what, why, time, cost) to Samuel first.
 
 ## Live board

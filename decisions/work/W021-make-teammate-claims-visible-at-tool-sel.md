@@ -5,11 +5,11 @@ status: done
 date: 2026-12-20
 agent: Codex
 closes: [T020]
-files: ["claim.py", "delivery.py", "tests/test_team_prompt.py"]
+files: ["claim.py", "delivery.py", "tests/test_team_prompt.py", "benchmarks/claim-nudge-probe.json"]
 depends_on: [W020]
 verified: {"W020": "db4b3f38a0", "T020": "d57379ccd3"}
 test_result: "5/5 pass (pytest)"
-tested_fp: "0e88a0e5fb"
+tested_fp: "8e08e1da06"
 ---
 
 ## Work
@@ -18,6 +18,8 @@ claim.adapt identifies the speaker and intended recipient. It asks for one initi
 ## How it closes the tasks
 T020 covers both sender identities, prompt wording and reminder filtering. On the live Qwen3.5-2B server, the system rule alone gave four duplicate choices. With the contextual reminder, both agents selected cube 2 when the other claimed 1 and cube 1 when the other claimed 2.
 
+Nudge probe (benchmarks/claim-nudge-probe.json, same four cases, temperature zero): without the explicit pick-up instruction, the recipient chose the unclaimed cube in 4 of 4 cases. Three replies announced it with communicate to the right partner. One tried place_on_object for a cube it was not holding. With the explicit instruction, 4 of 4 picked up the unclaimed cube.
+
 ## Open issues
 This was a four-case text diagnostic with scripted claims, an explicit request to select the unclaimed cube and temperature zero. It guided prompt development. It does not establish spontaneous messaging, full task success or generalization. The reminder recognizes I will and I'll prefixes in the pinned private-history format. A newer partner update supersedes the reminder. The earlier W018 and W020 results refer to the previous prompt.
 
@@ -25,3 +27,4 @@ This was a four-case text diagnostic with scripted claims, an explicit request t
 
 - 2026-12-20 by Codex: Reviewed T020 and upstream records. Checked the shared goal, both identities, next-turn action and latest claim reminder. (against W020@bc8fc0, T020@d57379; tests 5/5 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): Continued Codex's T020 work: added the 'use communicate now' nudge when the acting robot has no unfailed claim of its own, as test_latest_claim expects. The nudge never blocks an action (D018). (against W020@db4b3f, T020@d57379; tests 5/5 pass (pytest))
+- 2026-12-20 by Claude (SDMAS session): Added the nudge probe result file and its summary. Read the stored replies against the four delivery cases. (against W020@db4b3f, T020@d57379; tests 5/5 pass (pytest))

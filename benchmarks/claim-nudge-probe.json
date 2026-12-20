@@ -1,0 +1,89 @@
+{
+  "what": "delivery.cases() recipient replies with the W021 reminder and 'use communicate now' nudge; with and without the explicit pick-up instruction",
+  "server": "vLLM 0.35.0, qwen35-2b, temperature 0, seed 42, max_new_tokens 128, no images",
+  "pod": "46e6b5o6swcmcz",
+  "date": "2026-12-20T20:59Z",
+  "claim_py_sha256_prefix": "04b4d3939711",
+  "cases": [
+    {
+      "variant": "no_instruction",
+      "sender": "agent_0",
+      "claim": "I will put sugar_cube_1 on cake_plate.",
+      "tool": "communicate",
+      "args": {
+        "to": "agent_0",
+        "message": "I will put sugar_cube_2 on cake_plate."
+      }
+    },
+    {
+      "variant": "explicit_instruction",
+      "sender": "agent_0",
+      "claim": "I will put sugar_cube_1 on cake_plate.",
+      "tool": "pick_up_object",
+      "args": {
+        "object_id": "sugar_cube_2",
+        "source_id": "dining_counter"
+      }
+    },
+    {
+      "variant": "no_instruction",
+      "sender": "agent_1",
+      "claim": "I will put sugar_cube_1 on cake_plate.",
+      "tool": "communicate",
+      "args": {
+        "to": "agent_1",
+        "message": "I will put sugar_cube_2 on cake_plate."
+      }
+    },
+    {
+      "variant": "explicit_instruction",
+      "sender": "agent_1",
+      "claim": "I will put sugar_cube_1 on cake_plate.",
+      "tool": "pick_up_object",
+      "args": {
+        "object_id": "sugar_cube_2",
+        "source_id": "dining_counter"
+      }
+    },
+    {
+      "variant": "no_instruction",
+      "sender": "agent_0",
+      "claim": "I will put sugar_cube_2 on cake_plate.",
+      "tool": "communicate",
+      "args": {
+        "to": "agent_0",
+        "message": "I will put sugar_cube_1 on cake_plate."
+      }
+    },
+    {
+      "variant": "explicit_instruction",
+      "sender": "agent_0",
+      "claim": "I will put sugar_cube_2 on cake_plate.",
+      "tool": "pick_up_object",
+      "args": {
+        "object_id": "sugar_cube_1",
+        "source_id": "dining_counter"
+      }
+    },
+    {
+      "variant": "no_instruction",
+      "sender": "agent_1",
+      "claim": "I will put sugar_cube_2 on cake_plate.",
+      "tool": "place_on_object",
+      "args": {
+        "object_id": "sugar_cube_1",
+        "support_object_id": "cake_plate"
+      }
+    },
+    {
+      "variant": "explicit_instruction",
+      "sender": "agent_1",
+      "claim": "I will put sugar_cube_2 on cake_plate.",
+      "tool": "pick_up_object",
+      "args": {
+        "object_id": "sugar_cube_1",
+        "source_id": "dining_counter"
+      }
+    }
+  ]
+}
