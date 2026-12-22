@@ -7,9 +7,9 @@ agent: Codex
 closes: [T020]
 files: ["claim.py", "delivery.py", "tests/test_team_prompt.py", "benchmarks/claim-nudge-probe.json"]
 depends_on: [W020]
-verified: {"W020": "5290bdd787", "T020": "9eac42b747"}
+verified: {"W020": "6658d99e84", "T020": "9eac42b747"}
 test_result: "5/5 pass (pytest)"
-tested_fp: "ea951c735a"
+tested_fp: "95305b8134"
 ---
 
 ## Work
@@ -33,3 +33,6 @@ This was a four-case text diagnostic with scripted claims, an explicit request t
 - 2026-12-20 by Claude (SDMAS session): claim.py now wires liveboard and has no reminder (T022, D006 rules out injected text). This record's own behaviour is otherwise unchanged. (against W020@bc43e4, T020@9eac42; tests 5/5 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): claim.py edits are T024 only; the team prompt and no-injection rule are unchanged. (against W020@e993c2, T020@9eac42; tests 5/5 pass (pytest))
 - 2026-12-20 by Antigravity: Re-checked claim.py after T024/T027; prompt rules preserved with board-only delivery. (against W020@5290bd, T020@9eac42; tests 5/5 pass (pytest))
+- 2026-12-21 by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W020@43cb18, T020@9eac42; tests 5/5 pass (unittest))
+- 2026-12-22 by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W020@3faa5c, T020@9eac42; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W020@6658d9, T020@9eac42; tests 5/5 pass (pytest))

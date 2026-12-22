@@ -1,0 +1,7679 @@
+[
+ [
+  {
+   "tick": 0,
+   "board_episode": 0,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 0,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "agentview_center",
+       "agentview_right"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 0,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 0,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 0,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 0,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "agentview_right",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 0,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 0,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 0,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 0,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "open_hinged_part",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must place cup before using open_hinged_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 1,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 1,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 1,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": "[\"top_view\"]"
+     },
+     "error": "get_image is not available when pictures are attached.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 1,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 1,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will check if the cabinet is open. Then I will move the alcohol to the dining table and the cup to the decoration on the dining table."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 1,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 1,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cabinet_parent_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 1,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 1,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 1,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will check if the cabinet is open. Then I will move the alcohol to the dining table and the cup to the decoration on the dining table."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 2,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 2,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view",
+       "top_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 2,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_table"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 2,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "wrist"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 2,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "open_hinged_part",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using open_hinged_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 2,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 2,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "wrist"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 2,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_table"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 2,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_table"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 3,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 3,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 3,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": "[\"top_view\"]"
+     },
+     "error": "get_image is not available when pictures are attached.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 3,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 3,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the alcohol on the dining counter with the decoration."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 3,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "alcohol",
+      "source_id": "dining_table"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 3,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the alcohol on the dining counter with the decoration."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 3,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_table"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 3,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 3,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 4,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 4,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 4,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 4,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "dining_table"
+     },
+     "error": "TaskPreconditionSemanticValidationError: agent_1 can use give_space at dining_table only when the agents have already coordinated and the fixture needs to be cleared.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 4,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 4,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "open_hinged_part",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 4,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 4,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 4,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate to the cabinet to open it."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 4,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 4,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will take the alcohol from the dining table. I will place it on the dining counter where the decoration is, and then move the cup in the same way."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 5,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 5,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 5,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I withdraw cup"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 5,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 5,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 5,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 5,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "read_messages",
+     "args": {},
+     "error": "read_messages is not available on this turn.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 5,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 5,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "open_hinged_part",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using open_hinged_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 5,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 5,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 5,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "meet_quick",
+     "args": {
+      "agent_0": "Withdraws cup, leaving slot 0",
+      "agent_1": "I will place door open"
+     },
+     "error": "UnsupportedToolSemanticValidationError: Tool meet_quick is not allowed for AlcoholServingPrep.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 5,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 8,
+   "board_episode": 5,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 8,
+   "board_episode": 5,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "close_hinged_part",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must place cup before using close_hinged_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 6,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 6,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 6,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "set_rotary_control",
+     "args": {
+      "target_id": "cab",
+      "control_id": "control1",
+      "goal": "on"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using set_rotary_control.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 6,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "alcohol",
+      "source_id": "dining_table"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding cup.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 6,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 6,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "alcohol",
+      "source_id": "dining_table"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding cup.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 6,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "open_hinged_part",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using open_hinged_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 6,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cup",
+      "source_id": "dining_table"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding cup.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 6,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 7,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 7,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 7,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 7,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 7,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 7,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate to the cabinet first."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 7,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will open the cabinet.",
+      "releases": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 7,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 7,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 7,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "wait_for_signal",
+     "args": {
+      "from": "agent_1",
+      "about": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 7,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 8,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 8,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 8,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 8,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 8,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 8,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 8,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "cabinet",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": "UnsupportedToolSemanticValidationError: Tool cabinet is not allowed for AlcoholServingPrep.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 8,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view",
+       "agentview_center",
+       "wrist"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 8,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 8,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "open_hinged_part",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 8,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will move the alcohol and the cup from the cabinet to the dining counter with the decoration."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 8,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will move the alcohol from the dinner table to the parent counter. Current agent is at the dining_table."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 9,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cabinet_parent_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 9,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 9,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "close_hinged_part",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 must place alcohol before using close_hinged_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 9,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 9,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "agentview_left"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 9,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cabinet_parent_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 9,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": "[\"top_view\"]"
+     },
+     "error": "get_image is not available when pictures are attached.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 9,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 9,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 9,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "open_hinged_part",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 must place alcohol before using open_hinged_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 9,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 10,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 10,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "alcohol",
+      "source_id": "dining_table"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding alcohol.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 10,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 10,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 10,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "agentview_center"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 10,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": "[\"top_view\", \"room_view\", \"map\", \"wrist\", \"agentview_center\"]"
+     },
+     "error": "get_image is not available when pictures are attached.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 10,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will take the cabinet (cab), open it, find the cup and decoration, and place them on the dining table (dining_table)."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 10,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will take the cabinet (cab), open it, find the cup and decoration, and place them on the dining table (dining_table)."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 10,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 10,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will take the cabinet (cab), open it, find the cup and decoration, and place them on the dining table (dining_table)."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 10,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will take the cabinet (cab), open it, find the cup and decoration, and place them on the dining table (dining_table)."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 11,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 11,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 11,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": "[\"top_view\"]"
+     },
+     "error": "get_image is not available when pictures are attached.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 11,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 11,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 11,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 11,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 11,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 11,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 11,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 12,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate to cabinet and open it, then move alcohol and cup to dining table."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 12,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 12,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cabinet_parent_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 12,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 12,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 12,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cabinet_parent_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 12,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map",
+       "top_view",
+       "wrist"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 12,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "wait_for_signal",
+     "args": {
+      "from": "agent_0",
+      "about": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 12,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 13,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate to the cabinet and determine how to proceed."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 13,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 13,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 13,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 13,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate to the cabinet and determine."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 13,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 13,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 13,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 13,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 13,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 13,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 14,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 14,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_table"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 14,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 14,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_table"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 14,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": "[\"top_view\", \"cab\", \"dining_table\", \"room_view\"]"
+     },
+     "error": "get_image is not available when pictures are attached.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 14,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will open the cabinet if needed and prepare objects."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 14,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "agentview_center"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 14,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 14,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will open the cabinet if needed and prepare objects."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 14,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 15,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 15,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cabinet_parent_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 15,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 15,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cabinet_parent_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 15,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 15,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_table"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 15,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 15,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate to cabinet parent counter for cabinet operations."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 16,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 16,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 16,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 16,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will start by moving to the cabinet and handling its parts. I will open the hinged cabinet part."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 16,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 16,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 16,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 16,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 16,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 16,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 16,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 17,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will move alcohol from dining_table to cabinet_parent_counter."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 17,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cabinet_parent_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 17,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "parse_object",
+     "args": {},
+     "error": "UnsupportedToolSemanticValidationError: Tool parse_object is not allowed for AlcoholServingPrep.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 17,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 17,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "parse_object",
+     "args": {},
+     "error": "UnsupportedToolSemanticValidationError: Tool parse_object is not allowed for AlcoholServingPrep.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 17,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 18,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 18,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 18,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 18,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "open_hinged_part",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 18,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 18,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 18,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 18,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will open the cabinet hinged part."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 19,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 19,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 19,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate the cab to collect the alcohol."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 19,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 19,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate the cab to collect the alcohol."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 19,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 19,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 19,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate the cab to collect the alcohol."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 20,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 20,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 20,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_next_to",
+     "args": {
+      "relative_position": "left",
+      "object_id": "decoration",
+      "reference_object_id": "dining_table"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 must be holding decoration before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 20,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 20,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 20,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_next_to",
+     "args": {
+      "object_id": "aluminum can",
+      "reference_fixture_id": "dining_table",
+      "reference_object_id": "decoration"
+     },
+     "error": "ToolArgumentSemanticValidationError: place_next_to requires exactly one of ['reference_object_id', 'reference_fixture_id'].",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 20,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 20,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 20,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will open the cabinet."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 20,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cabinet_parent_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 20,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will open the cabinet."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 21,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 21,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "state_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 21,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_parent_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 21,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "agentview_center"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 21,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_parent_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 21,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 21,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "cabinet",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": "UnsupportedToolSemanticValidationError: Tool cabinet is not allowed for AlcoholServingPrep.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 21,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will retrieve the decor and then place the alcohol on a surface behind the decoration. Once that's done, I'll finish by placing the cup in the cabinet."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 21,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_parent_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 21,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 21,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the alcohol on a surface behind the decoration once you place the cup, so I can take care of the cabinet task later."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 22,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 22,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 22,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 22,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 22,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 22,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 22,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 22,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 22,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 23,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 23,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 23,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "open_hinged_part",
+     "args": {
+      "target_id": "cabinet_parent_counter",
+      "part_id": "hinged"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 must place cup before using open_hinged_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 23,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will show to the other agent that the cabinet is open. My plan is to carry the cup to the counter with the decoration. Once it's recognized, I will move it to the right neighbor and then place it on the decoration."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 23,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 23,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will show the other agent that the cabinet is open. My plan is to carry the cup to the counter with the decoration. Once it's recognized, I will move it to the right neighbor and then place it on the decoration."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 23,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will show the other agent that the cabinet is open. My plan is to carry the cup to the counter with the decoration. Once it's recognized, I will move it to the right neighbor and then place it on the decoration."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 23,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "The cabinet is open. My plan is to take the cup to the counter with decoration and place it on it.",
+      "releases": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 23,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "open_hinged_part",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 must place cup before using open_hinged_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 23,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "close_hinged_part",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": "NavigationSemanticValidationError: agent_1 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using close_hinged_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 23,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 24,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 24,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "agentview_center"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 24,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "open_hinged_part",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must place alcohol before using open_hinged_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 24,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cabinet_parent_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 24,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cabinet_parent_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 24,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 24,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "workspace"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 24,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "alcohol",
+      "source_id": "dining_table"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding alcohol.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 25,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 25,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 25,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 25,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 25,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 25,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "wrist"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 25,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate to the cabinet and open it."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 25,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will open the cabinet and move the alcohol and cup to the dining table along the card wall. I will open one cabinet and another cabinet parent counter are one shared workspace that can be used by different agents."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 26,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 26,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "agentview_center"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 26,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": "[\"agentview_center\"]"
+     },
+     "error": "get_image is not available when pictures are attached.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 26,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 26,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 26,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 26,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 26,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I am waiting for agent_1 to capture the dining_table scene."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 26,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": "[\"room_view\"]"
+     },
+     "error": "get_image is not available when pictures are attached.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 26,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 26,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I am waiting for agent_1 to navigate to the cabinet and capture an image of the cabinet_parent_counter."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 26,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 27,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 27,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will move the alcohol to the dining counter with the decoration."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 27,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "alcohol",
+      "source_id": "dining_table"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up alcohol; it is already held by agent_1.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 27,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 27,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will move the alcohol from dining_table to the dining counter with the decoration."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 27,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will move the alcohol to the dining counter with the decoration."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 27,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 27,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will move the alcohol from dining_table to the dining counter with the decoration."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 27,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 27,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 28,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using give_space.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 28,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "open_hinged_part",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must place alcohol before using open_hinged_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 28,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using give_space.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 28,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 28,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 28,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will work on the cabinet now."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 28,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate to cabinet parent counter and open the cabinet."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 28,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate to cabinet parent counter to open the cabinet."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 28,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cababinet_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 28,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate to the cabinet parent counter to open the cabinet."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 28,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab_used parent_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 28,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cababinet_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 28,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 29,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 29,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will take the cabinet to the parent counter."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 29,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "alcohol",
+      "source_id": "dining_table"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding alcohol.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 29,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 29,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "alcohol",
+      "source_id": "dining_table"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding alcohol.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 29,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 29,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will take the cabinet to the parent counter using hinged_part",
+      "releases": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 29,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_table"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 29,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 29,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 29,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 30,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 30,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using give_space.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 30,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": "[\"top_view\"]"
+     },
+     "error": "get_image is not available when pictures are attached.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 30,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 30,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 30,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "open_hinged_part",
+     "args": {
+      "target_id": "cab",
+      "part_id": "hinged"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must place alcohol before using open_hinged_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 30,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 30,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 30,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 30,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 30,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 31,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 31,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will start by getting the camera view of the cabinet parent counter to locate the decoration."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 31,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 31,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 31,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 31,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 31,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 31,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cab"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 31,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": "[\"top_view\", \"room_view\"]"
+     },
+     "error": "get_image is not available when pictures are attached.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 31,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": false,
+   "hint_used": null,
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate the cabinet counter to find the decoration with the cup and alcohol."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ]
+]

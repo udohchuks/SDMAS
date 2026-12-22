@@ -7,9 +7,9 @@ agent: Claude (SDMAS session)
 closes: [T023]
 files: ["progress.py", "extract.py", "tests/test_extract.py", "tests/test_progress.py", "tests/test_split_progress.py", "tests/test_reuse.py", "tests/test_delivery.py"]
 depends_on: [W003, W005, W016, W017, W020, W023]
-verified: {"W003": "5b06997b83", "W005": "01448086b4", "W016": "961157342d", "W017": "74082269a0", "W020": "5290bdd787", "W023": "ae07259b8b", "T023": "6a8c1de305"}
+verified: {"W003": "3f0115df00", "W005": "1064804e70", "W016": "6f6e033972", "W017": "a349160661", "W020": "6658d99e84", "W023": "f9287827a3", "T023": "6a8c1de305"}
 test_result: "7/7 pass (pytest)"
-tested_fp: "20d88bec9b"
+tested_fp: "101b974587"
 ---
 
 ## Work
@@ -24,3 +24,6 @@ The bundled fixture's release error now yields no units, by design. board_reads 
 ## Verification log
 
 - 2026-12-20 by Antigravity: Verified T023 changes in progress.py/extract.py alongside T027 board_reads/blocked fixes. (against W003@5b0699, W005@014480, W016@961157, W017@740822, W020@5290bd, W023@ae0725, T023@6a8c1d; tests 7/7 pass (pytest))
+- 2026-12-21 by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W003@5b0699, W005@ae4620, W016@29aa17, W017@228f26, W020@43cb18, W023@7d982a, T023@6a8c1d; tests 7/7 pass (unittest))
+- 2026-12-22 by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W003@575564, W005@5ea404, W016@475381, W017@f94742, W020@3faa5c, W023@dbc166, T023@6a8c1d; tests 7/7 pass (pytest))
+- 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W003@3f0115, W005@106480, W016@6f6e03, W017@a34916, W020@6658d9, W023@f92878, T023@6a8c1d; tests 7/7 pass (pytest))

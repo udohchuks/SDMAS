@@ -39,6 +39,8 @@ def adapt(feature, board_text=None, offer_read=False):
     for message in result["messages"]:
         hide_recipients(message)
     if board_text:
+        if not offer_read:  # D006 T031 W032: never name a tool that is not offered
+            board_text = board_text.replace(liveboard.READ_HINT, "")
         user = next(m for m in reversed(result["messages"]) if m["role"] == "user")
         look_once._add_text(user, board_text)
     if offer_read:

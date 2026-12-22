@@ -21,9 +21,9 @@ Read AGENTS.md first. Run `python decisions/check.py` to confirm the graph is so
 
 ## Spending and training rules
 
-- Training is not approved. Start no training run without Samuel's explicit go.
+- D020 covers one training round after the gate opens (every task has a clean finish). Any other training needs Samuel's explicit go.
 - The paid-check cap was $1. Spend reached about $1.25 on 2026-12-20 (pods 3x6bv382wh05j2 and 46e6b5o6swcmcz, both stopped; stopping wipes their disks). Any further spend needs Samuel's go, with the cost stated first.
-- Samuel, 21:05 UTC: "From now no stopping the pod, keep it going". Pod dozdkioa71f51m (A40, $0.59/h, no stopAt) runs vLLM qwen35-2b on port 8000 and RoboTalk at /workspace/robotalk. Do not stop it.
+- Samuel, 2026-12-22: "go ahead, refilled the compute but manage it properly". Set stopAt, copy results off, then stop the pod. This replaces the 2026-12-20 note to keep the pod running. No pod runs now.
 - Messages are public (T021): the model never names a recipient; claim.broadcast() addresses every post to the other robot.
 - Before each paid or long step, post the plan (what, why, time, cost) to Samuel first.
 
@@ -49,6 +49,19 @@ The bundled RoboTalk fixture (AddLemonToFish) breaks the release protocol at ste
 ## Frozen split
 
 Train: lemon_seasoning_fish, add_sugar_cubes, alcohol_serving_prep, veggie_dip_prep, serve_steak. Development: prepare_coffee. Test: cluster_items_for_clearing, distribute_chicken, serve_meal_juice. Lengths come from the example solutions in the pinned code's task specs, not the dataset.
+
+## Audit fixes, 2026-12-21 (T031, W032)
+
+- star.py needs `--tasks`, an empty output folder, and with `--d019-cue` an even `--episodes-per-task` (each scene runs twice).
+- train_sft.py joins replies by each robot's turn order and reports skipped episodes in `sft_plan.json`.
+- The sft-star-16 adapter and its prompts are lost with their pod. Copy `sft_turns.jsonl`, `captured_images/` and `adapter/` off a pod before it goes.
+
+## Curriculum, 2026-12-22 (D020, T032, W033)
+
+- `curriculum.py write --stage 1 --out DIR` makes the scenes. `star.py --attempts 8` plays them. `curriculum.py report RUN...` prints finishes and whether training may start.
+- Round 1 stopped at the gate: 5 of 112 finished, 1 clean, alcohol 0. No training ran. See `benchmarks/2026-12-22-curriculum-r1/`. The full copy is in `../runs/`, outside git.
+- D021 (team must beat one robot) is proposed. Stages 2 and later stay closed until Samuel accepts it.
+- progress.py now replays with the shared tool list the live run uses.
 
 ## Next (local, free)
 

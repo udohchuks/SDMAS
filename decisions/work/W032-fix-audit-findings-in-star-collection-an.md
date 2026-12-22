@@ -1,0 +1,41 @@
+---
+id: W032
+title: Fix audit findings in STaR collection and SFT data
+status: done
+date: 2026-12-21
+agent: Claude
+closes: [T031]
+files: ["star.py", "train_sft.py", "extract.py", "claim.py", "liveboard.py", "tests/test_sft_fixes.py"]
+depends_on: [W024, W028, W029, W030, W031]
+verified: {"W024": "c26bb1e7a5", "W028": "a6f25c54de", "W029": "6615cbf15a", "W030": "dbc99f8fe2", "W031": "158f479872", "T031": "cd8de8399d"}
+test_result: "13/13 pass (pytest)"
+tested_fp: "9997e91aa7"
+---
+
+## Work
+- `train_sft.align_turns()` joins replies by each robot's own turn order. `match_episodes()` handles a scene that runs twice. Logs that disagree raise `AlignError` and the episode is listed in `stats["skipped"]`.
+- `train_sft.target_message()` and `render_texts()` let the chat template write the tool call. Prompt text and tokens must be an exact prefix. Missing images stop the run.
+- `star.collection_tasks()` requires `--tasks` and refuses `--resume`. `main()` refuses a used output folder. `train_sft.check_tasks()` refuses development tasks.
+- `train_sft.executed_reads()` maps board reads through rejected turns.
+- `star.reached_milestones()` finds milestones that had an opportunity. The rest give no mastery count.
+- `claim.adapt()` drops the read hint when the tool is not offered. `star.attempt_request()` builds both the shown and the stored prompt.
+- `star.paired_episodes()` and `scene_opener()` run each scene twice with swapped invitations.
+- `extract._clean_prefix()` accepts a wait that the full run later releases.
+
+## How it closes the tasks
+- T031: the 13 named tests cover audit items 1 to 8. On the stored star-collect-16 logs, wrong replies went from 64 of 518 steps to 0, and all 16 episodes load with their reads.
+
+## Open issues
+- The trained adapter and its captured prompts were on a pod that no longer exists, so sft-star-16 cannot be rebuilt. Collect again before training.
+- The stored-run check used spec start states, not the dataset's, so the two lemon units were not rebuilt.
+- The tool-call form was checked with the Qwen3.5-4B tokenizer. Check the 2B processor with images before paid training.
+- A decision to read the board is still not a training example.
+- Four stored runs have no manifest (D013).
+
+## Verification log
+
+- 2026-12-21 by Claude: Ran the 13 tests, replayed both stored STaR runs and drove star.main() with a scripted model. (against W024@1fb975, W028@583e92, W029@ae78d1, W030@63fbdb, W031@b4c3e0, T031@cd8de8; tests 13/13 pass (unittest))
+- 2026-12-22 by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W024@e4187d, W028@107163, W029@97c212, W030@9c6eaf, W031@8fb71a, T031@cd8de8; tests 13/13 pass (pytest))
+- 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W024@c26bb1, W028@a6f25c, W029@6615cb, W030@9d7f56, W031@2e78ca, T031@cd8de8; tests 13/13 pass (pytest))
+- 2026-12-22 by Claude: Read against the duplicate fix in train_sft.py. Only the choice between equal episodes changed. (against W024@c26bb1, W028@a6f25c, W029@6615cb, W030@9d7f56, W031@4f7915, T031@cd8de8; tests 13/13 pass (pytest))
+- 2026-12-22 by Claude: Listed the stored benchmark files this work produced. No code changed. (against W024@c26bb1, W028@a6f25c, W029@6615cb, W030@dbc99f, W031@158f47, T031@cd8de8; tests 13/13 pass (pytest))

@@ -7,9 +7,9 @@ agent: Claude (SDMAS session)
 closes: [T022]
 files: ["liveboard.py", "claim.py", "tests/test_liveboard.py", "tests/test_public.py", "tests/test_team_prompt.py", "benchmarks/2026-12-20-board-smoke/board_log.json", "benchmarks/2026-12-20-board-smoke/live_sim_metrics.json"]
 depends_on: [W004, W022]
-verified: {"W004": "c61ea5b4c4", "W022": "f542238c7e", "T022": "3cbc53d901"}
+verified: {"W004": "c61ea5b4c4", "W022": "c8d493fbe5", "T022": "3cbc53d901"}
 test_result: "7/7 pass (pytest)"
-tested_fp: "2ab8880366"
+tested_fp: "72cd7c1050"
 ---
 
 ## Work
@@ -27,3 +27,6 @@ Posts still reach RoboTalk with a filled recipient so its validator and schedule
 
 - 2026-12-20 by Claude (SDMAS session): Read liveboard.py and claim.py against D006 and T022; ran the 7 board tests and checked the live board log on the pod. (against W004@c61ea5, W022@27e0b1, T022@3cbc53; tests 7/7 pass (pytest))
 - 2026-12-20 by Antigravity: Re-checked liveboard.py/claim.py after T027: unoffered/repeat read_messages logs act, invalid posts rejected, deferred posts confirmed on accepted deliver(). (against W004@c61ea5, W022@f54223, T022@3cbc53; tests 7/7 pass (pytest))
+- 2026-12-21 by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W004@c61ea5, W022@f6c4a3, T022@3cbc53; tests 7/7 pass (unittest))
+- 2026-12-22 by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W004@c61ea5, W022@8ac36e, T022@3cbc53; tests 7/7 pass (pytest))
+- 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W004@c61ea5, W022@c8d493, T022@3cbc53; tests 7/7 pass (pytest))

@@ -1,0 +1,1260 @@
+[
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge. I will return it to the counter.",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    2
+   ]
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge.",
+   "release": "fridge"
+  },
+  {
+   "tick": 7,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    3
+   ]
+  },
+  {
+   "tick": 7,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I understand the resource conflict.",
+   "release": null
+  },
+  {
+   "tick": 8,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will return the lemon to the counter.",
+   "release": null
+  },
+  {
+   "tick": 8,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 9,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    5
+   ]
+  },
+  {
+   "tick": 9,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge.",
+   "release": "fridge"
+  },
+  {
+   "tick": 9,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 10,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    4
+   ]
+  },
+  {
+   "tick": 10,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 10,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    6
+   ]
+  },
+  {
+   "tick": 10,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge. I will return it to the counter.",
+   "release": null
+  },
+  {
+   "tick": 11,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will return the lemon to the counter. I have successfully retrieved the lemon from the fridge.",
+   "release": "fridge"
+  },
+  {
+   "tick": 12,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    7
+   ]
+  },
+  {
+   "tick": 12,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    8
+   ]
+  },
+  {
+   "tick": 12,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge.",
+   "release": null
+  },
+  {
+   "tick": 12,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge. I will return it to the counter.",
+   "release": null
+  },
+  {
+   "tick": 13,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    10
+   ]
+  },
+  {
+   "tick": 13,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    9
+   ]
+  },
+  {
+   "tick": 13,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge.",
+   "release": null
+  },
+  {
+   "tick": 13,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I have successfully retrieved the lemon from the fridge.",
+   "release": null
+  },
+  {
+   "tick": 14,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    12
+   ]
+  },
+  {
+   "tick": 14,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    11
+   ]
+  },
+  {
+   "tick": 14,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge.",
+   "release": null
+  },
+  {
+   "tick": 14,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 15,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    13
+   ]
+  },
+  {
+   "tick": 15,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 15,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 16,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 16,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 17,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge.",
+   "release": null
+  },
+  {
+   "tick": 17,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 18,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    14
+   ]
+  },
+  {
+   "tick": 18,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will return the lemon to the counter. I have successfully retrieved the lemon from the fridge.",
+   "release": "fridge"
+  },
+  {
+   "tick": 18,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 19,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    15
+   ]
+  },
+  {
+   "tick": 19,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge.",
+   "release": "fridge"
+  },
+  {
+   "tick": 19,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 20,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    16
+   ]
+  },
+  {
+   "tick": 20,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 20,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 21,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 22,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I'll retrieve the lemon from the fridge.",
+   "release": null
+  },
+  {
+   "tick": 22,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 23,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will return the lemon to the counter.",
+   "release": null
+  },
+  {
+   "tick": 23,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    17
+   ]
+  },
+  {
+   "tick": 23,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 24,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    18
+   ]
+  },
+  {
+   "tick": 24,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 24,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 25,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I have successfully completed the task: retrieved the lemon from the fridge and placed it on the cutting board with the fish.",
+   "release": null
+  },
+  {
+   "tick": 26,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will retrieve a lemon from the fridge.",
+   "release": null
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge.",
+   "release": null
+  },
+  {
+   "tick": 7,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 7,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 7,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 7,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 8,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 8,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 9,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge.",
+   "release": null
+  },
+  {
+   "tick": 10,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    2
+   ]
+  },
+  {
+   "tick": 10,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 10,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 11,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge. You on the counter will take the fish from the cutting board. I need you to give me space when I exit the fridge.",
+   "release": "fridge"
+  },
+  {
+   "tick": 12,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    3
+   ]
+  },
+  {
+   "tick": 12,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 12,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge. You on the counter will take the fish from the cutting board. I need you to give me space when I exit the fridge.",
+   "release": "fridge"
+  },
+  {
+   "tick": 13,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    4
+   ]
+  },
+  {
+   "tick": 13,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 13,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 14,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge. I will place it on the cutting board with the fish.",
+   "release": null
+  },
+  {
+   "tick": 15,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 15,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    5
+   ]
+  },
+  {
+   "tick": 15,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 16,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will retrieve the lemon from the fridge. I understand I need to navigate to the counter and find both a fish and a cutting board to place the lemon on.",
+   "release": null
+  },
+  {
+   "tick": 17,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    6
+   ]
+  },
+  {
+   "tick": 17,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 17,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 18,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 19,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "press_button"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto the cake_plate with the cake.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto the cake_plate with the cake.",
+   "release": null
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_sliding_part"
+  },
+  {
+   "tick": 7,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 7,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 7,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 8,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": null
+  },
+  {
+   "tick": 9,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 9,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 10,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 11,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 11,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 12,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 12,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 13,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 13,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 14,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto the cake_plate with the cake. agent_1 will place sugar_cube_2 on the cake.",
+   "release": null
+  },
+  {
+   "tick": 14,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": null
+  },
+  {
+   "tick": 15,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    2
+   ]
+  },
+  {
+   "tick": 15,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 15,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto the cake_plate with the cake. agent_1 will place sugar_cube_2 on the cake.",
+   "release": null
+  },
+  {
+   "tick": 16,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    3
+   ]
+  },
+  {
+   "tick": 16,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 16,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 17,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 17,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 18,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will navigate to the dining_counter, then navigate to the cake on the cake_plate in the top_view. I will then place sugar_cube_1 on the cake_plate using the target_site_id=cake. Finally, I will place sugar_cube_2 on the cake_plate using the target_site_id=cake.",
+   "release": null
+  },
+  {
+   "tick": 19,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    4
+   ]
+  },
+  {
+   "tick": 19,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 19,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "communicate"
+  },
+  {
+   "tick": 20,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 20,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto the cake_plate with the cake. agent_1 will place sugar_cube_2 on the cake.",
+   "release": null
+  },
+  {
+   "tick": 21,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto the cake_plate with the cake.",
+   "release": null
+  },
+  {
+   "tick": 22,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    6
+   ]
+  },
+  {
+   "tick": 22,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    5
+   ]
+  },
+  {
+   "tick": 22,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 22,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto the cake_plate with the cake. agent_1 will place sugar_cube_2 on the cake.",
+   "release": null
+  },
+  {
+   "tick": 23,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will wait for the agent at dining_counter",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will pick up sugar_cube_1",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 7,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 8,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will wait for the agent at dining_counter",
+   "release": null
+  },
+  {
+   "tick": 9,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will pick up sugar_cube_1 from the counter to transport towards the oak_table for placement on sugar_cube_2.",
+   "release": null
+  },
+  {
+   "tick": 10,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 11,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 12,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": null
+  },
+  {
+   "tick": 13,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 14,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 15,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will wait for the agent at dining_counter to pick up the sugar cubes.",
+   "release": null
+  },
+  {
+   "tick": 16,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 17,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 18,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 19,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 20,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 21,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will wait for the agent at dining_counter to pick up sugar_cube_1",
+   "release": null
+  },
+  {
+   "tick": 22,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 23,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will wait for the agent at dining_counter to pick up the sugar cubes.",
+   "release": null
+  },
+  {
+   "tick": 24,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 25,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will pick up sugar_cube_2 from the counter to transport towards the oak_table for placement on sugar_cube_1.",
+   "release": null
+  },
+  {
+   "tick": 26,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will wait for the agent at dining_counter to pick up sugar_cube_1",
+   "release": null
+  },
+  {
+   "tick": 27,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 28,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 29,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will wait for the agent at dining_counter to pick up sugar_cube_1",
+   "release": null
+  },
+  {
+   "tick": 30,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will pick up sugar_cube_2 from the counter to transport towards the oak_table for placement on sugar_cube_1.",
+   "release": null
+  }
+ ]
+]

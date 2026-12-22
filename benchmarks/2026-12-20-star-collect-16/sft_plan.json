@@ -1,0 +1,73 @@
+{
+  "stats": {
+    "episodes": 16,
+    "complete_clean": 0,
+    "first_attempt_units": 3,
+    "assisted_units": 4,
+    "by_kind": {
+      "handoff": 1,
+      "milestone": 6
+    },
+    "by_view": {
+      "prevention": 7,
+      "recovery": 4
+    },
+    "by_hint": {
+      "precondition": 1,
+      "target_state": 3
+    }
+  },
+  "mastery_p": {
+    "lemon_at_cutting_board": 0.1,
+    "lemon_retrieved": 0.3,
+    "sugar_cube_1_at_cake_plate": 0.1,
+    "sugar_cube_1_retrieved": 0.2,
+    "sugar_cube_2_at_cake_plate": 0.1,
+    "sugar_cube_2_retrieved": 0.1
+  },
+  "draw_log": [
+    {
+      "path": "adaptive",
+      "milestone": "sugar_cube_1_at_cake_plate",
+      "unit": "8296ee81af8b2e8e:1",
+      "view": "recovery"
+    },
+    {
+      "path": "uniform",
+      "milestone": null,
+      "unit": "8296ee81af8b2e8e:1",
+      "view": "recovery"
+    },
+    {
+      "path": "adaptive",
+      "milestone": "sugar_cube_1_at_cake_plate",
+      "unit": "8296ee81af8b2e8e:1",
+      "view": "prevention"
+    },
+    {
+      "path": "adaptive",
+      "milestone": "sugar_cube_1_retrieved",
+      "unit": "8296ee81af8b2e8e:0",
+      "view": "prevention"
+    },
+    {
+      "path": "uniform",
+      "milestone": null,
+      "unit": "5471e1c21a56aa1a:0",
+      "view": "prevention"
+    },
+    {
+      "path": "adaptive",
+      "milestone": "lemon_retrieved",
+      "unit": "db09ba1617d98e32:1",
+      "view": "prevention"
+    },
+    {
+      "path": "adaptive",
+      "milestone": "lemon_retrieved",
+      "unit": "db09ba1617d98e32:1",
+      "view": "prevention"
+    }
+  ],
+  "sampled_examples": 7
+}

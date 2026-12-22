@@ -1,0 +1,38 @@
+# star-collect-16 live monitor log
+# Pod: dozdkioa71f51m (sdmas-bench3, NVIDIA A40, $0.59/h)
+# Wrapper PID: 5359 | Output: /workspace/robotalk/outputs/star-collect-16
+# Manifest: /workspace/robotalk/configs/eval/sdmas_star16.json (lemon_seasoning_fish 0-7, add_sugar_cubes 0-7)
+
+[2026-12-20T23:02:10Z] elapsed=07:36 pid=5359(ALIVE) exit=none balance=$8.9975 gpu=32911/46068MiB(0%) trajs=6/16 captured_images=64 recordings=423 traj_bytes=171719
+  EP0 lemon_seasoning_fish/traj_000000 native=False fsm=False term=budget_exhausted dur=98.2s pgf=0.0 steps=46 rej=5 rc=4
+  EP1 lemon_seasoning_fish/traj_000001 native=False fsm=False term=budget_exhausted dur=46.0s pgf=0.0 steps=43 rej=2 rc=1
+  EP2 lemon_seasoning_fish/traj_000002 native=False fsm=False term=mutual_wait_deadlock dur=56.7s pgf=0.0 steps=38 rej=2 rc=1
+  EP3 lemon_seasoning_fish/traj_000003 native=False fsm=False term=budget_exhausted dur=49.3s pgf=0.0 steps=40 rej=3 rc=0
+  EP4 lemon_seasoning_fish/traj_000004 native=False fsm=False term=mutual_wait_deadlock dur=13.4s pgf=0.0 steps=8 rej=2 rc=1
+  EP5 lemon_seasoning_fish/traj_000005 native=False fsm=False term=budget_exhausted dur=115.9s pgf=0.0 steps=48 rej=3 rc=0
+
+[2026-12-20T23:05:32Z] elapsed=10:59 pid=5359/5361(ALIVE) exit=none balance=$8.9454 gpu=32911/46068MiB(100%) trajs=9/16 captured_images=89 recordings=740 traj_bytes=251210
+  EP6 lemon_seasoning_fish/traj_000006 native=False fsm=False term=budget_exhausted dur=151.9s pgf=0.0 exec=40 rej=5 rc=4 exec_phys={'get_image': 12, 'navigate_to_fixture': 13, 'pick_up_object': 1}
+  EP7 lemon_seasoning_fish/traj_000007 native=False fsm=False term=mutual_wait_deadlock dur=52.6s pgf=0.0 exec=9 rej=2 rc=1 exec_phys={'get_image': 2, 'navigate_to_fixture': 1, 'wait_for_signal': 2, 'open_hinged_part': 2}
+  EP8 add_sugar_cubes/traj_000000 native=False fsm=False term=budget_exhausted dur=33.3s pgf=0.0 exec=33 rej=1 rc=0 exec_phys={'get_image': 7, 'navigate_to_fixture': 17, 'give_space': 1, 'wait_for_signal': 1}
+  NOTE: lemon_seasoning_fish 8/8 complete (0 pgf>0, 5 budget_exhausted, 3 mutual_wait_deadlock; executed pick_up_object in 5/8, place_on_object in 1/8, open_hinged_part in 3/8). add_sugar_cubes started (session_build_s=6.65).
+
+[2026-12-20T23:08:55Z] elapsed=14:22 pid=5359/5361(ALIVE) exit=none balance=$8.8947 gpu=32911/46068MiB(0%) trajs=13/16 captured_images=129 recordings=704 traj_bytes=354119
+  EP9  add_sugar_cubes/traj_000001 native=False fsm=False term=budget_exhausted dur=40.3s pgf=0.0 exec=33 rej=1 rc=0 exec_phys={'get_image': 13, 'navigate_to_fixture': 16, 'give_space': 1}
+  EP10 add_sugar_cubes/traj_000002 native=False fsm=False term=budget_exhausted dur=40.3s pgf=0.0 exec=32 rej=1 rc=0 exec_phys={'navigate_to_fixture': 21, 'get_image': 9}
+  EP11 add_sugar_cubes/traj_000003 native=False fsm=False term=budget_exhausted dur=46.3s pgf=0.5 exec=33 rej=0 rc=0 exec_phys={'get_image': 5, 'navigate_to_fixture': 17, 'pick_up_object': 1, 'place_on_object': 1}
+  EP12 add_sugar_cubes/traj_000004 native=False fsm=False term=budget_exhausted dur=41.0s pgf=0.0 exec=33 rej=2 rc=0 exec_phys={'get_image': 8, 'pick_up_object': 2, 'give_space': 3, 'place_on_object': 1, 'navigate_to_fixture': 9, 'wait_for_signal': 1}
+  NOTE: 3 add_sugar_cubes episodes remaining (~2 min ETA). EP11 hit pgf=0.5 with 0 rejections!
+
+[2026-12-20T23:11:41Z] elapsed=17:07 pid=5359/5361(ALIVE,R) exit=none balance=$8.8947 gpu=32911/46068MiB(0%) trajs=14/16 captured_images=141 recordings=731 traj_bytes=382796
+  EP13 add_sugar_cubes/traj_000005 native=False fsm=False term=budget_exhausted dur=84.9s pgf=0.0 exec=33 rej=1 rc=0 exec_phys={'pick_up_object': 1, 'give_space': 1}
+  NOTE: traj_000006 actively executing (14/16 done, 2 left).
+
+[2026-12-20T23:13:54Z] elapsed=19:21 pid=5359/5361(ALIVE,S) exit=none balance=$8.8445 gpu=32911/46068MiB(100%) trajs=15/16 captured_images=154 recordings=843 traj_bytes=408407
+  EP14 add_sugar_cubes/traj_000006 native=False fsm=False term=budget_exhausted dur=211.2s pgf=0.0 exec=33 rej=0 rc=0 exec_phys={'wait_for_signal': 1}
+  NOTE: Final episode add_sugar_cubes/traj_000007 running (15/16 done, 1 left).
+
+[2026-12-20T23:15:39Z] elapsed=1165.0s pid=5359/5361(EXITED) exit=0 balance=$8.8445 gpu=31781/46068MiB(0%) trajs=16/16 captured_images=154 recordings=603
+  EP15 add_sugar_cubes/traj_000007 native=False fsm=False term=budget_exhausted dur=59.1s pgf=0.0 exec=33 rej=1 rc=0 exec_phys={'wait_for_signal': 1}
+  SUMMARY: terminations={'budget_exhausted': 13, 'mutual_wait_deadlock': 3} rejection_rate=0.0565 total_rejected_tool_calls=31 resource_conflicts=12 single_task_action_agent_rate=0.5625
+  FILES: board_log.json(66906) live_sim_metrics.json(3230) live_sim_trajectories.jsonl(433692) star_log.json(343097) sft_turns.jsonl(10321978)

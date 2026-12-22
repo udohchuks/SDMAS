@@ -1,7 +1,7 @@
 ---
 id: D019
 title: Counterbalance opening opportunities in training rollouts
-status: proposed
+status: accepted
 date: 2026-12-20
 depends_on: [D005, D008, D018]
 supersedes: []
@@ -9,6 +9,8 @@ scope: []
 forbid: []
 require: []
 verified: {"D005": "bdd9bd4601", "D008": "25a0751b12", "D018": "255a3f7bdd"}
+approval: "Pure zero-teacher STaR first (collect ~16 episodes on train tasks with D019 opening cue + retries, then SFT on whatever survives — high risk of only a few single-robot pickups and 0 handoffs)"
+approved_fp: "62ede3b348"
 ---
 
 ## Decision
@@ -25,3 +27,4 @@ No permanent leader, forbidden actions, mandatory first message, forced reply, i
 ## Verification log
 
 - 2026-12-20 by Codex: Compared D005, D008 and D018. Both agents retain action access. The proposed invitation is limited to training collection. (against D005@bdd9bd, D008@25a075, D018@255a3f)
+- 2026-12-20 approved by Samuel: "Pure zero-teacher STaR first (collect ~16 episodes on train tasks with D019 opening cue + retries, then SFT on whatever survives — high risk of only a few single-robot pickups and 0 handoffs)"

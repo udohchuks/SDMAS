@@ -24,6 +24,9 @@ def _valid_post(args):
     normalized = " ".join(msg.strip().split())
     return normalized or None
 
+
+# D006 T031 W032: shown only together with READ_TOOL.
+READ_HINT = " Call read_messages to read them. It is free and allowed once per cycle."
 READ_TOOL = {"type": "function", "function": {
     "name": "read_messages",
     "description": ("Read the teammate posts on the public board that you have not read yet. "
@@ -113,7 +116,7 @@ class LiveBoard:
             n = self.board.unread(agent, self.tick)
             line = f"Board: {n} unread teammate post{'s' if n != 1 else ''}."
             if n and self.can_read(agent):
-                line += " Call read_messages to read them. It is free and allowed once per cycle."
+                line += READ_HINT
             lines.append(line)
             return "\n".join(lines)
 

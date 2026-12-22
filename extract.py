@@ -25,16 +25,33 @@ def _replay(trace):
     return _validator(trace).replay(trace)
 
 
-def _clean_prefix(trace, ticks, end):
+def _waits_forever(run):
+    """Conflict lines that say an agent waits for a release that never comes."""
+    return [c.split(" -- ")[0] for c in run.conflicts if " is blocked forever from " in c]
+
+
+def _clean_prefix(trace, ticks, end, full=None):
     """The executed steps up to tick `end` must replay with no rejected call,
-    resource conflict or protocol error (D008 T023 W024)."""
+    resource conflict or protocol error (D008 T023 W024).
+
+    Cutting the episode can leave a partner in a wait that the full run `full`
+    later releases. That is caused by the cut, so it does not count (T031)."""
     probe = deepcopy(trace)
     probe["steps"] = [s for i, s in enumerate(trace["steps"])
                       if ticks[i] is not None and ticks[i] <= end]
     if not probe["steps"]:
         return False
     run = _replay(probe)
-    return run.step_error is None and not run.conflicts and not run.protocol and not run.blocked
+    if run.step_error is not None or run.protocol:
+        return False
+    if not run.conflicts and not run.blocked:
+        return True
+    # D008 T031 W032
+    waits = _waits_forever(run)
+    if len(waits) != len(run.conflicts) or len(waits) != len(run.blocked):
+        return False
+    full = _replay(trace) if full is None else full
+    return full.step_error is None and not set(waits) & set(_waits_forever(full))
 
 
 # D006 D008 T023 T027
@@ -77,8 +94,11 @@ def board_reads(trace, events, agents=("agent_0", "agent_1")):
     return reads
 
 
-def record(trace, reads=None):
+def record(trace, reads=None, rejected=False):
     """Replay one episode and index its verified units.
+
+    rejected says the live run also had calls that never executed. Its finish
+    is then not a full example, only its verified segments are (D020).
 
     reads comes from board_reads. Without it no robot saw a teammate post.
     """
@@ -91,7 +111,7 @@ def record(trace, reads=None):
     failed = None
     if run.step_error is not None:
         failed = next(i for i, s in enumerate(trace["steps"]) if s["step"] == run.step_error.step)
-    complete = (failed is None and run.goal_at is not None and not run.conflicts
+    complete = (not rejected and failed is None and run.goal_at is not None and not run.conflicts
                 and not run.protocol and not run.blocked)
     agents = sorted({s["agent"] for s in trace["steps"]})
     key = _key(trace)
@@ -123,7 +143,7 @@ def record(trace, reads=None):
                 owner["milestones"] = sorted(set(owner["milestones"]) | set(names))
             targets = {a: [i for i in idx if i not in taken] for a, idx in targets.items()}
             targets = {a: idx for a, idx in targets.items() if idx}
-            if not targets or not _clean_prefix(trace, ticks, span[1]):
+            if not targets or not _clean_prefix(trace, ticks, span[1], run):
                 continue
             unit = {"kind": kind, "milestones": list(names), "ticks": span, "targets": targets}
             units.append(unit)

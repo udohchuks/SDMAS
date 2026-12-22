@@ -7,9 +7,9 @@ agent: Claude (SDMAS session)
 closes: [T021]
 files: ["claim.py", "tests/test_public.py", "benchmarks/public-board-probe.json"]
 depends_on: [W021]
-verified: {"W021": "032d322ca6", "T021": "80bbff2bd0"}
+verified: {"W021": "013f15186f", "T021": "80bbff2bd0"}
 test_result: "6/6 pass (pytest)"
-tested_fp: "50db771bb3"
+tested_fp: "4980c222e8"
 ---
 
 ## Work
@@ -31,3 +31,6 @@ hide_recipients() strips `to` from communicate lines in the history the model re
 - 2026-12-20 by Claude (SDMAS session): Public schema, broadcast and hidden recipients unchanged; test_no_text_injection replaces the reminder test. (against W021@afe56e, T021@80bbff; tests 6/6 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): Public schema unchanged; recipient hiding now parses the args JSON and broadcast covers every call (T024). (against W021@c0fa7c, T021@80bbff; tests 6/6 pass (pytest))
 - 2026-12-20 by Antigravity: Re-checked claim.py after T024/T027: JSON-parsed recipient hiding and safe multi-call broadcast(). (against W021@032d32, T021@80bbff; tests 6/6 pass (pytest))
+- 2026-12-21 by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W021@bd9d43, T021@80bbff; tests 6/6 pass (unittest))
+- 2026-12-22 by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W021@4d430d, T021@80bbff; tests 6/6 pass (pytest))
+- 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W021@013f15, T021@80bbff; tests 6/6 pass (pytest))

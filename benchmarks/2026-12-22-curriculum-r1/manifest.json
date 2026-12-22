@@ -1,0 +1,35 @@
+{
+  "name": "curriculum-r1",
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-2B (untrained, bfloat16)",
+  "decision": "D020, first round, stage 1",
+  "started": "2026-12-22T08:19:02Z",
+  "ended": "2026-12-22T08:35:01Z",
+  "cost_usd": 0.28,
+  "pod": {
+    "id": "4y6j7prbasfw5o",
+    "gpu": "NVIDIA A40",
+    "usd_per_hour": 0.59
+  },
+  "robotalk_revision": "f853248dfdadd1bb09639c528ad65ecfda26adb9",
+  "dataset": "none: 14 moved starts from splits/curriculum_starts.json",
+  "tasks": [
+    "add_sugar_cubes",
+    "veggie_dip_prep",
+    "alcohol_serving_prep"
+  ],
+  "split": {
+    "test": "sealed, not run"
+  },
+  "settings": {
+    "entry": "star.py, see play.sh",
+    "attempts_per_start": 8,
+    "max_retries": 0,
+    "d019_cue": false,
+    "base_seed": 20261222,
+    "temperature": 1.0,
+    "max_new_tokens": 256,
+    "server": "vllm 0.35.0 via serve.py (D014)"
+  },
+  "full_copy": "../runs/2026-12-22-curriculum-r1/full.tgz (outside git: pictures, prompts, server log)"
+}

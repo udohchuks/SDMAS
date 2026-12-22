@@ -48,6 +48,8 @@ def from_live(records):
     out = {}
     for r in records:
         key = (r["task_name"], r["trajectory_id"])
+        if str(r["trajectory_id"]).startswith("start_"):  # D020 T032 W033
+            raise EvaluationError(f"scene {key} is a moved practice start")
         if key in out:
             raise EvaluationError(f"scene {key} appears twice")
         out[key] = {"complete": bool(r["fsm_goal_satisfied"]),

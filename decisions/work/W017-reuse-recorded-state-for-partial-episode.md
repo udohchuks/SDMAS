@@ -7,9 +7,9 @@ agent: Codex
 closes: [T015]
 files: ["progress.py", "extract.py", "tests/test_reuse.py"]
 depends_on: [W016]
-verified: {"W016": "961157342d", "T015": "f98f6adb62"}
+verified: {"W016": "6f6e033972", "T015": "f98f6adb62"}
 test_result: "3/3 pass (pytest)"
-tested_fp: "46564a70a2"
+tested_fp: "a7b13e2af2"
 ---
 
 ## Work
@@ -26,3 +26,6 @@ This measures CPU extraction only. GPU savings are unmeasured.
 - 2026-12-20 by Codex: Reviewed upstream records for T015. Rechecked W017 after sharing the original replay across handoff and milestone verification. Prefix and counterfactual replays remain independent. (against W016@f4a005, T015@f98f6a; tests 3/3 pass (pytest))
 - 2026-12-20 by Claude (SDMAS session): Shared replay kept. Record hashes re-baselined for the T023 record format; replay counts unchanged. (against W016@2800fa, T015@f98f6a; tests 3/3 pass (pytest))
 - 2026-12-20 by Antigravity: Re-checked upstream W016; single base replay preserved and test_reuse hashes re-baselined. (against W016@961157, T015@f98f6a; tests 3/3 pass (pytest))
+- 2026-12-21 by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W016@29aa17, T015@f98f6a; tests 3/3 pass (unittest))
+- 2026-12-22 by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W016@475381, T015@f98f6a; tests 3/3 pass (pytest))
+- 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W016@6f6e03, T015@f98f6a; tests 3/3 pass (pytest))

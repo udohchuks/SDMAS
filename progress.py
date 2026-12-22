@@ -81,6 +81,7 @@ def diff(before, after, path=""):
 
 def _validator(trace):
     from robotalk.tasks.shared.concurrent_fsm import ConcurrentTaskValidator
+    from robotalk.tools.subatomic_tool_specs import build_model_tool_specs, canonicalize_model_tool_args
     from robotalk.tasks.shared.types import TaskInstance
     from robotalk.tasks.specs import load_task_spec
     from robotalk.tasks.specs.runtime import SpecDrivenTaskValidator
@@ -88,13 +89,22 @@ def _validator(trace):
     class Recorder(ConcurrentTaskValidator):
         """Upstream validator that also records each committed change."""
 
+        def replay(self, trace, *args, **kwargs):
+            # Older traces name every destination target_id.
+            steps = [{**s, "args": canonicalize_model_tool_args(s["tool"], s.get("args") or {})}
+                     for s in trace["steps"]]
+            return super().replay({**trace, "steps": steps}, *args, **kwargs)
+
         def _commit(self, step, state):
             before = snapshot(state)
             super()._commit(step, state)
             self.commits.append((step["step"], before, snapshot(state)))
 
     task = load_task_spec(trace["composite_task"])
-    spec = SpecDrivenTaskValidator(task, TaskInstance(initial_state=trace["initial_state"]))
+    # D007 T032 W033: live play gives every task the shared tool list, so the
+    # replay must too. The task's own list rejects calls that did run.
+    spec = SpecDrivenTaskValidator(task, TaskInstance(initial_state=trace["initial_state"]),
+                                   allowed_tool_specs_override=build_model_tool_specs(include_get_image=True))
     # D005 T023 W024: leaderless runs need no opening exchange.
     recorder = Recorder(spec, require_initial_communication=False)
     recorder.commits = []
@@ -163,6 +173,24 @@ def handoffs(trace, base=None):
     return links
 
 
+# D007 D020 T032 W033
+def done_at_start(trace):
+    """Milestones the start state already meets. Doing them again earns nothing."""
+    rules, state = MILESTONES[trace["composite_task"]], trace["initial_state"]
+    out = set()
+    for name, (_, holds) in rules.items():
+        try:
+            if holds(state):
+                out.add(name)
+        except (KeyError, TypeError):
+            continue
+    # An object that is already in place was retrieved before the start.
+    for name in rules:
+        if name.endswith("_retrieved") and any(d.startswith(name[:-len("retrieved")]) for d in out):
+            out.add(name)
+    return out
+
+
 def milestones(trace, run=None):
     """Milestone credit for one trace under its task's rules.
 
@@ -173,6 +201,7 @@ def milestones(trace, run=None):
     # D007 T023 W024: only a physical call that makes a condition true earns it.
     physical = [c for c in run["commits"] if c["tool"] not in _excluded()]
     out = {}
+    before_start = done_at_start(trace)
     for name, (kind, holds) in rules.items():
         hits = [c["index"] for c in run["commits"] if holds(c["after"])]
         first = hits[0] if hits else None
@@ -189,6 +218,8 @@ def milestones(trace, run=None):
                     if not holds(commit["before"]):
                         credit = commit["index"]
                         break
+        if name in before_start:
+            credit = None
         out[name] = {"kind": kind, "first_at": first, "held_at": hits,
                      "credited_at": [credit] if credit is not None else [],
                      "held_at_end": held}

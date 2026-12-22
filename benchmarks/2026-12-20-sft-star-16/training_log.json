@@ -1,0 +1,36 @@
+{
+  "model": "Qwen/Qwen3.5-2B",
+  "seed": 20261220,
+  "epochs": 1,
+  "lr": 0.0001,
+  "grad_accum": 4,
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "examples": 7,
+  "optimizer_steps": 2,
+  "supervised_tokens": 209,
+  "losses": [
+    1.1969107389450073,
+    1.1969107389450073,
+    1.338429570198059,
+    1.5315672159194946,
+    0.4124932587146759,
+    0.334354430437088,
+    0.33744773268699646
+  ],
+  "mean_loss": 0.9068733836923327,
+  "peak_vram_mb": 34516.1,
+  "elapsed_s": 135.58
+}

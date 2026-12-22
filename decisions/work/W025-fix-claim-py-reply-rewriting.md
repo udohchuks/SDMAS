@@ -7,9 +7,9 @@ agent: Claude (SDMAS session)
 closes: [T024]
 files: ["claim.py", "tests/test_public.py"]
 depends_on: [W022, W023]
-verified: {"W022": "f542238c7e", "W023": "ae07259b8b", "T024": "42a2b9092c"}
+verified: {"W022": "c8d493fbe5", "W023": "f9287827a3", "T024": "42a2b9092c"}
 test_result: "4/4 pass (pytest)"
-tested_fp: "178423735b"
+tested_fp: "b31fe935b1"
 ---
 
 ## Work
@@ -24,3 +24,6 @@ None.
 ## Verification log
 
 - 2026-12-20 by Antigravity: Verified T024 changes in claim.py and tests/test_public.py. (against W022@f54223, W023@ae0725, T024@42a2b9; tests 4/4 pass (pytest))
+- 2026-12-21 by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W022@f6c4a3, W023@7d982a, T024@42a2b9; tests 4/4 pass (unittest))
+- 2026-12-22 by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W022@8ac36e, W023@dbc166, T024@42a2b9; tests 4/4 pass (pytest))
+- 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W022@c8d493, W023@f92878, T024@42a2b9; tests 4/4 pass (pytest))

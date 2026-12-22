@@ -26,7 +26,9 @@ graph TD
   D016["D016: Leaderless prompt: agree by message, then test tool calls"]:::acc
   D017["D017: Persist pinned simulator downloads between GPU sessions"]:::acc
   D018["D018: Claim and go: no blocking handshake"]:::acc
-  D019["D019: Counterbalance opening opportunities in training rollouts"]:::prop
+  D019["D019: Counterbalance opening opportunities in training rollouts"]:::acc
+  D020["D020: Curriculum with SFT on the team's own trajectories"]:::acc
+  D021["D021: Count a finish only when the team beats one robot"]:::prop
   T001["T001: Add a leaderless mode after native replay verification"]:::task
   T002["T002: Verify the pinned RoboTalk native environment"]:::task
   T003["T003: Trace a handoff to a verified outcome"]:::task
@@ -54,6 +56,11 @@ graph TD
   T025["T025: Fix look-once crash and refuse coordinator mode"]:::task
   T026["T026: Fix split seed, guards and evaluation inputs"]:::task
   T027["T027: Fix board seq ordering, read_messages slot sync, and post confirmation"]:::task
+  T028["T028: Add STaR retry collector, dual views, and varied request seeds"]:::task
+  T029["T029: Add D019 opening cue, clean turn capture, and cohort manifest for 16-episode STaR collection"]:::task
+  T030["T030: Add SFT dataset builder and masked LoRA trainer for D009"]:::task
+  T031["T031: Fix audit findings in STaR collection and SFT data"]:::task
+  T032["T032: Build the moved-start curriculum for stage 1"]:::task
   W001["W001: Verify native symbolic replay"]:::work
   W002["W002: Leaderless symbolic mode"]:::work
   W003["W003: Progress verifier and handoff credit"]:::work
@@ -82,6 +89,11 @@ graph TD
   W026["W026: Fix look-once crash and mode guard"]:::work
   W027["W027: Fix split seed, guards and evaluation inputs"]:::work
   W028["W028: Fix board seq ordering, read_messages slot sync, and post confirmation"]:::work
+  W029["W029: Add STaR retry collector, dual views, and varied request seeds"]:::work
+  W030["W030: Add D019 opening cue and clean SFT turn capture to star.py"]:::work
+  W031["W031: Add SFT dataset builder and masked LoRA trainer"]:::work
+  W032["W032: Fix audit findings in STaR collection and SFT data"]:::work
+  W033["W033: Build the moved-start curriculum for stage 1"]:::work
   D001 --> D002
   D004 --> D005
   D005 --> D006
@@ -114,6 +126,13 @@ graph TD
   D005 --> D019
   D008 --> D019
   D018 --> D019
+  D007 --> D020
+  D008 --> D020
+  D009 --> D020
+  D010 --> D020
+  D011 --> D020
+  D012 --> D020
+  D020 --> D021
   D005 == implements ==> T001
   D004 == implements ==> T002
   D007 == implements ==> T003
@@ -192,6 +211,39 @@ graph TD
   D006 == implements ==> T027
   D008 == implements ==> T027
   D018 == implements ==> T027
+  T005 --> T028
+  T007 --> T028
+  T023 --> T028
+  T027 --> T028
+  D006 == implements ==> T028
+  D007 == implements ==> T028
+  D008 == implements ==> T028
+  D009 == implements ==> T028
+  D012 == implements ==> T028
+  D018 == implements ==> T028
+  T028 --> T029
+  D006 == implements ==> T029
+  D008 == implements ==> T029
+  D009 == implements ==> T029
+  D012 == implements ==> T029
+  D018 == implements ==> T029
+  D019 == implements ==> T029
+  T007 --> T030
+  T029 --> T030
+  D001 == implements ==> T030
+  D008 == implements ==> T030
+  D009 == implements ==> T030
+  D012 == implements ==> T030
+  T028 --> T031
+  T029 --> T031
+  T030 --> T031
+  D006 == implements ==> T031
+  D008 == implements ==> T031
+  D009 == implements ==> T031
+  D012 == implements ==> T031
+  D019 == implements ==> T031
+  T031 --> T032
+  D020 == implements ==> T032
   T002 == closed by ==> W001
   W001 --> W002
   T001 == closed by ==> W002
@@ -260,6 +312,24 @@ graph TD
   W024 --> W028
   W025 --> W028
   T027 == closed by ==> W028
+  W005 --> W029
+  W007 --> W029
+  W024 --> W029
+  W028 --> W029
+  T028 == closed by ==> W029
+  W029 --> W030
+  T029 == closed by ==> W030
+  W007 --> W031
+  W030 --> W031
+  T030 == closed by ==> W031
+  W024 --> W032
+  W028 --> W032
+  W029 --> W032
+  W030 --> W032
+  W031 --> W032
+  T031 == closed by ==> W032
+  W032 --> W033
+  T032 == closed by ==> W033
   classDef acc fill:#d4f4dd,stroke:#2a7;
   classDef prop fill:#fff4cc,stroke:#c90;
   classDef task fill:#eadcff,stroke:#73c;
@@ -290,7 +360,9 @@ graph TD
 | [D016](D016-leaderless-prompt-agree-by-message-then-.md) | decision | Leaderless prompt: agree by message, then test tool calls | accepted | D005, D015 | ok |
 | [D017](D017-persist-pinned-simulator-downloads-betwe.md) | decision | Persist pinned simulator downloads between GPU sessions | accepted | D004, D014 | ok |
 | [D018](D018-claim-and-go-no-blocking-handshake.md) | decision | Claim and go: no blocking handshake | accepted | D005, D006, D016 | ok |
-| [D019](D019-counterbalance-opening-opportunities-in-.md) | decision | Counterbalance opening opportunities in training rollouts | proposed | D005, D008, D018 | ok |
+| [D019](D019-counterbalance-opening-opportunities-in-.md) | decision | Counterbalance opening opportunities in training rollouts | accepted | D005, D008, D018 | ok |
+| [D020](D020-curriculum-with-sft-on-the-team-s-own-tr.md) | decision | Curriculum with SFT on the team's own trajectories | accepted | D007, D008, D009, D010, D011, D012 | ok |
+| [D021](D021-count-a-finish-only-when-the-team-beats-.md) | decision | Count a finish only when the team beats one robot | proposed | D020 | ok |
 | [T001](tasks/T001-leaderless.md) | task | Add a leaderless mode after native replay verification | active | D005 | ok |
 | [T002](tasks/T002-verify-the-pinned-robotalk-native-enviro.md) | task | Verify the pinned RoboTalk native environment | active | D004 | ok |
 | [T003](tasks/T003-trace-a-handoff-to-a-verified-outcome.md) | task | Trace a handoff to a verified outcome | active | D007 | ok |
@@ -318,6 +390,11 @@ graph TD
 | [T025](tasks/T025-fix-look-once-crash-and-refuse-coordinat.md) | task | Fix look-once crash and refuse coordinator mode | active | T012, T013, D005, D015, D016 | ok |
 | [T026](tasks/T026-fix-split-seed-guards-and-evaluation-inp.md) | task | Fix split seed, guards and evaluation inputs | active | T006, T008, T009, D010, D011, D012 | ok |
 | [T027](tasks/T027-fix-board-seq-ordering-read-messages-slo.md) | task | Fix board seq ordering, read_messages slot sync, and post confirmation | active | T022, T023, D006, D008, D018 | ok |
+| [T028](tasks/T028-add-star-retry-collector-dual-views-and-.md) | task | Add STaR retry collector, dual views, and varied request seeds | active | T005, T007, T023, T027, D006, D007, D008, D009, D012, D018 | ok |
+| [T029](tasks/T029-add-d019-opening-cue-clean-turn-capture-.md) | task | Add D019 opening cue, clean turn capture, and cohort manifest for 16-episode STaR collection | active | T028, D006, D008, D009, D012, D018, D019 | ok |
+| [T030](tasks/T030-add-sft-dataset-builder-and-masked-lora-.md) | task | Add SFT dataset builder and masked LoRA trainer for D009 | active | T007, T029, D001, D008, D009, D012 | ok |
+| [T031](tasks/T031-fix-audit-findings-in-star-collection-an.md) | task | Fix audit findings in STaR collection and SFT data | active | T028, T029, T030, D006, D008, D009, D012, D019 | ok |
+| [T032](tasks/T032-build-the-moved-start-curriculum-for-sta.md) | task | Build the moved-start curriculum for stage 1 | active | T031, D020 | ok |
 | [W001](work/W001-verify-native-symbolic-replay.md) | work | Verify native symbolic replay | done | T002 | ok |
 | [W002](work/W002-leaderless-symbolic-mode.md) | work | Leaderless symbolic mode | done | W001, T001 | ok |
 | [W003](work/W003-progress-verifier-and-handoff-credit.md) | work | Progress verifier and handoff credit | done | W001, T003 | ok |
@@ -346,6 +423,11 @@ graph TD
 | [W026](work/W026-fix-look-once-crash-and-mode-guard.md) | work | Fix look-once crash and mode guard | done | W013, W015, T025 | ok |
 | [W027](work/W027-fix-split-seed-guards-and-evaluation-inp.md) | work | Fix split seed, guards and evaluation inputs | done | W006, W008, W009, T026 | ok |
 | [W028](work/W028-fix-board-seq-ordering-read-messages-slo.md) | work | Fix board seq ordering, read_messages slot sync, and post confirmation | done | W023, W024, W025, T027 | ok |
+| [W029](work/W029-add-star-retry-collector-dual-views-and-.md) | work | Add STaR retry collector, dual views, and varied request seeds | done | W005, W007, W024, W028, T028 | ok |
+| [W030](work/W030-add-d019-opening-cue-and-clean-sft-turn-.md) | work | Add D019 opening cue and clean SFT turn capture to star.py | done | W029, T029 | ok |
+| [W031](work/W031-add-sft-dataset-builder-and-masked-lora-.md) | work | Add SFT dataset builder and masked LoRA trainer | done | W007, W030, T030 | ok |
+| [W032](work/W032-fix-audit-findings-in-star-collection-an.md) | work | Fix audit findings in STaR collection and SFT data | done | W024, W028, W029, W030, W031, T031 | ok |
+| [W033](work/W033-build-the-moved-start-curriculum-for-sta.md) | work | Build the moved-start curriculum for stage 1 | done | W032, T032 | ok |
 
 ## Tasks
 
@@ -378,6 +460,11 @@ graph TD
 | [T025](tasks/T025-fix-look-once-crash-and-refuse-coordinat.md) Fix look-once crash and refuse coordinator mode | D005, D015, D016 | `tests/test_look_once.py::TestAuditFixes::test_last_message_is_user`<br>`tests/test_look_once.py::TestAuditFixes::test_full_mode_rejected` | unclaimed | W026 | active |
 | [T026](tasks/T026-fix-split-seed-guards-and-evaluation-inp.md) Fix split seed, guards and evaluation inputs | D010, D011, D012 | `tests/test_split.py::TestSeed::test_seed_recorded`<br>`tests/test_returns.py::TestGuards::test_bad_inputs_refused`<br>`tests/test_evaluate.py::TestAuditFixes::test_selection_needs_matching_scenes`<br>`tests/test_evaluate.py::TestAuditFixes::test_from_live` | unclaimed | W027 | active |
 | [T027](tasks/T027-fix-board-seq-ordering-read-messages-slo.md) Fix board seq ordering, read_messages slot sync, and post confirmation | D006, D008, D018 | `tests/test_extract.py::TestBoardSyncFixes::test_board_reads_sorts_same_tick_posts`<br>`tests/test_extract.py::TestBoardSyncFixes::test_prefix_rejects_blocked_wait`<br>`tests/test_liveboard.py::TestBoardSyncFixes::test_unoffered_and_repeat_read_logs_act`<br>`tests/test_liveboard.py::TestBoardSyncFixes::test_invalid_post_not_published`<br>`tests/test_liveboard.py::TestBoardSyncFixes::test_deferred_post_requires_confirmation` | Antigravity | W028 | active |
+| [T028](tasks/T028-add-star-retry-collector-dual-views-and-.md) Add STaR retry collector, dual views, and varied request seeds | D006, D007, D008, D009, D012, D018 | `tests/test_star.py::TestStar::test_request_seed_varies`<br>`tests/test_star.py::TestStar::test_retry_escalation_no_prescription`<br>`tests/test_star.py::TestStar::test_dual_views_and_no_hint_leak`<br>`tests/test_star.py::TestStar::test_recovery_disabled_when_disallowed`<br>`tests/test_star.py::TestStar::test_first_attempt_mastery_uninflated`<br>`tests/test_star.py::TestStar::test_sampler_draws_dual_view_once`<br>`tests/test_star.py::TestStar::test_collection_guard_blocks_test_and_dev`<br>`tests/test_star.py::TestStar::test_summary_stats_separates_assisted` | Antigravity | W029 | active |
+| [T029](tasks/T029-add-d019-opening-cue-clean-turn-capture-.md) Add D019 opening cue, clean turn capture, and cohort manifest for 16-episode STaR collection | D006, D008, D009, D012, D018, D019 | `tests/test_star.py::TestD019AndCapture::test_opening_cue_alternates_and_only_tick_zero`<br>`tests/test_star.py::TestD019AndCapture::test_cue_excluded_from_clean_capture`<br>`tests/test_star.py::TestD019AndCapture::test_build_sft_examples_masks_and_no_leak` | Antigravity | W030 | active |
+| [T030](tasks/T030-add-sft-dataset-builder-and-masked-lora-.md) Add SFT dataset builder and masked LoRA trainer for D009 | D001, D008, D009, D012 | `tests/test_train_sft.py::TestTrainSft::test_build_dataset_dedup_and_sealed_guard`<br>`tests/test_train_sft.py::TestTrainSft::test_adaptive_pass_draws_and_logs`<br>`tests/test_train_sft.py::TestTrainSft::test_loss_mask_supervises_target_only`<br>`tests/test_train_sft.py::TestTrainSft::test_empty_buffer_raises_bootstrap_error`<br>`tests/test_train_sft.py::TestTrainSft::test_lora_config_matches_methodology` | Antigravity | W031 | active |
+| [T031](tasks/T031-fix-audit-findings-in-star-collection-an.md) Fix audit findings in STaR collection and SFT data | D006, D008, D009, D012, D019 | `tests/test_sft_fixes.py::TestSftFixes::test_turns_join_by_robot_order`<br>`tests/test_sft_fixes.py::TestSftFixes::test_misaligned_turns_are_refused`<br>`tests/test_sft_fixes.py::TestSftFixes::test_board_reads_survive_rejected_calls`<br>`tests/test_sft_fixes.py::TestSftFixes::test_paired_episodes_match_their_own_turns`<br>`tests/test_sft_fixes.py::TestSftFixes::test_target_uses_native_tool_call`<br>`tests/test_sft_fixes.py::TestSftFixes::test_prompt_must_prefix_target`<br>`tests/test_sft_fixes.py::TestSftFixes::test_collection_requires_named_training_tasks`<br>`tests/test_sft_fixes.py::TestSftFixes::test_sft_refuses_development_task`<br>`tests/test_sft_fixes.py::TestSftFixes::test_unreachable_milestone_not_a_failure`<br>`tests/test_sft_fixes.py::TestSftFixes::test_read_hint_only_with_read_tool`<br>`tests/test_sft_fixes.py::TestSftFixes::test_captured_prompt_matches_model_prompt`<br>`tests/test_sft_fixes.py::TestSftFixes::test_paired_scenes_swap_opener`<br>`tests/test_sft_fixes.py::TestSftFixes::test_prefix_keeps_wait_released_later` | Claude | W032 | active |
+| [T032](tasks/T032-build-the-moved-start-curriculum-for-sta.md) Build the moved-start curriculum for stage 1 | D020 | `tests/test_curriculum.py::TestCurriculum::test_every_start_replays_cleanly`<br>`tests/test_curriculum.py::TestCurriculum::test_only_open_training_starts_are_written`<br>`tests/test_curriculum.py::TestCurriculum::test_start_file_matches_the_replayed_state`<br>`tests/test_curriculum.py::TestCurriculum::test_each_start_runs_n_times`<br>`tests/test_curriculum.py::TestCurriculum::test_done_milestones_earn_no_credit_or_failure`<br>`tests/test_curriculum.py::TestCurriculum::test_rejected_call_blocks_the_full_trajectory`<br>`tests/test_curriculum.py::TestCurriculum::test_collections_merge`<br>`tests/test_curriculum.py::TestCurriculum::test_stage_moves_at_12_and_below_4`<br>`tests/test_curriculum.py::TestCurriculum::test_training_needs_a_finish_per_task`<br>`tests/test_curriculum.py::TestCurriculum::test_evaluation_refuses_moved_starts`<br>`tests/test_curriculum.py::TestCurriculum::test_replay_accepts_the_live_tool_list`<br>`tests/test_curriculum.py::TestCurriculum::test_duplicate_keeps_the_clean_run` | Claude | W033 | active |
 
 ## Work history
 
@@ -400,7 +487,7 @@ graph TD
 | 2026-12-20 | [W015](work/W015-leaderless-agree-by-message-wrapper-and-.md) Leaderless agree-by-message wrapper and tool-call scoring | Claude (SDMAS session) | T013 | `agree.py`<br>`tests/test_agree.py`<br>`tests/__init__.py` | 5/5 pass (pytest) | done |
 | 2026-12-20 | [W016](work/W016-verify-progress-across-the-frozen-train-.md) Verify progress across the frozen train and development split | Codex | T014 | `progress.py`<br>`extract.py`<br>`tests/test_split_progress.py` | 4/4 pass (pytest) | done |
 | 2026-12-20 | [W017](work/W017-reuse-recorded-state-for-partial-episode.md) Reuse recorded state for partial episode verification | Codex | T015 | `progress.py`<br>`extract.py`<br>`tests/test_reuse.py` | 3/3 pass (pytest) | done |
-| 2026-12-20 | [W018](work/W018-nonblocking-claim-prompt-with-leaderless.md) Nonblocking claim prompt with leaderless live entry point | Codex | T018 | `claim.py`<br>`tests/test_claim.py`<br>`benchmarks/2026-12-20-claim-lemon-smoke/manifest.json`<br>`benchmarks/2026-12-20-claim-lemon-smoke/scores.json`<br>`benchmarks/2026-12-20-claim-lemon-smoke/summary.md`<br>`benchmarks/2026-12-20-claim-lemon-smoke/trajectories.jsonl` | 4/4 pass (pytest) | done |
+| 2026-12-20 | [W018](work/W018-nonblocking-claim-prompt-with-leaderless.md) Nonblocking claim prompt with leaderless live entry point | Codex | T018 | `claim.py`<br>`tests/test_claim.py`<br>`benchmarks/2026-12-20-claim-lemon-smoke/manifest.json`<br>`benchmarks/2026-12-20-claim-lemon-smoke/scores.json`<br>`benchmarks/2026-12-20-claim-lemon-smoke/summary.md`<br>`benchmarks/2026-12-20-claim-lemon-smoke/trajectories.jsonl` | 4/4 pass (unittest) | done |
 | 2026-12-20 | [W019](work/W019-archive-two-paired-leaderless-prompt-run.md) Archive two paired leaderless prompt runs | Codex | T016 | `tests/test_paired_runs.py`<br>`benchmarks/2026-12-20-leaderless-agree/manifest.json`<br>`benchmarks/2026-12-20-leaderless-agree/scores.json`<br>`benchmarks/2026-12-20-leaderless-agree/summary.md`<br>`benchmarks/2026-12-20-leaderless-agree/trajectories.jsonl`<br>`benchmarks/2026-12-20-leaderless-look/manifest.json`<br>`benchmarks/2026-12-20-leaderless-look/scores.json`<br>`benchmarks/2026-12-20-leaderless-look/summary.md`<br>`benchmarks/2026-12-20-leaderless-look/trajectories.jsonl` | 3/3 pass (pytest) | done |
 | 2026-12-20 | [W020](work/W020-check-bidirectional-claims-and-recipient.md) Check bidirectional claims and recipient choices | Codex | T019 | `delivery.py`<br>`tests/test_delivery.py`<br>`benchmarks/claim-delivery-cycles.json` | 4/4 pass (pytest) | done |
 | 2026-12-20 | [W021](work/W021-make-teammate-claims-visible-at-tool-sel.md) Make teammate claims visible at tool selection | Codex | T020 | `claim.py`<br>`delivery.py`<br>`tests/test_team_prompt.py`<br>`benchmarks/claim-nudge-probe.json` | 5/5 pass (pytest) | done |
@@ -411,6 +498,11 @@ graph TD
 | 2026-12-20 | [W026](work/W026-fix-look-once-crash-and-mode-guard.md) Fix look-once crash and mode guard | Claude (SDMAS session) | T025 | `look_once.py`<br>`agree.py`<br>`tests/test_look_once.py` | 2/2 pass (pytest) | done |
 | 2026-12-20 | [W027](work/W027-fix-split-seed-guards-and-evaluation-inp.md) Fix split seed, guards and evaluation inputs | Claude (SDMAS session) | T026 | `split.py`<br>`returns.py`<br>`evaluate.py`<br>`tests/test_split.py`<br>`tests/test_returns.py`<br>`tests/test_evaluate.py` | 4/4 pass (pytest) | done |
 | 2026-12-20 | [W028](work/W028-fix-board-seq-ordering-read-messages-slo.md) Fix board seq ordering, read_messages slot sync, and post confirmation | Antigravity | T027 | `liveboard.py`<br>`extract.py`<br>`claim.py`<br>`tests/test_liveboard.py`<br>`tests/test_extract.py` | 5/5 pass (pytest) | done |
+| 2026-12-20 | [W029](work/W029-add-star-retry-collector-dual-views-and-.md) Add STaR retry collector, dual views, and varied request seeds | Antigravity | T028 | `star.py`<br>`tests/test_star.py`<br>`benchmarks/2026-12-20-star-probe-1/board_log.json`<br>`benchmarks/2026-12-20-star-probe-1/live_sim_metrics.json`<br>`benchmarks/2026-12-20-star-probe-1/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-20-star-probe-1/star_log.json`<br>`benchmarks/2026-12-20-star-probe-1/summary.md` | 8/8 pass (pytest) | done |
+| 2026-12-20 | [W030](work/W030-add-d019-opening-cue-and-clean-sft-turn-.md) Add D019 opening cue and clean SFT turn capture to star.py | Antigravity | T029 | `star.py`<br>`tests/test_star.py`<br>`benchmarks/2026-12-20-star-collect-16/board_log.json`<br>`benchmarks/2026-12-20-star-collect-16/live_sim_metrics.json`<br>`benchmarks/2026-12-20-star-collect-16/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-20-star-collect-16/monitor.log`<br>`benchmarks/2026-12-20-star-collect-16/sft_plan.json`<br>`benchmarks/2026-12-20-star-collect-16/star_log.json` | 3/3 pass (pytest) | done |
+| 2026-12-20 | [W031](work/W031-add-sft-dataset-builder-and-masked-lora-.md) Add SFT dataset builder and masked LoRA trainer | Antigravity | T030 | `train_sft.py`<br>`tests/test_train_sft.py`<br>`benchmarks/2026-12-20-sft-star-16/adapter_config.json`<br>`benchmarks/2026-12-20-sft-star-16/sft_plan.json`<br>`benchmarks/2026-12-20-sft-star-16/training_log.json` | 5/5 pass (pytest) | done |
+| 2026-12-21 | [W032](work/W032-fix-audit-findings-in-star-collection-an.md) Fix audit findings in STaR collection and SFT data | Claude | T031 | `star.py`<br>`train_sft.py`<br>`extract.py`<br>`claim.py`<br>`liveboard.py`<br>`tests/test_sft_fixes.py` | 13/13 pass (pytest) | done |
+| 2026-12-22 | [W033](work/W033-build-the-moved-start-curriculum-for-sta.md) Build the moved-start curriculum for stage 1 | Claude | T032 | `curriculum.py`<br>`splits/curriculum_starts.json`<br>`star.py`<br>`train_sft.py`<br>`extract.py`<br>`progress.py`<br>`evaluate.py`<br>`tests/test_curriculum.py`<br>`benchmarks/2026-12-22-curriculum-r1/add_sugar_cubes/board_log.json`<br>`benchmarks/2026-12-22-curriculum-r1/add_sugar_cubes/live_sim_metrics.json`<br>`benchmarks/2026-12-22-curriculum-r1/add_sugar_cubes/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-curriculum-r1/add_sugar_cubes/star_log.json`<br>`benchmarks/2026-12-22-curriculum-r1/alcohol_serving_prep/board_log.json`<br>`benchmarks/2026-12-22-curriculum-r1/alcohol_serving_prep/live_sim_metrics.json`<br>`benchmarks/2026-12-22-curriculum-r1/alcohol_serving_prep/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-curriculum-r1/alcohol_serving_prep/star_log.json`<br>`benchmarks/2026-12-22-curriculum-r1/manifest.json`<br>`benchmarks/2026-12-22-curriculum-r1/play.sh`<br>`benchmarks/2026-12-22-curriculum-r1/r1-report.txt`<br>`benchmarks/2026-12-22-curriculum-r1/serve.sh`<br>`benchmarks/2026-12-22-curriculum-r1/smoke.log`<br>`benchmarks/2026-12-22-curriculum-r1/veggie_dip_prep/board_log.json`<br>`benchmarks/2026-12-22-curriculum-r1/veggie_dip_prep/live_sim_metrics.json`<br>`benchmarks/2026-12-22-curriculum-r1/veggie_dip_prep/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-curriculum-r1/veggie_dip_prep/star_log.json` | 12/12 pass (pytest) | done |
 
 ## Verification and approval log
 
@@ -476,6 +568,7 @@ graph TD
 | 2026-12-20 | D017 | by Codex: Reviewed D004 and D014. Preserve isolated runtimes, fixed paths and version checks. Storage spending window requires separate approval. (against D004@478e9f, D014@35d428) |
 | 2026-12-20 | D018 | approved by Samuel: "the handshake should not be a blockage, if one agent says it would do the job let it go ahead, so we would do the training" |
 | 2026-12-20 | D018 | by Claude (SDMAS session): Fits D005 (no leader) and D006 (public board, posts seen next tick); narrows D016 by removing the wait for a reply. (against D005@bdd9bd, D006@fa1987, D016@ba5d76) |
+| 2026-12-20 | D019 | approved by Samuel: "Pure zero-teacher STaR first (collect ~16 episodes on train tasks with D019 opening cue + retries, then SFT on whatever survives — high risk of only a few single-robot pickups and 0 handoffs)" |
 | 2026-12-20 | D019 | by Codex: Compared D005, D008 and D018. Both agents retain action access. The proposed invitation is limited to training collection. (against D005@bdd9bd, D008@25a075, D018@255a3f) |
 | 2026-12-20 | T001 | by Codex: Checked D005 scope and D004 prerequisite. Tests cover both modes and resource exclusion. (against D005@bdd9bd) |
 | 2026-12-20 | T001 | by Codex: Verified native symbolic replay W001 and D005. Implement only a local profile adapter, no changes to native simulator. (against D005@bdd9bd) |
@@ -534,6 +627,12 @@ graph TD
 | 2026-12-20 | T026 | by Claude (SDMAS session): Read the audit findings against the implemented decisions and the tasks it depends on. Tests named before the fix was committed. (against T006@fd5d0e, T008@5a375b, T009@97ac4e, D010@269e0e, D011@60073e, D012@c96b31) |
 | 2026-12-20 | T027 | by Antigravity: Checked D006 (public board, tick-boundary commit, accepted posts only, optional read once per cycle), D008 (clean prefixes and board-aligned local views), D018 (nonblocking claims), T022 and T023. (against T022@3cbc53, T023@6a8c1d, D006@fa1987, D008@25a075, D018@255a3f) |
 | 2026-12-20 | T027 | claimed by Antigravity |
+| 2026-12-20 | T028 | by Antigravity: Checked D006-D009, D012, D018, T005, T007, T023, T027 and METHODOLOGY section 3 STaR dual-view rules. (against T005@b6a4da, T007@0818b6, T023@6a8c1d, T027@794c2d, D006@fa1987, D007@3abb93, D008@25a075, D009@237d23, D012@c96b31, D018@255a3f) |
+| 2026-12-20 | T028 | claimed by Antigravity |
+| 2026-12-20 | T029 | by Antigravity: Checked accepted D019 (counterbalanced one-turn opening cue excluded from training inputs) plus D006, D008, D009, D012, D018 and T028. (against T028@64331b, D006@fa1987, D008@25a075, D009@237d23, D012@c96b31, D018@255a3f, D019@5a19ed) |
+| 2026-12-20 | T029 | claimed by Antigravity |
+| 2026-12-20 | T030 | by Antigravity: Checked D001, D008, D009, D012, T007, T029 and METHODOLOGY sections 4-5. (against T007@0818b6, T029@f88b58, D001@4e99d0, D008@25a075, D009@237d23, D012@c96b31) |
+| 2026-12-20 | T030 | claimed by Antigravity |
 | 2026-12-20 | W001 | by Codex: Checked D004 and T002 against the native fixture and closed-fridge counterexample. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W001 | by Codex: Extracted fixture loading for reuse. Rechecked both original replay tests. (against T002@a3c894; tests 2/2 pass (pytest)) |
 | 2026-12-20 | W002 | by Codex: Reviewed T001 and W001. Verified both start orders and preserved mutual exclusion. (against W001@5c489f, T001@ba6349; tests 3/3 pass (pytest)) |
@@ -639,3 +738,78 @@ graph TD
 | 2026-12-20 | W027 | by Antigravity: Verified T026 changes in split.py, returns.py, evaluate.py, and their tests. (against W006@5601b1, W008@e2f2ac, W009@7aa39b, T026@331468; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W027 | by Claude (SDMAS session): Read split.py, returns.py and evaluate.py against T026; the 4 new tests pass. (against W006@5601b1, W008@e2f2ac, W009@7aa39b, T026@331468; tests 4/4 pass (pytest)) |
 | 2026-12-20 | W028 | by Antigravity: Verified T027 changes in liveboard.py, extract.py, claim.py, tests/test_liveboard.py, and tests/test_extract.py. (against W023@ae0725, W024@f28957, W025@08d194, T027@794c2d; tests 5/5 pass (pytest)) |
+| 2026-12-20 | W029 | by Antigravity: Re-verified after T029 added D019 cue and clean capture to star.py. (against W005@014480, W007@0df5eb, W024@f28957, W028@58a439, T028@64331b; tests 8/8 pass (pytest)) |
+| 2026-12-20 | W029 | by Antigravity: Re-verified after adding create=True to VllmPolicy.seed patch and archiving live star-probe-1 outputs (154/154 sync, 39/46 repaired, 1 verified unit). (against W005@014480, W007@0df5eb, W024@f28957, W028@58a439, T028@64331b; tests 8/8 pass (pytest)) |
+| 2026-12-20 | W029 | by Antigravity: Verified star.py and tests/test_star.py against T028, D006-D009, D012, D018, and METHODOLOGY section 3. (against W005@014480, W007@0df5eb, W024@f28957, W028@58a439, T028@64331b; tests 8/8 pass (pytest)) |
+| 2026-12-20 | W030 | by Antigravity: Verified D019 opening cue, clean capture, and build_sft_examples in star.py. (against W029@a0e1fc, T029@f88b58; tests 3/3 pass (pytest)) |
+| 2026-12-20 | W031 | by Antigravity: Verified train_sft.py and 5 unit tests against T030 and METHODOLOGY sections 4-5. (against W007@0df5eb, W030@0b7152, T030@56daa5; tests 5/5 pass (pytest)) |
+| 2026-12-21 | T031 | by Claude: Checked against D006, D008, D009, D012, D019, T028 to T030 and METHODOLOGY sections 3 and 4. (against T028@64331b, T029@f88b58, T030@56daa5, D006@fa1987, D008@25a075, D009@237d23, D012@c96b31, D019@5a19ed) |
+| 2026-12-21 | T031 | claimed by Claude |
+| 2026-12-21 | W005 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W003@5b0699, T005@b6a4da; tests 7/7 pass (unittest)) |
+| 2026-12-21 | W007 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W005@ae4620, T007@0818b6; tests 7/7 pass (unittest)) |
+| 2026-12-21 | W016 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W003@5b0699, W005@ae4620, T014@90f7e4; tests 4/4 pass (unittest)) |
+| 2026-12-21 | W017 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W016@29aa17, T015@f98f6a; tests 3/3 pass (unittest)) |
+| 2026-12-21 | W018 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W002@56719b, W015@e93c36, T018@9ad085; tests 4/4 pass (unittest)) |
+| 2026-12-21 | W020 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W005@ae4620, W018@96fc22, T019@bbdb68; tests 4/4 pass (unittest)) |
+| 2026-12-21 | W021 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W020@43cb18, T020@9eac42; tests 5/5 pass (unittest)) |
+| 2026-12-21 | W022 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W021@bd9d43, T021@80bbff; tests 6/6 pass (unittest)) |
+| 2026-12-21 | W023 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W004@c61ea5, W022@f6c4a3, T022@3cbc53; tests 7/7 pass (unittest)) |
+| 2026-12-21 | W024 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W003@5b0699, W005@ae4620, W016@29aa17, W017@228f26, W020@43cb18, W023@7d982a, T023@6a8c1d; tests 7/7 pass (unittest)) |
+| 2026-12-21 | W025 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W022@f6c4a3, W023@7d982a, T024@42a2b9; tests 4/4 pass (unittest)) |
+| 2026-12-21 | W028 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W023@7d982a, W024@1fb975, W025@71e576, T027@794c2d; tests 5/5 pass (unittest)) |
+| 2026-12-21 | W029 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W005@ae4620, W007@bdcc6c, W024@1fb975, W028@583e92, T028@64331b; tests 8/8 pass (unittest)) |
+| 2026-12-21 | W030 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W029@ae78d1, T029@f88b58; tests 3/3 pass (unittest)) |
+| 2026-12-21 | W031 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W007@bdcc6c, W030@63fbdb, T030@56daa5; tests 5/5 pass (unittest)) |
+| 2026-12-21 | W032 | by Claude: Ran the 13 tests, replayed both stored STaR runs and drove star.main() with a scripted model. (against W024@1fb975, W028@583e92, W029@ae78d1, W030@63fbdb, W031@b4c3e0, T031@cd8de8; tests 13/13 pass (unittest)) |
+| 2026-12-22 | D020 | approved by Samuel: "go ahead, refilled the compute but manage it properly" |
+| 2026-12-22 | D020 | by Claude: Checked against D007 to D012. Text follows the final draft. The team-finish rule is split into D021 because Samuel had not seen its round definition. (against D007@3abb93, D008@25a075, D009@237d23, D010@269e0e, D011@60073e, D012@c96b31) |
+| 2026-12-22 | D021 | by Claude: Split from the final draft. Waits for Samuel's yes. The first run does not use it. (against D020@a309ab) |
+| 2026-12-22 | T032 | by Claude: Added the duplicate test found in the pre-commit review. (against T031@cd8de8, D020@a309ab) |
+| 2026-12-22 | T032 | by Claude: Added the replay test after round 1 showed the gap. (against T031@cd8de8, D020@a309ab) |
+| 2026-12-22 | T032 | by Claude: Checked against D020 and T031. (against T031@cd8de8, D020@a309ab) |
+| 2026-12-22 | T032 | claimed by Claude |
+| 2026-12-22 | W003 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W003 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W005 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W003@575564, T005@b6a4da; tests 7/7 pass (pytest)) |
+| 2026-12-22 | W005 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W003@3f0115, T005@b6a4da; tests 7/7 pass (pytest)) |
+| 2026-12-22 | W007 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W005@5ea404, T007@0818b6; tests 7/7 pass (pytest)) |
+| 2026-12-22 | W007 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W005@106480, T007@0818b6; tests 7/7 pass (pytest)) |
+| 2026-12-22 | W009 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against T009@97ac4e; tests 7/7 pass (pytest)) |
+| 2026-12-22 | W009 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against T009@97ac4e; tests 7/7 pass (pytest)) |
+| 2026-12-22 | W016 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W003@575564, W005@5ea404, T014@90f7e4; tests 4/4 pass (pytest)) |
+| 2026-12-22 | W016 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W003@3f0115, W005@106480, T014@90f7e4; tests 4/4 pass (pytest)) |
+| 2026-12-22 | W017 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W016@475381, T015@f98f6a; tests 3/3 pass (pytest)) |
+| 2026-12-22 | W017 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W016@6f6e03, T015@f98f6a; tests 3/3 pass (pytest)) |
+| 2026-12-22 | W020 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W005@5ea404, W018@96fc22, T019@bbdb68; tests 4/4 pass (pytest)) |
+| 2026-12-22 | W020 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W005@106480, W018@96fc22, T019@bbdb68; tests 4/4 pass (pytest)) |
+| 2026-12-22 | W021 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W020@3faa5c, T020@9eac42; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W021 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W020@6658d9, T020@9eac42; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W022 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W021@4d430d, T021@80bbff; tests 6/6 pass (pytest)) |
+| 2026-12-22 | W022 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W021@013f15, T021@80bbff; tests 6/6 pass (pytest)) |
+| 2026-12-22 | W023 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W004@c61ea5, W022@8ac36e, T022@3cbc53; tests 7/7 pass (pytest)) |
+| 2026-12-22 | W023 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W004@c61ea5, W022@c8d493, T022@3cbc53; tests 7/7 pass (pytest)) |
+| 2026-12-22 | W024 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W003@575564, W005@5ea404, W016@475381, W017@f94742, W020@3faa5c, W023@dbc166, T023@6a8c1d; tests 7/7 pass (pytest)) |
+| 2026-12-22 | W024 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W003@3f0115, W005@106480, W016@6f6e03, W017@a34916, W020@6658d9, W023@f92878, T023@6a8c1d; tests 7/7 pass (pytest)) |
+| 2026-12-22 | W025 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W022@8ac36e, W023@dbc166, T024@42a2b9; tests 4/4 pass (pytest)) |
+| 2026-12-22 | W025 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W022@c8d493, W023@f92878, T024@42a2b9; tests 4/4 pass (pytest)) |
+| 2026-12-22 | W027 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W006@5601b1, W008@e2f2ac, W009@5f2f08, T026@331468; tests 4/4 pass (pytest)) |
+| 2026-12-22 | W027 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W006@5601b1, W008@e2f2ac, W009@5f2f08, T026@331468; tests 4/4 pass (pytest)) |
+| 2026-12-22 | W028 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W023@dbc166, W024@e4187d, W025@f6b53a, T027@794c2d; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W028 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W023@f92878, W024@c26bb1, W025@c1dc3e, T027@794c2d; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W029 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W005@5ea404, W007@2ae133, W024@e4187d, W028@107163, T028@64331b; tests 8/8 pass (pytest)) |
+| 2026-12-22 | W029 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W005@106480, W007@3c2d91, W024@c26bb1, W028@a6f25c, T028@64331b; tests 8/8 pass (pytest)) |
+| 2026-12-22 | W030 | by Claude: Listed the stored benchmark files this work produced. No code changed. (against W029@6615cb, T029@f88b58; tests 3/3 pass (pytest)) |
+| 2026-12-22 | W030 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W029@97c212, T029@f88b58; tests 3/3 pass (pytest)) |
+| 2026-12-22 | W030 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W029@6615cb, T029@f88b58; tests 3/3 pass (pytest)) |
+| 2026-12-22 | W031 | by Claude: Listed the stored benchmark files this work produced. No code changed. (against W007@3c2d91, W030@dbc99f, T030@56daa5; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W031 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W007@2ae133, W030@9c6eaf, T030@56daa5; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W031 | by Claude: Read against the duplicate fix in train_sft.py. Only the choice between equal episodes changed. (against W007@3c2d91, W030@9d7f56, T030@56daa5; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W031 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W007@3c2d91, W030@9d7f56, T030@56daa5; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W032 | by Claude: Listed the stored benchmark files this work produced. No code changed. (against W024@c26bb1, W028@a6f25c, W029@6615cb, W030@dbc99f, W031@158f47, T031@cd8de8; tests 13/13 pass (pytest)) |
+| 2026-12-22 | W032 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W024@e4187d, W028@107163, W029@97c212, W030@9c6eaf, W031@8fb71a, T031@cd8de8; tests 13/13 pass (pytest)) |
+| 2026-12-22 | W032 | by Claude: Read against the duplicate fix in train_sft.py. Only the choice between equal episodes changed. (against W024@c26bb1, W028@a6f25c, W029@6615cb, W030@9d7f56, W031@4f7915, T031@cd8de8; tests 13/13 pass (pytest)) |
+| 2026-12-22 | W032 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W024@c26bb1, W028@a6f25c, W029@6615cb, W030@9d7f56, W031@2e78ca, T031@cd8de8; tests 13/13 pass (pytest)) |
+| 2026-12-22 | W033 | by Claude: Listed the stored benchmark files this work produced. No code changed. (against W032@293256, T032@bb4b46; tests 12/12 pass (pytest)) |
+| 2026-12-22 | W033 | by Claude: Ran the 10 tests and all 112 stage 1 attempts with a stand-in simulator. (against W032@063f2f, T032@fd4ecb; tests 10/10 pass (pytest)) |
+| 2026-12-22 | W033 | by Claude: Read against the duplicate fix in train_sft.py. Only the choice between equal episodes changed. (against W032@086dbf, T032@bb4b46; tests 12/12 pass (pytest)) |
+| 2026-12-22 | W033 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W032@b48d59, T032@de2b27; tests 11/11 pass (pytest)) |
