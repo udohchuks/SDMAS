@@ -7,7 +7,7 @@ agent: Claude (SDMAS session)
 closes: [T022]
 files: ["liveboard.py", "claim.py", "tests/test_liveboard.py", "tests/test_public.py", "tests/test_team_prompt.py", "benchmarks/2026-12-20-board-smoke/board_log.json", "benchmarks/2026-12-20-board-smoke/live_sim_metrics.json"]
 depends_on: [W004, W022]
-verified: {"W004": "c61ea5b4c4", "W022": "5f06a6eafd", "T022": "3cbc53d901"}
+verified: {"W004": "c61ea5b4c4", "W022": "121f088318", "T022": "3cbc53d901"}
 test_result: "7/7 pass (pytest)"
 tested_fp: "bdd2fcbd80"
 ---
@@ -31,3 +31,4 @@ Posts still reach RoboTalk with a filled recipient so its validator and schedule
 - 2026-12-22 by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W004@c61ea5, W022@8ac36e, T022@3cbc53; tests 7/7 pass (pytest))
 - 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W004@c61ea5, W022@c8d493, T022@3cbc53; tests 7/7 pass (pytest))
 - 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W004@c61ea5, W022@5f06a6, T022@3cbc53; tests 7/7 pass (pytest))
+- 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W004@c61ea5, W022@121f08, T022@3cbc53; tests 7/7 pass (pytest))

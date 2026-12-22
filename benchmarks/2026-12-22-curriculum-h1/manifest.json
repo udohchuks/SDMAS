@@ -1,0 +1,46 @@
+{
+  "name": "curriculum-h1",
+  "backend": "vllm",
+  "model": "Qwen/Qwen3.5-2B (untrained, bfloat16)",
+  "decision": "D023: 103 hinted tries at level 2, resumed from the failed attempts of curriculum-r2",
+  "started": "2026-12-22T10:34:45Z",
+  "ended": "2026-12-22T10:49:39Z",
+  "cost_usd": 0.47,
+  "pod": {
+    "id": "8biklj1ve55cb1",
+    "gpu": "NVIDIA A40",
+    "usd_per_hour": 0.59
+  },
+  "robotalk_revision": "f853248dfdadd1bb09639c528ad65ecfda26adb9",
+  "dataset": "none: 14 moved starts from splits/curriculum_starts.json",
+  "tasks": [
+    "add_sugar_cubes",
+    "veggie_dip_prep",
+    "alcohol_serving_prep"
+  ],
+  "split": {
+    "test": "sealed, not run"
+  },
+  "settings": {
+    "entry": "star.py --resume-plan, see hint.sh",
+    "attempts_per_start": "one per failed plain attempt, 24 then 79",
+    "max_retries": 0,
+    "d019_cue": false,
+    "base_seed": 20261223,
+    "temperature": 1.0,
+    "max_new_tokens": 256,
+    "server": "vllm 0.35.0 via serve.py (D014)",
+    "hint_level": 2
+  },
+  "full_copy": "../runs/2026-12-22-curriculum-h1/full.tgz (outside git: pictures, prompts, server log)",
+  "code": "working tree on top of 540187a (D023 code not yet committed)",
+  "cost_note": "Balance change for the whole pod session, setup and the training test included.",
+  "batch_a": [
+    "2026-12-22T10:34:45Z",
+    "2026-12-22T10:38:06Z"
+  ],
+  "batch_b": [
+    "2026-12-22T10:39:11Z",
+    "2026-12-22T10:49:39Z"
+  ]
+}

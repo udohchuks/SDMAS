@@ -1,0 +1,106 @@
+[
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_038",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 0,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "close_hinged_part",
+   "reason": "resource conflict: another agent holds a required resource"
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_038",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 1,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_039",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 8,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_039",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 9,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": null,
+   "reason": "ValueError: Tool call is missing required arguments: message."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_040",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 16,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_040",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 17,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "open_hinged_part",
+   "reason": "NavigationSemanticValidationError: agent_1 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using open_hinged_part."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_041",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 24,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_041",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 25,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Tool call is missing required arguments: message."
+  }
+ }
+]

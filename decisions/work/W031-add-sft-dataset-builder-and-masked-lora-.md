@@ -7,9 +7,9 @@ agent: Antigravity
 closes: [T030]
 files: ["train_sft.py", "tests/test_train_sft.py", "benchmarks/2026-12-20-sft-star-16/adapter_config.json", "benchmarks/2026-12-20-sft-star-16/sft_plan.json", "benchmarks/2026-12-20-sft-star-16/training_log.json"]
 depends_on: [W007, W030]
-verified: {"W007": "3c2d9191f4", "W030": "8c9fb6abcd", "T030": "56daa51250"}
+verified: {"W007": "3c2d9191f4", "W030": "b527a89a45", "T030": "56daa51250"}
 test_result: "5/5 pass (pytest)"
-tested_fp: "10b36e2ea3"
+tested_fp: "a6c942a060"
 ---
 
 ## Work
@@ -32,3 +32,5 @@ tested_fp: "10b36e2ea3"
 - 2026-12-22 by Claude: Read against the duplicate fix in train_sft.py. Only the choice between equal episodes changed. (against W007@3c2d91, W030@9d7f56, T030@56daa5; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Listed the stored benchmark files this work produced. No code changed. (against W007@3c2d91, W030@dbc99f, T030@56daa5; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W007@3c2d91, W030@8c9fb6, T030@56daa5; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the D023 changes in star.py, train_sft.py and curriculum.py. Runs without a resume plan behave as before. (against W007@3c2d91, W030@ddbc99, T030@56daa5; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W007@3c2d91, W030@b527a8, T030@56daa5; tests 5/5 pass (pytest))

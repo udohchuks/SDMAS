@@ -1,0 +1,7574 @@
+[
+ [
+  {
+   "tick": 0,
+   "board_episode": 0,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 0,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 0,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_surface",
+     "args": {
+      "object_id": "carrot",
+      "support_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 must be holding carrot before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 0,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "tray",
+      "source_site_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 0,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will hold the bowl while you bring the tray over."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 0,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 0,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 0,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 0,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "agent_1": "I will hold the bowl, navigate to the tray while you bring the cucumber and carrot on the counter, then place them on the tray."
+     },
+     "error": "communicate requires a non-empty message and no unknown args.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 0,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 0,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 0,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 1,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 1,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 1,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "cucumber",
+      "support_object_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must be holding cucumber before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 1,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 1,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_surface",
+     "args": {
+      "object_id": "bowl",
+      "support_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 1,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the bowl on the counter."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 1,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 1,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 1,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "cucumber",
+      "support_object_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must be holding cucumber before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 1,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "tray"
+     },
+     "error": "ToolArgumentSemanticValidationError: pick_up_object requires source_id to be a non-empty string.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 1,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 1,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 2,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will move the bowl to the tray. I will navigate to the tray and place the bowl it."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 2,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "wait_for_signal",
+     "args": {
+      "from": "agent_1",
+      "about": "tray"
+     },
+     "error": "WaitSignalSemanticValidationError: wait_for_signal requires from to reference the other agent.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 2,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 2,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 2,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": "TaskPreconditionSemanticValidationError: agent_0 can use give_space at counter only when the agents have already coordinated and the fixture needs to be cleared.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 2,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 2,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 2,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "open_sliding_part",
+     "args": {
+      "target_id": "counter",
+      "part_id": "sliding"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 must place bowl before using open_sliding_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 2,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": "TaskPreconditionSemanticValidationError: agent_0 can use give_space at counter only when the agents have already coordinated and the fixture needs to be cleared.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 2,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "open_sliding_part",
+     "args": {
+      "target_id": "tray",
+      "part_id": "sliding"
+     },
+     "error": "NavigationSemanticValidationError: agent_1 is at tray and must use navigate_to_fixture to reach counter before using open_sliding_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 3,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the bowl on the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 3,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "counter"
+     },
+     "error": "ObjectStateSemanticValidationError: pick_up_object requires cucumber to start at counter.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 3,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "bowl",
+      "source_id": "bowl"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding bowl.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 3,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "counter"
+     },
+     "error": "ObjectStateSemanticValidationError: pick_up_object requires cucumber to start at counter.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 4,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at counter and must use navigate_to_fixture to reach tray before using give_space.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 4,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 4,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the bowl in the tray with relative_position \"top\""
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 4,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will move the basil leaves to the center of the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 4,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "agentview_center"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 4,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 4,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "tray",
+      "source_id": "counter"
+     },
+     "error": "NavigationSemanticValidationError: agent_1 is at tray and must use navigate_to_fixture to reach counter before using pick_up_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 4,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the carrot and cucumber onto the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 4,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 4,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 4,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 5,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 5,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "bowl",
+      "source_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding bowl.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 5,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 5,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding bowl.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 5,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 5,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 5,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 5,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 5,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "agent_1": "I will be the one to pick up the carrot and transfer it. I will then work with the tray."
+     },
+     "error": "communicate requires a non-empty message and no unknown args.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 5,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 5,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 6,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "location_of agent_1"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at counter and must use navigate_to_fixture to reach location_of agent_1 before using pick_up_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 6,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 6,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_next_to",
+     "args": {
+      "object_id": "carrot",
+      "reference_fixture_id": "counter",
+      "reference_object_id": "carrot"
+     },
+     "error": "ToolArgumentSemanticValidationError: place_next_to requires exactly one of ['reference_object_id', 'reference_fixture_id'].",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 6,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 6,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 6,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 6,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I have the carrot on the counter. I need to place it on the tray on the counter."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 6,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "carrot",
+      "support_object_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 6,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 6,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_next_to",
+     "args": {
+      "reference_fixture_id": "counter",
+      "reference_object_id": "carrot"
+     },
+     "error": "ToolArgumentSemanticValidationError: place_next_to requires object_id to be a non-empty string.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 6,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 6,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "carrot",
+      "support_object_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 6,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 7,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 7,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up carrot; it is already held by agent_1.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 7,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_in_receptacle",
+     "args": {
+      "object_id": "carrot",
+      "receptacle_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 7,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 8,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 8,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 8,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 8,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 8,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "agent_1"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at counter and must use navigate_to_fixture to reach agent_1 before using pick_up_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 8,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "agent_1"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 8,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the carrot on the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 8,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "carrot",
+      "support_object_id": "tray"
+     },
+     "error": "NavigationSemanticValidationError: agent_1 is at tray and must use navigate_to_fixture to reach counter before using place_on_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 8,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "agent_1"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 8,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "agent_1"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 8,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 9,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "cucumber",
+      "support_object_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 must be holding cucumber before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 9,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding carrot.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 9,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 9,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "cucumber",
+      "support_object_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must be holding cucumber before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 9,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber"
+     },
+     "error": "ToolArgumentSemanticValidationError: pick_up_object requires source_id to be a non-empty string.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 9,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "agent_0"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding carrot.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 10,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "agent_1"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding carrot.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 10,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_surface",
+     "args": {
+      "object_id": "carrot",
+      "support_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 must be holding carrot before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 10,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_surface",
+     "args": {
+      "object_id": "carrot",
+      "support_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 must be holding carrot before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 10,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 10,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "open_sliding_part",
+     "args": {
+      "target_id": "tray",
+      "part_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must place carrot before using open_sliding_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 10,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "agent_1.held_object"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at counter and must use navigate_to_fixture to reach agent_1.held_object before using pick_up_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 11,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 11,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 11,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "agent_1": "I will pick up the carrot from my current position and move it to the counter's location where the bowl and cucumber are. Then we'll place all the vegetables on the tray."
+     },
+     "error": "communicate requires a non-empty message and no unknown args.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 11,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 12,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the cucumber onto the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 12,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 12,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the cucumber onto the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 12,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "carrot",
+      "support_object_id": "bowl"
+     },
+     "error": "NavigationSemanticValidationError: agent_1 is at counter and must use navigate_to_fixture to reach bowl before using place_on_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 12,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "agentview_center"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 12,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the brush on the tray/carrot."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 12,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the carrot onto the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 12,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 12,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the carrot onto the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 12,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 13,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 13,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 13,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 13,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 13,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 13,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 13,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "bowl",
+      "source_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding bowl.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 13,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 13,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding bowl.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 13,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 13,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 14,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at counter and must use navigate_to_fixture to reach tray before using give_space.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 14,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the bowl on the tray first, then place the carrots."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 14,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "agentview_right"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 14,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 14,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 14,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding carrot.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 14,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding bowl.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 14,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding carrot.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 14,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will coordinate so each object is placed onto the tray. agent_0 is holding carrot; agent_1 is holding bowl. I'll place carrot next to them on the counter."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 14,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "cucumber",
+      "support_object_id": "carrot"
+     },
+     "error": "TaskPreconditionSemanticValidationError: place_on_object cannot use support_object_id=carrot because carrot is currently held by agent_0.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 14,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 14,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "open_sliding_part",
+     "args": {
+      "target_id": "counter",
+      "part_id": "carrot"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must place bowl before using open_sliding_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 14,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place carrot and cucumber on the counter, then I will place them on the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 14,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 14,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the bowl on the tray first, then place carrots."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 15,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_next_to",
+     "args": {
+      "object_id": "bowl",
+      "reference_fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 15,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 15,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "carrot",
+      "support_object_id": "bowl"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must be holding carrot before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 15,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "tray",
+      "source_id": "agent_0"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at counter and must use navigate_to_fixture to reach agent_0 before using pick_up_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 16,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "bowl",
+      "source_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding bowl.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 16,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 16,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "resource_id": "resource",
+      "message": "I will coordinate work here."
+     },
+     "error": "communicate requires a non-empty message and no unknown args.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 16,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding bowl.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 16,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_surface",
+     "args": {
+      "object_id": "carrot",
+      "support_id": "counter",
+      "target_site_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 must be holding carrot before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 17,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_surface",
+     "args": {
+      "object_id": "cucumber",
+      "support_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 must be holding cucumber before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 17,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pic_stable_image",
+     "args": {},
+     "error": "UnsupportedToolSemanticValidationError: Tool pic_stable_image is not allowed for VeggieDipPrep.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 17,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pic_stable_1",
+     "args": {},
+     "error": "UnsupportedToolSemanticValidationError: Tool pic_stable_1 is not allowed for VeggieDipPrep.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 17,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "wait_for_signal",
+     "args": {
+      "from": "agent_1",
+      "about": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 18,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "bowl"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 18,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_surface",
+     "args": {
+      "object_id": "bowl",
+      "support_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 18,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_surface",
+     "args": {
+      "object_id": "bowl",
+      "support_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 18,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 18,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "bowl",
+      "support_object_id": "tray"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at bowl and must use navigate_to_fixture to reach counter before using place_on_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 18,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at bowl and must use navigate_to_fixture to reach counter before using give_space.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 18,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 18,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 18,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_surface",
+     "args": {
+      "object_id": "bowl",
+      "support_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 18,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 18,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "bowl",
+      "support_object_id": "tray"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at tray and must use navigate_to_fixture to reach counter before using place_on_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 18,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "bowl",
+      "support_object_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 19,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 19,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 19,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 19,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 19,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 19,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "cucumber",
+      "support_object_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 20,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up cucumber; it is already held by agent_0.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 20,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_surface",
+     "args": {
+      "object_id": "cucumber",
+      "support_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 20,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 20,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 20,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 20,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will pick up the cucumber and get it to the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 20,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the cucumber on the counter. I am placing the cucumber onto the counter surface."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 20,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 20,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will pick up the cucumber and get it to the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 20,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will pick up the cucumber and get it to the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 21,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding cucumber.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 21,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place cucumber, carrot, and bowl onto the tray. First, place cucumber on the tray, then carrot, then bowl."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 21,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place cucumber, carrot, and bowl onto the tray. First, place cucumber on the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 21,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding cucumber.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 21,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding cucumber.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 21,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "agent_0"
+     },
+     "error": "NavigationSemanticValidationError: agent_1 is at counter and must use navigate_to_fixture to reach agent_0 before using pick_up_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 22,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place cucumber onto the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 22,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_in_receptacle",
+     "args": {
+      "object_id": "cucumber",
+      "receptacle_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must be holding cucumber before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 22,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "cucumber"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding cucumber.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 22,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up cucumber; it is already held by agent_0.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 23,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at counter and must use navigate_to_fixture to reach tray before using give_space.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 23,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up cucumber; it is already held by agent_0.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 23,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 23,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 23,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {},
+     "error": "get_image is not available when pictures are attached.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 23,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 23,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 23,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 23,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 23,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will help with the VeggieDipPrep task by getting the cucumber to the counter so it can be picked up. I will navigate to the counter and use my held cucumber to release the balance for the next steps."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 23,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_under",
+     "args": {
+      "object_id": "cucumber",
+      "reference_fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 24,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 24,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "agent_0"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding carrot.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 24,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 24,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 24,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "agent_0"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding carrot.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 24,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cucumber"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 24,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "bowl",
+      "support_object_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 must be holding bowl before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 24,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate to the counter to prepare the workspace."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 24,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "agent_1"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding carrot.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 24,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "beverage",
+      "support_object_id": "carrot"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at counter and must use navigate_to_fixture to reach carrot before using place_on_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 24,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 24,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 24,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 24,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 25,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at counter and must use navigate_to_fixture to reach tray before using give_space.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 25,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map",
+       "agentview_center",
+       "wrist"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 25,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 25,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 25,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will work with the cucumber placement. Please help move and prepare the workspace."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 25,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 25,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 25,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 25,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 25,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 26,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will claim the carrot."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 26,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 26,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 26,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "wait_for_signal",
+     "args": {
+      "from": "agent_1",
+      "about": "carrot"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 26,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will claim the carrot."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 26,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place cucumber on the counter."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 26,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up carrot; it is already held by agent_0.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 26,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_next_to",
+     "args": {
+      "object_id": "cucumber",
+      "reference_fixture_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must be holding cucumber before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 26,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will claim the carrot.",
+      "releases": ""
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 27,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will move the bowl to the counter then place it on the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 27,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 27,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "maps",
+       "counter",
+       "agentview_center"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 27,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding carrot.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 27,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_next_to",
+     "args": {
+      "object_id": "cucumber",
+      "reference_fixture_id": "tray",
+      "reference_object_id": "carrot"
+     },
+     "error": "ToolArgumentSemanticValidationError: place_next_to requires exactly one of ['reference_object_id', 'reference_fixture_id'].",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 27,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "maps",
+       "counter",
+       "agentview_center"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 28,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 28,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_next_to",
+     "args": {
+      "object_id": "carrot",
+      "reference_fixture_id": "counter",
+      "relative_position": "next_to"
+     },
+     "error": "PlacementDestinationSemanticValidationError: place_next_to requires counter to expose an adjacent symbolic support location.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 28,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the carrot, then follow the next agent."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 28,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 28,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 28,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "agentview_center"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 28,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {},
+     "error": "ToolArgumentSemanticValidationError: pick_up_object requires object_id to be a non-empty string.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 28,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_surface",
+     "args": {
+      "object_id": "carrot"
+     },
+     "error": "ToolArgumentSemanticValidationError: place_on_surface requires support_id to be a non-empty string.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 28,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 28,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_next_to",
+     "args": {
+      "object_id": "carrot",
+      "reference_fixture_id": "counter",
+      "reference_object_id": "tray",
+      "relative_position": "next_to"
+     },
+     "error": "ToolArgumentSemanticValidationError: place_next_to requires exactly one of ['reference_object_id', 'reference_fixture_id'].",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 28,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the carrot on the counter, then wait for the bowl to be ready."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 28,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 28,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": "NavigationSemanticValidationError: agent_1 is at counter and must use navigate_to_fixture to reach tray before using give_space.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 28,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "carrot",
+      "support_object_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 29,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 29,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 29,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 29,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 29,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 29,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 29,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_surface",
+     "args": {
+      "object_id": "carrot",
+      "support_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 29,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "vacuum"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding carrot.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 29,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "agent_0"
+     },
+     "error": "NavigationSemanticValidationError: agent_1 is at tray and must use navigate_to_fixture to reach agent_0 before using pick_up_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 30,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up cucumber; it is already held by agent_1.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 30,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will pick up the cucumber from my current location. I will place it on the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 30,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding cucumber.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 30,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up cucumber; it is already held by agent_1.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 31,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up cucumber; it is already held by agent_1.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 31,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 31,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding cucumber.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 31,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "bowl",
+      "source_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 31,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 31,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "cabinet_toolkit",
+     "args": {
+      "tool": "call_tool"
+     },
+     "error": "UnsupportedToolSemanticValidationError: Tool cabinet_toolkit is not allowed for VeggieDipPrep.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 31,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "agentview_center",
+       "wrist"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 31,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 31,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "bowl",
+      "source_id": "counter",
+      "source_site_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding cucumber.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 31,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "agentview_center"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 31,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 31,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 31,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "cucumber",
+      "support_object_id": "bowl"
+     },
+     "error": "TaskPreconditionSemanticValidationError: place_on_object cannot use support_object_id=bowl because bowl is currently held by agent_0.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 32,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "agent_1"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at counter and must use navigate_to_fixture to reach agent_1 before using pick_up_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 32,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 32,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "agent_1"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 32,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "cucumber"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding cucumber.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 32,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "agent_1"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 32,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "cucumber"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding cucumber.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 32,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 32,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 32,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 32,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {},
+     "error": "ToolArgumentSemanticValidationError: navigate_to_fixture requires fixture_id to be a non-empty string.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 32,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 32,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "cucumber"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding cucumber.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 32,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": "[\"top_view\"]"
+     },
+     "error": "get_image is not available when pictures are attached.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 32,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": "[\"top_view\"]"
+     },
+     "error": "get_image is not available when pictures are attached.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 33,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "tray"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up cucumber; it is already held by agent_1.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 33,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 33,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "agent_1"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding cucumber.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 33,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 33,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "carrot",
+      "source_id": "agent_0"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding cucumber.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 33,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view",
+       "map",
+       "wrist"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 33,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will go to the tray. You have the cucumber there and you will retrieve it for me. Both of us have the tray there. agent_0 will have the carrot."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 33,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 33,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 33,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "tray"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at tray and must use navigate_to_fixture to reach counter before using pick_up_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 33,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "tray"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 33,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 33,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 34,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 34,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will get the tray and take the cucumber."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 34,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "cucumber",
+      "source_id": "cucumber"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at counter and must use navigate_to_fixture to reach cucumber before using pick_up_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 34,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_next_to",
+     "args": {
+      "object_id": "bowl",
+      "reference_fixture_id": "tray"
+     },
+     "error": "NavigationSemanticValidationError: agent_1 is at unknown location and must use navigate_to_fixture to reach one of counter, tray before using place_next_to.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 34,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will take the cucumber and carry it to the tray."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 34,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 34,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 34,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place the cucumber on the tray, then place carrot and bowl on the tray.",
+      "releases": "cucumber"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 34,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will get the tray, cucumber, and bowl into the right positions on the counter."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 34,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "wrist"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 34,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ]
+]

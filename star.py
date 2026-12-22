@@ -394,6 +394,7 @@ def _strip_cli(argv):
     d019_cue = False
     base_seed = DEFAULT_SEED
     attempts = 1
+    resume_plan = None
     rest = []
     i = 0
     while i < len(argv):
@@ -412,6 +413,12 @@ def _strip_cli(argv):
             i += 1
         elif arg == "--d019-cue":
             d019_cue = True
+            i += 1
+        elif arg == "--resume-plan":
+            resume_plan = argv[i + 1]
+            i += 2
+        elif arg.startswith("--resume-plan="):
+            resume_plan = arg.split("=", 1)[1]
             i += 1
         elif arg == "--attempts":
             attempts = int(argv[i + 1])
@@ -434,8 +441,11 @@ def _strip_cli(argv):
         raise ValueError("--attempts must be at least 1")
     if attempts > 1 and d019_cue:
         raise ValueError("--d019-cue already plays each scene twice, so leave out --attempts")
+    if resume_plan and (attempts > 1 or d019_cue or max_retries):
+        raise ValueError("--resume-plan sets the episodes and the hint, so use it with --max-retries 0 only")
     opts = {
         "attempts": attempts,
+        "resume_plan": resume_plan,
         "max_retries": max_retries,
         "allow_recovery": allow_recovery,
         "allow_dev": allow_dev,
@@ -492,6 +502,15 @@ def main():
     img_dir = (Path(out_dir) / "captured_images") if out_dir else None
     if img_dir is not None:
         img_dir.mkdir(parents=True, exist_ok=True)
+
+    resumer = None
+    if opts["resume_plan"]:  # D023 T034 W035
+        import resume
+        items = json.loads(Path(opts["resume_plan"]).read_text(encoding="utf8"))
+        resumer = resume.Resumer(items, tasks)
+        if not out_dir:
+            raise ValueError("--resume-plan needs --output-dir, so the tries stay marked as hinted")
+        (Path(out_dir) / resume.PLAN).write_text(json.dumps(items, indent=1), encoding="utf8")
 
     board = liveboard.LiveBoard(defer_posts=True)
     generate = live.VllmPolicy.generate
@@ -568,6 +587,9 @@ def main():
         cur_state = mirror.runtime_state if mirror is not None else None
         holding = claim.holding_line(cur_state)  # D022 T033 W034
 
+        stored = resumer.next_replay(ep, actor, str(feature.get("trajectory_id") or "")) if resumer else None
+        help_text = resumer.hint(ep, actor, composite, cur_state) if resumer and not stored else None
+
         def _call_with_seed(req, seed_retry):
             _TLS.seed = request_seed(opts["base_seed"], ep, turn, actor, seed_retry)
             try:
@@ -607,9 +629,20 @@ def main():
                     attempts=res["attempts"],
                 ))
 
+        def replay_board(board_text, offer_read):
+            """D023 T034 W035: give back a stored reply, and store its prompt as it is now."""
+            if offer_read and stored["read"]:
+                return '<tool_call>\n{"name": "read_messages", "arguments": {}}\n</tool_call>'
+            clean_req = attempt_request(feature, board_text, False, holding=holding)
+            res = collect_turn(actor, lambda attempt, hint: stored["reply"],
+                               lambda r: validate_reply(actor, r, has_images=bool(feature.get("image_paths"))),
+                               max_retries=0)
+            _record_turn(res, None, clean_req, _copy_images(clean_req.get("image_paths", []), ep, turn, actor))
+            return res["reply"]
+
         def ask_board(board_text, offer_read):
             invited = invited_for(feature, ep) if opts["d019_cue"] else None
-            cue = opening_cue(actor, board.tick, invited) if opts["d019_cue"] else None
+            cue = opening_cue(actor, board.tick, invited) if opts["d019_cue"] else help_text
             first_reply = None
             if offer_read:
                 first_reply = _call_with_seed(
@@ -634,14 +667,18 @@ def main():
                 composite_task=composite,
                 state=cur_state,
             )
+            if help_text:
+                res.update(assisted=True, hint_used=f"resume_level_{resumer.items[ep]['level']}")
             _record_turn(res, invited, clean_req, copied_imgs)
             return res["reply"]
 
-        reply = board.turn(actor, ask_board)
+        reply = board.turn(actor, replay_board if stored else ask_board)
         return claim.broadcast(reply, actor)
 
     select = live._manifest_episodes
-    if opts["d019_cue"]:
+    if resumer:
+        select = resumer.select(select)
+    elif opts["d019_cue"]:
         select = paired_episodes(select, set(tasks))
     elif opts["attempts"] > 1:
         select = repeated_episodes(select, opts["attempts"])
@@ -649,6 +686,8 @@ def main():
     with patch.object(live, "_manifest_episodes", select), \
             patch.object(live.VllmPolicy, "seed", property(get_seed, set_seed), create=True), \
             patch.object(live.VllmPolicy, "generate", with_star), \
+            patch.object(live.VllmPolicy, "replay_call_count", property(
+                lambda self: resumer.replayed(state_box["episode"]) if resumer else 0), create=True), \
             patch.object(live.FsmMirror, "__init__", mirror_init), \
             patch.object(scheduling, "ConcurrentScheduler", liveboard.ticking(scheduling.ConcurrentScheduler, board)), \
             patch.object(live.AgentRuntime, "deliver", liveboard.private_deliver(live.AgentRuntime.deliver, board)), \

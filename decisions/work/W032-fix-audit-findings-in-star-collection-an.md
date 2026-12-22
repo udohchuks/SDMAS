@@ -7,9 +7,9 @@ agent: Claude
 closes: [T031]
 files: ["star.py", "train_sft.py", "extract.py", "claim.py", "liveboard.py", "tests/test_sft_fixes.py"]
 depends_on: [W024, W028, W029, W030, W031]
-verified: {"W024": "5760af6ee8", "W028": "c44ac96e66", "W029": "6aded0f570", "W030": "8c9fb6abcd", "W031": "edadc8535e", "T031": "cd8de8399d"}
+verified: {"W024": "d6ff01fd39", "W028": "a3b3560c0a", "W029": "9f48782d60", "W030": "b527a89a45", "W031": "038a14e7e1", "T031": "cd8de8399d"}
 test_result: "13/13 pass (pytest)"
-tested_fp: "dc7e6f724d"
+tested_fp: "d50a73c197"
 ---
 
 ## Work
@@ -40,3 +40,5 @@ tested_fp: "dc7e6f724d"
 - 2026-12-22 by Claude: Read against the duplicate fix in train_sft.py. Only the choice between equal episodes changed. (against W024@c26bb1, W028@a6f25c, W029@6615cb, W030@9d7f56, W031@4f7915, T031@cd8de8; tests 13/13 pass (pytest))
 - 2026-12-22 by Claude: Listed the stored benchmark files this work produced. No code changed. (against W024@c26bb1, W028@a6f25c, W029@6615cb, W030@dbc99f, W031@158f47, T031@cd8de8; tests 13/13 pass (pytest))
 - 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W024@5760af, W028@c44ac9, W029@6aded0, W030@8c9fb6, W031@edadc8, T031@cd8de8; tests 13/13 pass (pytest))
+- 2026-12-22 by Claude: Read against the D023 changes in star.py, train_sft.py and curriculum.py. Runs without a resume plan behave as before. (against W024@5760af, W028@c44ac9, W029@28b0c3, W030@ddbc99, W031@b28534, T031@cd8de8; tests 13/13 pass (pytest))
+- 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W024@d6ff01, W028@a3b356, W029@9f4878, W030@b527a8, W031@038a14, T031@cd8de8; tests 13/13 pass (pytest))

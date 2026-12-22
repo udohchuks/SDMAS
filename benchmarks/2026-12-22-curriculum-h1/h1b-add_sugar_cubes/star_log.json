@@ -1,0 +1,5040 @@
+[
+ [
+  {
+   "tick": 0,
+   "board_episode": 0,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 0,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will work on placing sugar_cube_1 at the cake_plate on the dining_counter. Agent_2 (your teammate) is also on the dining_counter and holding sugar_cube_2. We'll coordinate to ensure both sugars end up on the cake as intended."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 0,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate the cake_plate to the dining_counter so they are adjacent."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 0,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will work on placing sugar_cube_1 at the cake_plate on the dining_counter. Agent_2 (your teammate) is also on the dining_counter and holding sugar_cube_2. We'll coordinate to ensure both sugars end up on the cake as intended."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 0,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 0,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_2",
+      "source_id": "dining_counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding sugar_cube_2.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 0,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 0,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 0,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": "NavigationSemanticValidationError: agent_1 is at dining_counter and must use navigate_to_fixture to reach cake_plate before using give_space.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 0,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "open_sugar_cube_1",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "source_id": "cake_plate"
+     },
+     "error": "UnsupportedToolSemanticValidationError: Tool open_sugar_cube_1 is not allowed for AddSugarCubes.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 0,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 0,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "open_sugar_cube_1",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "source_id": "cake_plate"
+     },
+     "error": "UnsupportedToolSemanticValidationError: Tool open_sugar_cube_1 is not allowed for AddSugarCubes.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 1,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 1,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 1,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 1,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 2,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_2"
+     },
+     "error": "ToolArgumentSemanticValidationError: pick_up_object requires source_id to be a non-empty string.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 2,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 2,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 2,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 2,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 2,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_2",
+      "source_id": "cake_plate"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up sugar_cube_2; it is already held by agent_1.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 2,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_2",
+      "source_id": "cake_plate"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding sugar_cube_2.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 2,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "source_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 2,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {},
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 2,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "complete_task",
+     "args": {
+      "finish_condition": "sugar_cube_1 and sugar_cube_2 are on cake_plate opposite an agent"
+     },
+     "error": "UnsupportedToolSemanticValidationError: Tool complete_task is not allowed for AddSugarCubes.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 2,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "wait_for_signal",
+     "args": {
+      "from": "agent_1",
+      "about": "sugar_cube_2"
+     },
+     "error": "WaitSignalSemanticValidationError: wait_for_signal requires from to reference the other agent.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 3,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at dining_counter and must use navigate_to_fixture to reach cake_plate before using give_space.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 3,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "wait_for_signal",
+     "args": {
+      "from": "agent_0",
+      "about": "sugar_cube_2"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 3,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 3,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": "[\"room_view\", \"agentview_center\", \"agentview_left\"]"
+     },
+     "error": "get_image is not available when pictures are attached.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 3,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {},
+     "error": "ToolArgumentSemanticValidationError: navigate_to_fixture requires fixture_id to be a non-empty string.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 3,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 3,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 3,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 3,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 8,
+   "board_episode": 3,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 9,
+   "board_episode": 3,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 10,
+   "board_episode": 3,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 11,
+   "board_episode": 3,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 12,
+   "board_episode": 3,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 4,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "wrist"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 4,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_2",
+      "source_id": "cake_plate"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding sugar_cube_2.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 4,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 4,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "source_id": "cake_plate"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding sugar_cube_2.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 4,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 4,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 4,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 5,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_2",
+      "source_id": "dining_counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding sugar_cube_2.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 5,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 5,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "sugar_cube_2",
+      "support_object_id": "cake_plate"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 must be holding sugar_cube_2 before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 5,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 5,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 5,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": "[\"room_view\"]"
+     },
+     "error": "get_image is not available when pictures are attached.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 5,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "source_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 5,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": "NavigationSemanticValidationError: agent_1 is at unknown location and must use navigate_to_fixture to reach dining_counter before using give_space.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 5,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "sugar_cube_2",
+      "support_object_id": "cake_plate"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 must be holding sugar_cube_2 before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 5,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "source_id": "cake_plate"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding sugar_cube_1.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 5,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place sugar_cube_1 onto the cake_plate while you place sugar_cube_2. We need both on the cake together."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 5,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place sugar_cube_1 onto the cake_plate while you place sugar_cube_2. We need both on the cake together."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 5,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "sugar_cube_2"
+     },
+     "error": "ToolArgumentSemanticValidationError: place_on_object requires support_object_id to be a non-empty string.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 8,
+   "board_episode": 5,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "support_object_id": "cake_plate"
+     },
+     "error": "NavigationSemanticValidationError: agent_1 is at unknown location and must use navigate_to_fixture to reach dining_counter before using place_on_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 8,
+   "board_episode": 5,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "support_object_id": "cake_plate",
+      "support_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 6,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 6,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 6,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 6,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 6,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 6,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 6,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 6,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 6,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 7,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 7,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 7,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 7,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 7,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will handle placing sugar_cube_1 on the cake_plate. Please do the same for sugar_cube_2."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 7,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will handle placing sugar_cube_1 on the cake_plate. You will do the same for sugar_cube_2."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 7,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 7,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place sugar_cube_1 on the cake_plate."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 7,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 7,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place sugar_cube_1 on the cake_plate. You will do the same for sugar_cube_2."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 7,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 8,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 8,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "support_object_id": "cake_plate"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must be holding sugar_cube_1 before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 8,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 8,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "sugar_cube_2",
+      "support_object_id": "cake_plate"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must be holding sugar_cube_2 before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 8,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 8,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 8,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 8,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place sugar_cube_1 on the cake_plate. Then I will move sugar_cube_2 to the same plate. I will then place sugar_cube_2 on top of sugar_cube_1.",
+      "releases": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 8,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place sugar_cube_1 onto cake_plate."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 8,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view",
+       "agentview_center"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 9,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view",
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 9,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will idle and wait for my agent's move. I will use agent_1's turn to coordinate placing the sugar cube next to the cake on the cake_plate."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 9,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "stool"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at dining_counter and must use navigate_to_fixture to reach stool before using give_space.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 9,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "uc_puzzle_robot"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 9,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 9,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 9,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place sugar_cube_1 onto the cake_plate."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 9,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 9,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 9,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 10,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "eating_table"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at dining_counter and must use navigate_to_fixture to reach eating_table before using give_space.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 10,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {},
+     "error": "ToolArgumentSemanticValidationError: navigate_to_fixture requires fixture_id to be a non-empty string.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 10,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place sugar_cube_2 onto the cake_plate."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 10,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 10,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_2",
+      "source_id": "holding_region_of_sugar_cube_2"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding sugar_cube_2.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 10,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 10,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "source_id": "holding_region_of_sugar_cube_1"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding sugar_cube_2.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 10,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 10,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_next_to",
+     "args": {
+      "object_id": "sugar_cube_2",
+      "reference_fixture_id": "cake_plate"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must be holding sugar_cube_2 before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 10,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place sugar_cube_2 onto the cake_plate."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 10,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 10,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will help you. I'll pick up sugar_cube_1 so you can both place sugar_cubes_1 and sugar_cube_2 on the cake_plate with the cake on the dining_counter. Meanwhile, place sugar_cube_2 now onto the cake_plate."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 10,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 10,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place sugar_cube_2 onto the cake_plate."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 10,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "stool"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at dining_counter and must use navigate_to_fixture to reach stool before using give_space.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 11,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will place sugar_cube_2 on cake_plate."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 11,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 11,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 11,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 11,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 11,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 11,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 11,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 11,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 12,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_2",
+      "source_id": "cake_plate"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding sugar_cube_2.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 12,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 12,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate textile_0 to cake_plate and place sugar_cube_2 on top of cake_plate. I will release cake_plate when complete."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 12,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 12,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate to cake_plate and place sugar_cube_2 onto the cake. I will release cake_plate when complete."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 12,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 12,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate to cake_plate and place sugar_cube_2 onto the cake. I will release cake_plate when complete."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 12,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 12,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will take sugar_cube_2 from agent_0 and place it on the cake",
+      "releases": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 12,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 12,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 12,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 12,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will navigate to cake_plate and place sugar_cube_2 onto the cake. I will release cake_plate when complete."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 12,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_2",
+      "source_id": "dining_counter"
+     },
+     "error": "NavigationSemanticValidationError: agent_1 is at cake_plate and must use navigate_to_fixture to reach dining_counter before using pick_up_object.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 13,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "agentview_center"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 13,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_2",
+      "source_id": "dining_counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding sugar_cube_2.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 13,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 13,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "agentview_center"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 13,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 13,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "sugar_cube_2",
+      "support_object_id": "cake_plate"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must be holding sugar_cube_2 before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 13,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 13,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 13,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 13,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 13,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 13,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will pick up sugar_cube_1 and place it on the cake_plate."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 13,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 8,
+   "board_episode": 13,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 8,
+   "board_episode": 13,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "open_sliding_part",
+     "args": {
+      "target_id": "dining_counter",
+      "part_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 14,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 14,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "agentview_center"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 14,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_2",
+      "source_id": "cake_plate"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding sugar_cube_2.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 14,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_2",
+      "source_id": "cake_plate"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding sugar_cube_2.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 14,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 15,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "purchase_actor",
+     "args": {},
+     "error": "UnsupportedToolSemanticValidationError: Tool purchase_actor is not allowed for AddSugarCubes.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 15,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 15,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 15,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will add sugar_cube_1 to the cake and then I will add sugar_cube_2."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 15,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 15,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 15,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 15,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 15,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 16,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 16,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 16,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "source_id": "dining_counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding sugar_cube_1.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 16,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "source_id": "dining_counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding sugar_cube_1.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 16,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 16,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "set_rotary_control",
+     "args": {
+      "target_id": "machine_state.add_sugar_cubes",
+      "control_id": "slider_wire_control",
+      "goal": "inactive"
+     },
+     "error": "NavigationSemanticValidationError: agent_0 is at cake_plate and must use navigate_to_fixture to reach machine_state.add_sugar_cubes before using set_rotary_control.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 16,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 16,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will pick up sugar_cube_1 from dining_counter and place it on cake_plate. I am done with this object."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 16,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "communicate",
+     "args": {
+      "message": "I will pick up sugar_cube_1 from dining_counter and place it on cake_plate. I am done with this object."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 16,
+   "step_index": 5,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "mushroom_lid"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 16,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "source_id": "dining_counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding sugar_cube_1.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 16,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "wait_for_signal",
+     "args": {
+      "from": "agent_0",
+      "about": "sugar_cube_1"
+     },
+     "error": "WaitSignalSemanticValidationError: wait_for_signal requires from to reference the other agent.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 16,
+   "step_index": 7,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "map"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 16,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 17,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 17,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "support_object_id": "cake"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 must be holding sugar_cube_1 before placing it.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 17,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 17,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 17,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "source_id": "dining_counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_0 cannot pick up sugar_cube_1; it is already held by agent_1.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 17,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "pick_up_object",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "source_id": "dining_counter"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding sugar_cube_1.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 17,
+   "step_index": 3,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "open_sliding_part",
+     "args": {
+      "target_id": "dining_counter",
+      "part_id": "knife"
+     },
+     "error": "HeldObjectSemanticValidationError: agent_1 must place sugar_cube_1 before using open_sliding_part.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 17,
+   "step_index": 3,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "top_view",
+       "agentview_center",
+       "wrist"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 17,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 17,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "place_on_object",
+     "args": {
+      "object_id": "sugar_cube_1",
+      "support_object_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 17,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will pick up sugar_cube_1 from you. Please give me the object."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 18,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 18,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 18,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 18,
+   "step_index": 1,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "gave_space",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": "UnsupportedToolSemanticValidationError: Tool gave_space is not allowed for AddSugarCubes.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 18,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "board_episode": 19,
+   "step_index": 0,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 0,
+   "board_episode": 19,
+   "step_index": 0,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 1,
+   "board_episode": 19,
+   "step_index": 1,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 19,
+   "step_index": 2,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 2,
+   "board_episode": 19,
+   "step_index": 2,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "communicate",
+     "args": {
+      "message": "I will bring sugar_cube_1 from agent_1's location to the cake_plate for placing. Then agent_1 will place the second sugar cube."
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 19,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "read_messages",
+     "args": {},
+     "error": "read_messages is not available on this turn.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 3,
+   "board_episode": 19,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "give_space",
+     "args": {
+      "fixture_id": "dining_counter"
+     },
+     "error": "NavigationSemanticValidationError: agent_1 is at cake_plate and must use navigate_to_fixture to reach dining_counter before using give_space.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 19,
+   "step_index": 4,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "read_messages",
+     "args": {},
+     "error": "read_messages is not available on this turn.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 4,
+   "board_episode": 19,
+   "step_index": 4,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "wrist",
+       "agentview_center"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 5,
+   "board_episode": 19,
+   "step_index": 5,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cake_plate"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 19,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 6,
+   "board_episode": 19,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": null,
+     "args": {},
+     "error": "Response did not contain a valid <tool_call> block.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 19,
+   "step_index": 6,
+   "agent": "agent_0",
+   "invited_opener": null,
+   "resolved": false,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_0",
+     "tool": "close_hinged_part",
+     "args": {},
+     "error": "ToolArgumentSemanticValidationError: close_hinged_part requires target_id to be a non-empty string.",
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 7,
+   "board_episode": 19,
+   "step_index": 6,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "get_image",
+     "args": {
+      "views": [
+       "room_view"
+      ]
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  },
+  {
+   "tick": 8,
+   "board_episode": 19,
+   "step_index": 7,
+   "agent": "agent_1",
+   "invited_opener": null,
+   "resolved": true,
+   "assisted": true,
+   "hint_used": "resume_level_2",
+   "attempts": [
+    {
+     "attempt": 0,
+     "agent": "agent_1",
+     "tool": "navigate_to_fixture",
+     "args": {
+      "fixture_id": "cake_zone"
+     },
+     "error": null,
+     "hint_level": null,
+     "hint": null
+    }
+   ]
+  }
+ ]
+]

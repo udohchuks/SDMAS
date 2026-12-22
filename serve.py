@@ -15,6 +15,7 @@ VENV = "/workspace/vllm-sdmas"
 MODEL = "Qwen/Qwen3.5-2B"
 SERVED_NAME = "qwen35-2b"
 PAPER_IMAGE_CAP = 3
+IMAGE_PIXELS = 262144  # training must use the same picture size
 
 
 def command(image_cap=PAPER_IMAGE_CAP, diagnostic=False, port=8000):
@@ -24,7 +25,7 @@ def command(image_cap=PAPER_IMAGE_CAP, diagnostic=False, port=8000):
             "--dtype", "bfloat16", "--max-model-len", "16384",
             "--gpu-memory-utilization", "0.70", "--enable-prefix-caching",
             "--limit-mm-per-prompt", json.dumps({"image": image_cap}, separators=(",", ":")),
-            "--mm-processor-kwargs", '{"min_pixels":262144,"max_pixels":262144}',
+            "--mm-processor-kwargs", json.dumps({"min_pixels": IMAGE_PIXELS, "max_pixels": IMAGE_PIXELS}, separators=(",", ":")),
             "--mm-processor-cache-gb", "2",
             "--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder",
             "--reasoning-parser", "qwen3", "--port", str(port)]

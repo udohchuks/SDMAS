@@ -7,9 +7,9 @@ agent: Antigravity
 closes: [T029]
 files: ["star.py", "tests/test_star.py", "benchmarks/2026-12-20-star-collect-16/board_log.json", "benchmarks/2026-12-20-star-collect-16/live_sim_metrics.json", "benchmarks/2026-12-20-star-collect-16/live_sim_trajectories.jsonl", "benchmarks/2026-12-20-star-collect-16/monitor.log", "benchmarks/2026-12-20-star-collect-16/sft_plan.json", "benchmarks/2026-12-20-star-collect-16/star_log.json"]
 depends_on: [W029]
-verified: {"W029": "6aded0f570", "T029": "f88b58380f"}
+verified: {"W029": "9f48782d60", "T029": "f88b58380f"}
 test_result: "3/3 pass (pytest)"
-tested_fp: "37b9e176e6"
+tested_fp: "2fdff012bb"
 ---
 
 ## Work
@@ -30,3 +30,5 @@ tested_fp: "37b9e176e6"
 - 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W029@6615cb, T029@f88b58; tests 3/3 pass (pytest))
 - 2026-12-22 by Claude: Listed the stored benchmark files this work produced. No code changed. (against W029@6615cb, T029@f88b58; tests 3/3 pass (pytest))
 - 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W029@6aded0, T029@f88b58; tests 3/3 pass (pytest))
+- 2026-12-22 by Claude: Read against the D023 changes in star.py, train_sft.py and curriculum.py. Runs without a resume plan behave as before. (against W029@28b0c3, T029@f88b58; tests 3/3 pass (pytest))
+- 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W029@9f4878, T029@f88b58; tests 3/3 pass (pytest))

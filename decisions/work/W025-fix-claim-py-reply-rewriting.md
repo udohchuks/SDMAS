@@ -7,7 +7,7 @@ agent: Claude (SDMAS session)
 closes: [T024]
 files: ["claim.py", "tests/test_public.py"]
 depends_on: [W022, W023]
-verified: {"W022": "5f06a6eafd", "W023": "f435b13b49", "T024": "42a2b9092c"}
+verified: {"W022": "121f088318", "W023": "ad1805f3f5", "T024": "42a2b9092c"}
 test_result: "4/4 pass (pytest)"
 tested_fp: "73742380e3"
 ---
@@ -28,3 +28,4 @@ None.
 - 2026-12-22 by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W022@8ac36e, W023@dbc166, T024@42a2b9; tests 4/4 pass (pytest))
 - 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W022@c8d493, W023@f92878, T024@42a2b9; tests 4/4 pass (pytest))
 - 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W022@5f06a6, W023@f435b1, T024@42a2b9; tests 4/4 pass (pytest))
+- 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W022@121f08, W023@ad1805, T024@42a2b9; tests 4/4 pass (pytest))

@@ -7,7 +7,7 @@ agent: Antigravity
 closes: [T027]
 files: ["liveboard.py", "extract.py", "claim.py", "tests/test_liveboard.py", "tests/test_extract.py"]
 depends_on: [W023, W024, W025]
-verified: {"W023": "f435b13b49", "W024": "5760af6ee8", "W025": "7b06ba8bf7", "T027": "794c2dbd73"}
+verified: {"W023": "ad1805f3f5", "W024": "d6ff01fd39", "W025": "60ccb589ea", "T027": "794c2dbd73"}
 test_result: "5/5 pass (pytest)"
 tested_fp: "da788561f0"
 ---
@@ -33,3 +33,4 @@ tested_fp: "da788561f0"
 - 2026-12-22 by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W023@dbc166, W024@e4187d, W025@f6b53a, T027@794c2d; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W023@f92878, W024@c26bb1, W025@c1dc3e, T027@794c2d; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W023@f435b1, W024@5760af, W025@7b06ba, T027@794c2d; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W023@ad1805, W024@d6ff01, W025@60ccb5, T027@794c2d; tests 5/5 pass (pytest))

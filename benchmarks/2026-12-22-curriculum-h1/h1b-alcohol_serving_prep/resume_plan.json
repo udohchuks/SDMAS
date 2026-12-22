@@ -1,0 +1,310 @@
+[
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_038",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 2,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_038",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 3,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_038",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 4,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_038",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 5,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding cup."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_038",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 6,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "open_hinged_part",
+   "reason": "HeldObjectSemanticValidationError: agent_1 must place cup before using open_hinged_part."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_038",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 7,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_039",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 10,
+  "level": 2,
+  "replay": {},
+  "refused": null
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_039",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 11,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "open_hinged_part",
+   "reason": "NavigationSemanticValidationError: agent_1 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using open_hinged_part."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_039",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 12,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "wait_for_signal",
+   "reason": "WaitSignalSemanticValidationError: wait_for_signal requires from to reference the other agent."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_039",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 13,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "open_hinged_part",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must place alcohol before using open_hinged_part."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_039",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 14,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_039",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 15,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_under",
+   "reason": "NavigationSemanticValidationError: agent_0 is at dining_table and must use navigate_to_fixture to reach one of cabinet_parent_counter, cab before using place_under."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_040",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 18,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_040",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 19,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "open_hinged_part",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must place cup before using open_hinged_part."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_040",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 20,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_040",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 21,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "give_space",
+   "reason": "NavigationSemanticValidationError: agent_0 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using give_space."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_040",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 22,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_040",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 23,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": null,
+   "reason": "ValueError: Tool call is missing required arguments: fixture_id."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_041",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 26,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "open_hinged_part",
+   "reason": "NavigationSemanticValidationError: agent_0 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using open_hinged_part."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_041",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 27,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Unsupported tool call name: 'campaign_plan'."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_041",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 28,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_041",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 29,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_041",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 30,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding alcohol."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_041",
+  "source_run": "r2-alcohol_serving_prep",
+  "source_episode": 31,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ }
+]

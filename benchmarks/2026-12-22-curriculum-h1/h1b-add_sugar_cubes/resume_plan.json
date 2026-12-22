@@ -1,0 +1,262 @@
+[
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_009",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 2,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Unsupported tool call name: 'comm'."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_009",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 3,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding sugar_cube_1 before placing it."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_009",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 4,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "open_hinged_part",
+   "reason": "HeldObjectSemanticValidationError: agent_1 must place sugar_cube_2 before using open_hinged_part."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_009",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 5,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_009",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 6,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": null,
+   "reason": "ValueError: steps[0].args.views contains invalid values region_footprint_1; allowed values: agentview_center, agentview_left, agentview_right, map, room_view, top_view, wrist."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_009",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 7,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "NavigationSemanticValidationError: agent_0 is at dining_counter and must use navigate_to_fixture to reach empty_hand before using pick_up_object."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_010",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 11,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Tool call contains unexpected arguments for communicate: agent_id."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_010",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 12,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "give_space",
+   "reason": "NavigationSemanticValidationError: agent_0 is at outlet_filler and must use navigate_to_fixture to reach dining_counter before using give_space."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_010",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 13,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_object",
+   "reason": "HeldObjectSemanticValidationError: agent_1 must be holding sugar_cube_1 before placing it."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_010",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 15,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_011",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 18,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_011",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 19,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding sugar_cube_2."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_011",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 20,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding sugar_cube_2."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_011",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 21,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_object",
+   "reason": "HeldObjectSemanticValidationError: agent_1 must be holding sugar_cube_1 before placing it."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_011",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 22,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_1 cannot pick up sugar_cube_2; it is already held by agent_0."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_011",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 23,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding sugar_cube_2."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_012",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 27,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_next_to",
+   "reason": "PlacementDestinationSemanticValidationError: place_next_to requires dining_counter to expose an adjacent symbolic support location."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_012",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 28,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding sugar_cube_2."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_012",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 30,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_012",
+  "source_run": "r2-add_sugar_cubes",
+  "source_episode": 31,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding sugar_cube_1."
+  }
+ }
+]

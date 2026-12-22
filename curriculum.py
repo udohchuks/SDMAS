@@ -106,8 +106,18 @@ def report(records):
     return tasks
 
 
+# D023 T034 W035
+def load_runs(runs):
+    """(plain records, hinted records). Only plain ones count for the stages."""
+    plain, hinted = [], []
+    for run in map(Path, runs):
+        rows = (run / "live_sim_trajectories.jsonl").read_text(encoding="utf8").splitlines()
+        (hinted if (run / "resume_plan.json").exists() else plain).extend(json.loads(r) for r in rows if r)
+    return plain, hinted
+
+
 def may_train(records, tasks):
-    """D020 first round: every task needs at least one clean finish."""
+    """D020 first round: every task needs at least one clean finish, plain or hinted (D023)."""
     done = report(records)
     return all(done.get(t, {}).get("clean", 0) > 0 for t in tasks)
 
@@ -134,10 +144,9 @@ def main():
     if args.command == "write":
         print(json.dumps({t: len(i) for t, i in write(args.out, args.stage).items()}))
         return
-    records = [json.loads(line) for run in args.runs
-               for line in (Path(run) / "live_sim_trajectories.jsonl").read_text(encoding="utf8").splitlines() if line]
-    print(json.dumps(report(records), indent=1))
-    print("MAY_TRAIN", may_train(records, {s["task"] for s in load_starts()}))
+    plain, hinted = load_runs(args.runs)
+    print(json.dumps({"plain": report(plain), "hinted": report(hinted)}, indent=1))
+    print("MAY_TRAIN", may_train(plain + hinted, {s["task"] for s in load_starts()}))
 
 
 if __name__ == "__main__":

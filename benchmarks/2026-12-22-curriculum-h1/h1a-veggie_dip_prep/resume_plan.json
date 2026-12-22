@@ -1,0 +1,106 @@
+[
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_037",
+  "source_run": "r2-veggie_dip_prep",
+  "source_episode": 0,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "pick_up_object",
+   "reason": "NavigationSemanticValidationError: agent_1 is at counter and must use navigate_to_fixture to reach bowl before using pick_up_object."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_037",
+  "source_run": "r2-veggie_dip_prep",
+  "source_episode": 1,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding bowl."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_038",
+  "source_run": "r2-veggie_dip_prep",
+  "source_episode": 8,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_038",
+  "source_run": "r2-veggie_dip_prep",
+  "source_episode": 9,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": null,
+   "reason": "ValueError: Response did not contain a <tool_call> block."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_039",
+  "source_run": "r2-veggie_dip_prep",
+  "source_episode": 16,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "give_space",
+   "reason": "NavigationSemanticValidationError: agent_1 is at counter and must use navigate_to_fixture to reach tray before using give_space."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_040",
+  "source_run": "r2-veggie_dip_prep",
+  "source_episode": 24,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_in_receptacle",
+   "reason": "NavigationSemanticValidationError: agent_1 is at unknown location and must use navigate_to_fixture to reach counter before using place_in_receptacle."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_041",
+  "source_run": "r2-veggie_dip_prep",
+  "source_episode": 32,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": null,
+   "reason": "ValueError: Unsupported tool call name: 'localize_object'."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_042",
+  "source_run": "r2-veggie_dip_prep",
+  "source_episode": 40,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_1 must be holding carrot before placing it."
+  }
+ }
+]

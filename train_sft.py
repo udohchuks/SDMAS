@@ -20,6 +20,7 @@ import extract
 import liveboard
 import progress
 import sampler
+import serve
 import star
 
 SPLIT = Path(__file__).resolve().parent / "splits" / "sdmas_5_1_3.json"
@@ -242,6 +243,7 @@ def _load_run(run_dir, dataset_root, allow_recovery):
     board_eps = json.loads((run_path / "board_log.json").read_text(encoding="utf8"))
     star_eps = json.loads((run_path / "star_log.json").read_text(encoding="utf8"))
     check_tasks([tr["task_name"] for tr in trajs])
+    resumed = (run_path / "resume_plan.json").exists()
 
     cap_by_ep = {}
     for c in captured:
@@ -269,9 +271,16 @@ def _load_run(run_dir, dataset_root, allow_recovery):
         if loaded is None:
             continue
         rec, turns, outcome = loaded
+        if resumed:
+            # D023 T034 W035: a hinted try counts only as a whole clean finish,
+            # and it says nothing about what the robots can do without a hint.
+            if not rec["outcome"]["complete"]:
+                continue
+            outcome = None
         records.append(rec)
         turns_list.append(turns)
-        mastery_eps.append(outcome)
+        if outcome is not None:
+            mastery_eps.append(outcome)
     return records, turns_list, mastery_eps, skipped
 
 
@@ -322,6 +331,11 @@ def _render_inputs(processor, ex):
     return f_in, build_labels(full_ids, len(prompt_ids))
 
 
+def served_picture_size(processor):
+    """D014 T034 W035: train on pictures at the size the server uses. Maps are stored at 6000 by 4800."""
+    processor.image_processor.size = {"shortest_edge": serve.IMAGE_PIXELS, "longest_edge": serve.IMAGE_PIXELS}
+
+
 def train_lora(examples, out_dir, *, model_id=DEFAULT_MODEL, cache_dir="/workspace/hf/hub",
                epochs=1, lr=DEFAULT_LR, grad_accum=4, seed=DEFAULT_SEED, lora_cfg=None, merge_dir=None):
     """Train one shared LoRA adapter with target-only loss masking."""
@@ -337,6 +351,7 @@ def train_lora(examples, out_dir, *, model_id=DEFAULT_MODEL, cache_dir="/workspa
     t0 = time.perf_counter()
 
     processor = AutoProcessor.from_pretrained(model_id, cache_dir=cache_dir)
+    served_picture_size(processor)
     model = AutoModelForImageTextToText.from_pretrained(
         model_id, cache_dir=cache_dir, torch_dtype=torch.bfloat16, device_map="auto"
     )
@@ -407,6 +422,8 @@ def main():
     ap.add_argument("--merge-dir", help="also save the base model with the adapter merged in")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
+    import native
+    native.fixture()  # puts the pinned RoboTalk on sys.path
 
     ds, p, stats = load_collection(args.run_dir, args.dataset_root, allow_recovery=not args.no_recovery)
     print("STATS:", json.dumps(stats))
