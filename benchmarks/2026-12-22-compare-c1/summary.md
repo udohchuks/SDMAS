@@ -15,8 +15,11 @@ Same 14 near-finish starts, 8 attempts each, same seeds. Hinted tries repeat eac
 - 3,148 of 3,149 calls named a tool. One 2B hinted reply did not.
 - Plans that name only real IDs: 2B 6 of 1,749, 4B 1,061 of 1,400. The 2B writes things like "I -> I".
 - Gate: open for the 4B (a clean finish in every task), closed for the 2B (no clean alcohol finish).
-- Usable 4B training moves after the plan filter: 18. Most are lost because the plan lists an object that is already in place. Without that one rule there are 85. The 2B has 0.
+- Usable 4B training moves after the plan filter: 18. Most are lost because the plan lists an object that is already in place. Samuel then dropped that rule (D024). There are 80 now. The 2B has 0.
 - The simulator's own stricter success check passed 1 (2B plain), 7 (4B plain), 0 (2B hinted) and 2 (4B hinted).
+- Most of that gap is not the model's. RoboTalk's own recorded solutions fail the same check in add_sugar_cubes, veggie_dip_prep and serve_steak, and pass in alcohol, lemon and coffee (`2026-12-20-oracle-replay`).
+- Over all four runs: veggie passed 0 of 50 finishes, sugar 4 of 47, alcohol 6 of 8. In sugar, all 42 finishes with one placement failed. The 4 that passed had a second cube picked up and placed again.
+- The check needs contact with the tray or plate, a position near its middle, and a gripper that is clear of the object. The logs do not say which part fails. Printing each part on a few starts would show it.
 - Hinted tries exist only where the plain attempt failed, so they are not a fair pair with the plain ones.
 
 The 4B's server crashed at 11:32:19 UTC with a CUDA memory fault. RoboTalk logged the failed requests as refused calls. All 65 hinted 4B tries were thrown out and played again. No stored run holds a server error. star.py now stops with an error when this happens.

@@ -63,8 +63,8 @@ Train: lemon_seasoning_fish, add_sugar_cubes, alcohol_serving_prep, veggie_dip_p
 - Rerun with the holding line (D022): 8 of 112 finished, 3 clean, alcohol 0. The gate stayed closed. See `benchmarks/2026-12-22-curriculum-r2/`.
 - D023 (hint and resume) is built: `resume.py plan RUN --level 2 --out P`, then `star.py --resume-plan P --tasks TASK --max-retries 0`.
 - Hinted tries: 7 of 103 finished, 2 clean, alcohol 0 clean. No gain, no training. See `benchmarks/2026-12-22-curriculum-h1/`. D025 to D030 are accepted: memorising check, every turn ends in a call, clear facts, 2B against 4B, wrong-place examples, 22 more tasks.
-- D024, D026, D027 and D030 are built (`turn_form.py`, `plan_check.py`, `splits/practice_starts.json`). D025's report and D029 are not.
-- D028: plain 2B 19 of 112, 4B 47 of 112. Training waits for Samuel's choice of model. See `benchmarks/2026-12-22-compare-c1/`.
+- D024, D026, D027 and D030 are built (`turn_form.py`, `plan_check.py`, `splits/practice_starts.json`). D025 (`memorising.py`) and D029 (`hindsight.py`) are built, and train_sft.py applies both.
+- D028: plain 2B 19 of 112, 4B 47 of 112. Samuel chose the 4B (D031). D024 no longer rejects a plan that lists a finished move. Training waits for the GPU memory test (`train_sft.py --fit-test 4`) and attempts on the wider task set. See `benchmarks/2026-12-22-compare-c1/`.
 - `benchmarks/RUN_LOG.md` lists every run for the paper. Add each new run to it.
 - train_sft.py now reads pictures at the server size. Old runs store absolute picture paths under /workspace/out.
 - D021 (team must beat one robot) is proposed. Stages 2 and later stay closed until Samuel accepts it.

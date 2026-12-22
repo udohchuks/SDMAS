@@ -7,9 +7,9 @@ agent: Claude
 closes: [T038]
 files: ["splits/practice_starts.json", "curriculum.py", "progress.py", "resume.py", "star.py", "train_sft.py", "tests/test_practice.py", "tests/test_sft_fixes.py"]
 depends_on: [W037]
-verified: {"W037": "88403bce93", "T038": "29b0ce5ffc"}
+verified: {"W037": "ae73b24905", "T038": "29b0ce5ffc"}
 test_result: "5/5 pass (pytest)"
-tested_fp: "dd2a4ffee3"
+tested_fp: "e85211e3f2"
 ---
 
 ## Work
@@ -29,3 +29,7 @@ tested_fp: "dd2a4ffee3"
 ## Verification log
 
 - 2026-12-22 by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W037@88403b, T038@29b0ce; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the T039 change to train_sft.py: task names on examples, spread limits, layout check, memory test. Extraction and label masking are the same. (against W037@f8843f, T038@29b0ce; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the D024 edit. plan_check.py no longer rejects a finished move. Usable 4B moves go from 18 to 80. (against W037@31b9cd, T038@29b0ce; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the D031 change: the default training model is now the 4B. Nothing else in train_sft.py changed. (against W037@6ce9c8, T038@29b0ce; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the T040 change to train_sft.py: it adds wrong-place examples after the plan filter and mixes them into the pass. Runs without them load as before. (against W037@ae73b2, T038@29b0ce; tests 5/5 pass (pytest))

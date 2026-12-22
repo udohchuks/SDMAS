@@ -37,8 +37,8 @@ def why_wrong(plan, agent, tool, args, state, read_posts=()):
     for obj, place in steps:
         if obj not in objects or (place not in state["fixtures"] and place not in objects):
             return "unknown ID"
-        if obj == place or objects[obj].get("location") == place:
-            return "already there"
+        if obj == place:
+            return "placed on itself"
         if obj in taken and obj != held:
             return "claimed by the partner"
     obj, place = steps[0]

@@ -7,9 +7,9 @@ agent: Claude
 closes: [T031]
 files: ["star.py", "train_sft.py", "extract.py", "claim.py", "liveboard.py", "tests/test_sft_fixes.py"]
 depends_on: [W024, W028, W029, W030, W031]
-verified: {"W024": "166b6f0d71", "W028": "13a83ac31c", "W029": "4a05f7c04c", "W030": "38ffd55562", "W031": "b3ea5ff0af", "T031": "cd8de8399d"}
+verified: {"W024": "166b6f0d71", "W028": "13a83ac31c", "W029": "4a05f7c04c", "W030": "38ffd55562", "W031": "cca3d1838a", "T031": "cd8de8399d"}
 test_result: "13/13 pass (pytest)"
-tested_fp: "b8b94f3a0c"
+tested_fp: "1f7afc8b1a"
 ---
 
 ## Work
@@ -44,3 +44,6 @@ tested_fp: "b8b94f3a0c"
 - 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W024@d6ff01, W028@a3b356, W029@9f4878, W030@b527a8, W031@038a14, T031@cd8de8; tests 13/13 pass (pytest))
 - 2026-12-22 by Claude: Read against the star.py and train_sft.py change: the plan is stored and trained, and runs without a plan behave as before. (against W024@d78080, W028@353e93, W029@ee16c2, W030@d59f51, W031@4aae60, T031@cd8de8; tests 13/13 pass (pytest))
 - 2026-12-22 by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W024@166b6f, W028@13a83a, W029@4a05f7, W030@38ffd5, W031@b3ea5f, T031@cd8de8; tests 13/13 pass (pytest))
+- 2026-12-22 by Claude: Read against the T039 change to train_sft.py: task names on examples, spread limits, layout check, memory test. Extraction and label masking are the same. (against W024@166b6f, W028@13a83a, W029@4a05f7, W030@38ffd5, W031@eed8d0, T031@cd8de8; tests 13/13 pass (pytest))
+- 2026-12-22 by Claude: Read against the D031 change: the default training model is now the 4B. Nothing else in train_sft.py changed. (against W024@166b6f, W028@13a83a, W029@4a05f7, W030@38ffd5, W031@4b6bad, T031@cd8de8; tests 13/13 pass (pytest))
+- 2026-12-22 by Claude: Read against the T040 change to train_sft.py: it adds wrong-place examples after the plan filter and mixes them into the pass. Runs without them load as before. (against W024@166b6f, W028@13a83a, W029@4a05f7, W030@38ffd5, W031@cca3d1, T031@cd8de8; tests 13/13 pass (pytest))

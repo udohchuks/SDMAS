@@ -10,7 +10,7 @@ Imagine one robot clearing the fridge, announcing that it is free and letting it
 
 See the [implementation plan](PLAN.md) for milestones, tests and budget checkpoints.
 
-Two robots with equivalent skills share one Qwen3.5-2B model and a common task. Each sees its own observations and chooses when to read a public message board. They decide how to divide the work without an assigned leader. Decisions are simultaneous. Physical skills execute sequentially.
+Two robots with equivalent skills share one Qwen3.5-4B model and a common task. Each sees its own observations and chooses when to read a public message board. They decide how to divide the work without an assigned leader. Decisions are simultaneous. Physical skills execute sequentially.
 
 We plan to adapt [RoboTalk](https://github.com/DorianAtSchool/robotalk) to record joint episodes and verify progress with task-specific rules. A single buffer holds verified partial segments and complete successes. Silent coordination counts when both robots make verified contributions. The main training process uses no external teacher or LLM judge.
 

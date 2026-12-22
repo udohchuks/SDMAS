@@ -6,7 +6,7 @@ date: 2026-12-22
 implements: [D024, D026, D027, D028]
 depends_on: [T033, T034]
 tests: ["tests/test_turn_form.py::TestTurnForm::test_names_line_links_ids_to_types", "tests/test_turn_form.py::TestTurnForm::test_facts_never_give_the_partners_place", "tests/test_turn_form.py::TestTurnForm::test_plan_form", "tests/test_turn_form.py::TestTurnForm::test_call_form_needs_required_arguments_and_limits_no_choice", "tests/test_turn_form.py::TestTurnForm::test_every_offered_tool_can_be_called_and_ends_in_time", "tests/test_turn_form.py::TestTurnForm::test_every_request_carries_the_form", "tests/test_turn_form.py::TestTurnForm::test_prompt_asks_for_the_plan_without_an_answer", "tests/test_turn_form.py::TestTurnForm::test_plan_is_stored_and_trained", "tests/test_turn_form.py::TestTurnForm::test_both_models_get_the_same_server_settings"]
-verified: {"T033": "ad8b4fe48b", "T034": "a63edb739b", "D024": "961feea1d6", "D026": "fd91b31b3a", "D027": "f8f56a4e81", "D028": "a3ac4a1de7"}
+verified: {"T033": "ad8b4fe48b", "T034": "a63edb739b", "D024": "b7646a39e9", "D026": "9de56a8322", "D027": "f8f56a4e81", "D028": "35beef7b73"}
 ---
 
 ## Goal
@@ -26,3 +26,4 @@ The listed tests pass, both real models return a plan and a call under the form,
 ## Verification log
 
 - 2026-12-22 by Claude: Checked against D024, D026, D027, D028, T033 and T034. (against T033@ad8b4f, T034@a63edb, D024@961fee, D026@fd91b3, D027@f8f56a, D028@a3ac4a)
+- 2026-12-22 by Claude: Read against the D024 edit: a plan may list a move that is already done. Nothing here depends on that rule. (against T033@ad8b4f, T034@a63edb, D024@b7646a, D026@9de56a, D027@f8f56a, D028@35beef)

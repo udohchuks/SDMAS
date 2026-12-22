@@ -9,7 +9,7 @@ files: ["train_sft.py", "tests/test_train_sft.py", "benchmarks/2026-12-20-sft-st
 depends_on: [W007, W030]
 verified: {"W007": "8d57638439", "W030": "38ffd55562", "T030": "56daa51250"}
 test_result: "5/5 pass (pytest)"
-tested_fp: "a6fbeb18fe"
+tested_fp: "1fdf32f2f1"
 ---
 
 ## Work
@@ -36,3 +36,6 @@ tested_fp: "a6fbeb18fe"
 - 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W007@3c2d91, W030@b527a8, T030@56daa5; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Read against the star.py and train_sft.py change: the plan is stored and trained, and runs without a plan behave as before. (against W007@3c2d91, W030@d59f51, T030@56daa5; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W007@8d5763, W030@38ffd5, T030@56daa5; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the T039 change to train_sft.py: task names on examples, spread limits, layout check, memory test. Extraction and label masking are the same. (against W007@8d5763, W030@38ffd5, T030@56daa5; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the D031 change: the default training model is now the 4B. Nothing else in train_sft.py changed. (against W007@8d5763, W030@38ffd5, T030@56daa5; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the T040 change to train_sft.py: it adds wrong-place examples after the plan filter and mixes them into the pass. Runs without them load as before. (against W007@8d5763, W030@38ffd5, T030@56daa5; tests 5/5 pass (pytest))

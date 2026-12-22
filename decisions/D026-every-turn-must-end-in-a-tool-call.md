@@ -8,7 +8,7 @@ supersedes: []
 scope: []
 forbid: []
 require: []
-verified: {"D011": "60073ea7ed", "D014": "35d428195a", "D024": "961feea1d6"}
+verified: {"D011": "60073ea7ed", "D014": "35d428195a", "D024": "b7646a39e9"}
 approval: "go ahead with all"
 approved_fp: "cbc2330846"
 ---
@@ -27,3 +27,4 @@ Limiting which move, object or place the model may choose. A higher token limit:
 - 2026-12-22 by Claude: Checked against its dependencies. Numbers counted from the stored r1, r2 and h1 runs. (against D011@60073e, D014@35d428, D024@961fee)
 - 2026-12-22 by Claude: Merged with the drafts Samuel approved together. D026 covers the valid call rule, D025 uses the 10 percent limit. (against D011@60073e, D014@35d428, D024@961fee)
 - 2026-12-22 approved by Samuel: "go ahead with all"
+- 2026-12-22 by Claude: Read against the D024 edit: a plan may list a move that is already done. Nothing here depends on that rule. (against D011@60073e, D014@35d428, D024@b7646a)

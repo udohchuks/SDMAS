@@ -38,6 +38,7 @@ graph TD
   D028["D028: Compare Qwen3.5 2B and 4B before choosing the model to train"]:::acc
   D029["D029: Turn a wrong place result into a correct example for the goal it reached"]:::acc
   D030["D030: Practise on 22 more training tasks and keep 5 for checking"]:::acc
+  D031["D031: Train Qwen3.5-4B"]:::acc
   T001["T001: Add a leaderless mode after native replay verification"]:::task
   T002["T002: Verify the pinned RoboTalk native environment"]:::task
   T003["T003: Trace a handoff to a verified outcome"]:::task
@@ -76,6 +77,8 @@ graph TD
   T036["T036: Drop wrong plans before training"]:::task
   T037["T037: Compare the 2B and 4B models start by start"]:::task
   T038["T038: Widen practice to 24 tasks and keep 7 for checking"]:::task
+  T039["T039: Limit the spread of a pass and check for memorising after a round"]:::task
+  T040["T040: Turn a wrong place result into an example for the goal it reached"]:::task
   W001["W001: Verify native symbolic replay"]:::work
   W002["W002: Leaderless symbolic mode"]:::work
   W003["W003: Progress verifier and handoff credit"]:::work
@@ -115,6 +118,8 @@ graph TD
   W037["W037: Drop wrong plans before training"]:::work
   W038["W038: Compare the 2B and 4B models start by start"]:::work
   W039["W039: Widen practice to 24 tasks and keep 7 for checking"]:::work
+  W040["W040: Limit the spread of a pass, check for memorising, and add the memory test"]:::work
+  W041["W041: Learn from wrong places: rewrite the goal, never above half of a pass"]:::work
   D001 --> D002
   D004 --> D005
   D005 --> D006
@@ -194,6 +199,8 @@ graph TD
   D012 --> D030
   D020 --> D030
   D025 --> D030
+  D010 --> D031
+  D028 --> D031
   D005 == implements ==> T001
   D004 == implements ==> T002
   D007 == implements ==> T003
@@ -327,6 +334,15 @@ graph TD
   T034 --> T038
   D030 == implements ==> T038
   D025 == implements ==> T038
+  T031 --> T039
+  T037 --> T039
+  T038 --> T039
+  D025 == implements ==> T039
+  D031 == implements ==> T039
+  T036 --> T040
+  T039 --> T040
+  D029 == implements ==> T040
+  D025 == implements ==> T040
   T002 == closed by ==> W001
   W001 --> W002
   T001 == closed by ==> W002
@@ -429,6 +445,13 @@ graph TD
   T037 == closed by ==> W038
   W037 --> W039
   T038 == closed by ==> W039
+  W037 --> W040
+  W038 --> W040
+  W039 --> W040
+  T039 == closed by ==> W040
+  W037 --> W041
+  W040 --> W041
+  T040 == closed by ==> W041
   classDef acc fill:#d4f4dd,stroke:#2a7;
   classDef prop fill:#fff4cc,stroke:#c90;
   classDef task fill:#eadcff,stroke:#73c;
@@ -471,6 +494,7 @@ graph TD
 | [D028](D028-compare-qwen3-5-2b-and-4b-before-choosin.md) | decision | Compare Qwen3.5 2B and 4B before choosing the model to train | accepted | D011, D014, D022, D023, D024, D026, D027 | ok |
 | [D029](D029-turn-a-wrong-place-result-into-a-correct.md) | decision | Turn a wrong place result into a correct example for the goal it reached | accepted | D007, D008, D009, D020 | ok |
 | [D030](D030-practise-on-22-more-training-tasks-and-k.md) | decision | Practise on 22 more training tasks and keep 5 for checking | accepted | D004, D012, D020, D025 | ok |
+| [D031](D031-train-qwen3-5-4b.md) | decision | Train Qwen3.5-4B | accepted | D010, D028 | ok |
 | [T001](tasks/T001-leaderless.md) | task | Add a leaderless mode after native replay verification | active | D005 | ok |
 | [T002](tasks/T002-verify-the-pinned-robotalk-native-enviro.md) | task | Verify the pinned RoboTalk native environment | active | D004 | ok |
 | [T003](tasks/T003-trace-a-handoff-to-a-verified-outcome.md) | task | Trace a handoff to a verified outcome | active | D007 | ok |
@@ -509,6 +533,8 @@ graph TD
 | [T036](tasks/T036-drop-wrong-plans-before-training.md) | task | Drop wrong plans before training | active | T035, T034, D024 | ok |
 | [T037](tasks/T037-compare-the-2b-and-4b-models-start-by-st.md) | task | Compare the 2B and 4B models start by start | active | T035, T034, D028 | ok |
 | [T038](tasks/T038-widen-practice-to-24-tasks-and-keep-7-fo.md) | task | Widen practice to 24 tasks and keep 7 for checking | active | T032, T034, D030, D025 | ok |
+| [T039](tasks/T039-limit-the-spread-of-a-pass-and-check-for.md) | task | Limit the spread of a pass and check for memorising after a round | active | T031, T037, T038, D025, D031 | ok |
+| [T040](tasks/T040-turn-a-wrong-place-result-into-an-exampl.md) | task | Turn a wrong place result into an example for the goal it reached | active | T036, T039, D029, D025 | ok |
 | [W001](work/W001-verify-native-symbolic-replay.md) | work | Verify native symbolic replay | done | T002 | ok |
 | [W002](work/W002-leaderless-symbolic-mode.md) | work | Leaderless symbolic mode | done | W001, T001 | ok |
 | [W003](work/W003-progress-verifier-and-handoff-credit.md) | work | Progress verifier and handoff credit | done | W001, T003 | ok |
@@ -548,6 +574,8 @@ graph TD
 | [W037](work/W037-drop-wrong-plans-before-training.md) | work | Drop wrong plans before training | done | W036, T036 | ok |
 | [W038](work/W038-compare-the-2b-and-4b-models-start-by-st.md) | work | Compare the 2B and 4B models start by start | done | W037, W039, T037 | ok |
 | [W039](work/W039-widen-practice-to-24-tasks-and-keep-7-fo.md) | work | Widen practice to 24 tasks and keep 7 for checking | done | W037, T038 | ok |
+| [W040](work/W040-limit-the-spread-of-a-pass-check-for-mem.md) | work | Limit the spread of a pass, check for memorising, and add the memory test | done | W037, W038, W039, T039 | ok |
+| [W041](work/W041-learn-from-wrong-places-rewrite-the-goal.md) | work | Learn from wrong places: rewrite the goal, never above half of a pass | done | W037, W040, T040 | ok |
 
 ## Tasks
 
@@ -591,6 +619,8 @@ graph TD
 | [T036](tasks/T036-drop-wrong-plans-before-training.md) Drop wrong plans before training | D024 | `tests/test_plan_check.py::TestPlanCheck::test_false_or_unknown_plans_are_wrong`<br>`tests/test_plan_check.py::TestPlanCheck::test_first_step_must_fit_the_call`<br>`tests/test_plan_check.py::TestPlanCheck::test_plan_must_not_take_what_the_partner_claimed`<br>`tests/test_plan_check.py::TestPlanCheck::test_wrong_plan_drops_the_step_and_its_segment` | unclaimed | W037 | active |
 | [T037](tasks/T037-compare-the-2b-and-4b-models-start-by-st.md) Compare the 2B and 4B models start by start | D028 | `tests/test_compare_runs.py::TestCompareRuns::test_counts_finishes_refusals_and_real_plans`<br>`tests/test_compare_runs.py::TestCompareRuns::test_starts_are_the_unit_of_the_sign_test`<br>`tests/test_compare_runs.py::TestCompareRuns::test_a_run_with_a_failed_server_is_refused` | unclaimed | W038 | active |
 | [T038](tasks/T038-widen-practice-to-24-tasks-and-keep-7-fo.md) Widen practice to 24 tasks and keep 7 for checking | D030, D025 | `tests/test_practice.py::TestPractice::test_every_start_is_one_checked_move_from_the_goal`<br>`tests/test_practice.py::TestPractice::test_each_task_has_a_mirrored_start`<br>`tests/test_practice.py::TestPractice::test_check_tasks_are_never_practised_or_trained`<br>`tests/test_practice.py::TestPractice::test_practice_tasks_are_official_training_tasks`<br>`tests/test_practice.py::TestPractice::test_wide_set_is_written` | unclaimed | W039 | active |
+| [T039](tasks/T039-limit-the-spread-of-a-pass-and-check-for.md) Limit the spread of a pass and check for memorising after a round | D025, D031 | `tests/test_memorising.py::TestMemorising::test_a_wide_pass_has_no_problems`<br>`tests/test_memorising.py::TestMemorising::test_trim_limits_repeats_and_task_share`<br>`tests/test_memorising.py::TestMemorising::test_three_tasks_or_few_prompts_are_refused`<br>`tests/test_memorising.py::TestMemorising::test_only_practice_gains_means_memorising`<br>`tests/test_memorising.py::TestMemorising::test_the_check_kitchen_cannot_enter_training`<br>`tests/test_memorising.py::TestMemorising::test_the_pass_carries_task_names`<br>`tests/test_memorising.py::TestMemorising::test_the_fit_test_takes_the_largest_prompts` | unclaimed | W040 | active |
+| [T040](tasks/T040-turn-a-wrong-place-result-into-an-exampl.md) Turn a wrong place result into an example for the goal it reached | D029, D025 | `tests/test_hindsight.py::TestHindsight::test_a_wrong_place_becomes_the_goal`<br>`tests/test_hindsight.py::TestHindsight::test_a_goal_move_or_a_finished_attempt_gives_none`<br>`tests/test_hindsight.py::TestHindsight::test_a_robot_that_talked_gives_none`<br>`tests/test_hindsight.py::TestHindsight::test_putting_an_object_back_gives_none`<br>`tests/test_hindsight.py::TestHindsight::test_a_plan_for_another_place_gives_none`<br>`tests/test_hindsight.py::TestHindsight::test_at_most_half_of_a_round` | unclaimed | W041 | active |
 
 ## Work history
 
@@ -635,6 +665,8 @@ graph TD
 | 2026-12-22 | [W037](work/W037-drop-wrong-plans-before-training.md) Drop wrong plans before training | Claude | T036 | `plan_check.py`<br>`train_sft.py`<br>`tests/test_plan_check.py` | 4/4 pass (pytest) | done |
 | 2026-12-22 | [W038](work/W038-compare-the-2b-and-4b-models-start-by-st.md) Compare the 2B and 4B models start by start | Claude | T037 | `compare_runs.py`<br>`star.py`<br>`curriculum.py`<br>`tests/test_compare_runs.py`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-hint-add_sugar_cubes/board_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-hint-add_sugar_cubes/live_sim_metrics.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-hint-add_sugar_cubes/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-hint-add_sugar_cubes/resume_plan.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-hint-add_sugar_cubes/star_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-hint-alcohol_serving_prep/board_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-hint-alcohol_serving_prep/live_sim_metrics.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-hint-alcohol_serving_prep/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-hint-alcohol_serving_prep/resume_plan.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-hint-alcohol_serving_prep/star_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-hint-veggie_dip_prep/board_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-hint-veggie_dip_prep/live_sim_metrics.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-hint-veggie_dip_prep/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-hint-veggie_dip_prep/resume_plan.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-hint-veggie_dip_prep/star_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-plain-add_sugar_cubes/board_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-plain-add_sugar_cubes/live_sim_metrics.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-plain-add_sugar_cubes/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-plain-add_sugar_cubes/star_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-plain-alcohol_serving_prep/board_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-plain-alcohol_serving_prep/live_sim_metrics.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-plain-alcohol_serving_prep/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-plain-alcohol_serving_prep/star_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-plain-veggie_dip_prep/board_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-plain-veggie_dip_prep/live_sim_metrics.json`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-plain-veggie_dip_prep/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-compare-c1/c1-2b-plain-veggie_dip_prep/star_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-hint-add_sugar_cubes/board_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-hint-add_sugar_cubes/live_sim_metrics.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-hint-add_sugar_cubes/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-hint-add_sugar_cubes/resume_plan.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-hint-add_sugar_cubes/star_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-hint-alcohol_serving_prep/board_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-hint-alcohol_serving_prep/live_sim_metrics.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-hint-alcohol_serving_prep/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-hint-alcohol_serving_prep/resume_plan.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-hint-alcohol_serving_prep/star_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-hint-veggie_dip_prep/board_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-hint-veggie_dip_prep/live_sim_metrics.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-hint-veggie_dip_prep/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-hint-veggie_dip_prep/resume_plan.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-hint-veggie_dip_prep/star_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-plain-add_sugar_cubes/board_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-plain-add_sugar_cubes/live_sim_metrics.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-plain-add_sugar_cubes/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-plain-add_sugar_cubes/star_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-plain-alcohol_serving_prep/board_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-plain-alcohol_serving_prep/live_sim_metrics.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-plain-alcohol_serving_prep/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-plain-alcohol_serving_prep/star_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-plain-veggie_dip_prep/board_log.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-plain-veggie_dip_prep/live_sim_metrics.json`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-plain-veggie_dip_prep/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-compare-c1/c1-4b-plain-veggie_dip_prep/star_log.json`<br>`benchmarks/2026-12-22-compare-c1/cmp.sh`<br>`benchmarks/2026-12-22-compare-c1/comparison.txt`<br>`benchmarks/2026-12-22-compare-c1/d030-check/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-compare-c1/manifest.json`<br>`benchmarks/2026-12-22-compare-c1/rehint.sh`<br>`benchmarks/2026-12-22-compare-c1/serve2.sh` | 3/3 pass (pytest) | done |
 | 2026-12-22 | [W039](work/W039-widen-practice-to-24-tasks-and-keep-7-fo.md) Widen practice to 24 tasks and keep 7 for checking | Claude | T038 | `splits/practice_starts.json`<br>`curriculum.py`<br>`progress.py`<br>`resume.py`<br>`star.py`<br>`train_sft.py`<br>`tests/test_practice.py`<br>`tests/test_sft_fixes.py` | 5/5 pass (pytest) | done |
+| 2026-12-22 | [W040](work/W040-limit-the-spread-of-a-pass-check-for-mem.md) Limit the spread of a pass, check for memorising, and add the memory test | Claude | T039 | `memorising.py`<br>`train_sft.py` | 7/7 pass (pytest) | done |
+| 2026-12-22 | [W041](work/W041-learn-from-wrong-places-rewrite-the-goal.md) Learn from wrong places: rewrite the goal, never above half of a pass | Claude | T040 | `hindsight.py`<br>`train_sft.py` | 6/6 pass (pytest) | done |
 
 ## Verification and approval log
 
@@ -893,6 +925,8 @@ graph TD
 | 2026-12-21 | W030 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W029@ae78d1, T029@f88b58; tests 3/3 pass (unittest)) |
 | 2026-12-21 | W031 | by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W007@bdcc6c, W030@63fbdb, T030@56daa5; tests 5/5 pass (unittest)) |
 | 2026-12-21 | W032 | by Claude: Ran the 13 tests, replayed both stored STaR runs and drove star.main() with a scripted model. (against W024@1fb975, W028@583e92, W029@ae78d1, W030@63fbdb, W031@b4c3e0, T031@cd8de8; tests 13/13 pass (unittest)) |
+| 2026-12-22 | D004 | approved by Samuel: "yes go ahead" |
+| 2026-12-22 | D004 | by Claude: Samuel's 'yes go ahead' (2026-12-22, 13:54 UTC) answered: 'Confirm that you chose RoboTalk as the simulator (D004)?' The first quote named only the pod. (against no dependencies) |
 | 2026-12-22 | D020 | approved by Samuel: "go ahead, refilled the compute but manage it properly" |
 | 2026-12-22 | D020 | by Claude: Checked against D007 to D012. Text follows the final draft. The team-finish rule is split into D021 because Samuel had not seen its round definition. (against D007@3abb93, D008@25a075, D009@237d23, D010@269e0e, D011@60073e, D012@c96b31) |
 | 2026-12-22 | D021 | by Claude: Split from the final draft. Waits for Samuel's yes. The first run does not use it. (against D020@a309ab) |
@@ -902,6 +936,7 @@ graph TD
 | 2026-12-22 | D023 | approved by Samuel: "yes" |
 | 2026-12-22 | D023 | by Claude: Checked against D007, D008, D009, D011, D020 and D022. It changes D020's no-hints line for collection only, so it needs Samuel's yes. (against D007@3abb93, D008@25a075, D009@237d23, D011@60073e, D020@a309ab, D022@13f908) |
 | 2026-12-22 | D023 | by Claude: Updated the evidence with the rerun and the dining counter naming gap. (against D007@3abb93, D008@25a075, D009@237d23, D011@60073e, D020@a309ab, D022@13f908) |
+| 2026-12-22 | D024 | approved by Samuel: "drop it" |
 | 2026-12-22 | D024 | approved by Samuel: "yes" |
 | 2026-12-22 | D024 | by Claude: Added Samuel's claim filter before approval. A claim counts once the robot has read it, because D006 makes reading optional. (against D008@25a075, D011@60073e, D020@a309ab, D022@13f908) |
 | 2026-12-22 | D024 | by Claude: Checked against D008, D011, D020 and D022. Token cost measured on 1,169 round 1 replies. (against D008@25a075, D011@60073e, D020@a309ab, D022@13f908) |
@@ -911,14 +946,19 @@ graph TD
 | 2026-12-22 | D026 | approved by Samuel: "go ahead with all" |
 | 2026-12-22 | D026 | by Claude: Checked against its dependencies. Numbers counted from the stored r1, r2 and h1 runs. (against D011@60073e, D014@35d428, D024@961fee) |
 | 2026-12-22 | D026 | by Claude: Merged with the drafts Samuel approved together. D026 covers the valid call rule, D025 uses the 10 percent limit. (against D011@60073e, D014@35d428, D024@961fee) |
+| 2026-12-22 | D026 | by Claude: Read against the D024 edit: a plan may list a move that is already done. Nothing here depends on that rule. (against D011@60073e, D014@35d428, D024@b7646a) |
 | 2026-12-22 | D027 | approved by Samuel: "go ahead with all" |
 | 2026-12-22 | D027 | by Claude: Merged with the drafts Samuel approved together. D026 covers the valid call rule, D025 uses the 10 percent limit. (against D006@fa1987, D011@60073e, D014@35d428, D022@13f908) |
 | 2026-12-22 | D028 | approved by Samuel: "go ahead with all" |
 | 2026-12-22 | D028 | by Claude: Merged with the drafts Samuel approved together. D026 covers the valid call rule, D025 uses the 10 percent limit. (against D011@60073e, D014@35d428, D022@13f908, D023@cadb02, D024@961fee, D026@fd91b3, D027@f8f56a) |
+| 2026-12-22 | D028 | by Claude: Read against the D024 edit: a plan may list a move that is already done. Nothing here depends on that rule. The stored counts of usable moves name the rule they used. (against D011@60073e, D014@35d428, D022@13f908, D023@cadb02, D024@b7646a, D026@9de56a, D027@f8f56a) |
 | 2026-12-22 | D029 | approved by Samuel: "go ahead with all" |
 | 2026-12-22 | D029 | by Claude: Merged with the drafts Samuel approved together. D026 covers the valid call rule, D025 uses the 10 percent limit. (against D007@3abb93, D008@25a075, D009@237d23, D020@a309ab) |
 | 2026-12-22 | D030 | approved by Samuel: "go ahead with all" |
 | 2026-12-22 | D030 | by Claude: Merged with the drafts Samuel approved together. D026 covers the valid call rule, D025 uses the 10 percent limit. (against D004@478e9f, D012@c96b31, D020@a309ab, D025@317cc6) |
+| 2026-12-22 | D031 | approved by Samuel: "yes to the other 2" |
+| 2026-12-22 | D031 | by Claude: Read against the D024 edit: a plan may list a move that is already done. Nothing here depends on that rule. (against D010@269e0e, D028@35beef) |
+| 2026-12-22 | D031 | by Claude: Samuel's yes covers training the 4B and the push. The plan filter is still open. (against D010@269e0e, D028@a3ac4a) |
 | 2026-12-22 | T032 | by Claude: Added the duplicate test found in the pre-commit review. (against T031@cd8de8, D020@a309ab) |
 | 2026-12-22 | T032 | by Claude: Added the replay test after round 1 showed the gap. (against T031@cd8de8, D020@a309ab) |
 | 2026-12-22 | T032 | by Claude: Checked against D020 and T031. (against T031@cd8de8, D020@a309ab) |
@@ -927,10 +967,17 @@ graph TD
 | 2026-12-22 | T034 | by Claude: Added the picture size test found by the GPU training test. (against T032@bb4b46, T033@ad8b4f, D023@cadb02) |
 | 2026-12-22 | T034 | by Claude: Checked against D023, T032 and T033. (against T032@bb4b46, T033@ad8b4f, D023@cadb02) |
 | 2026-12-22 | T035 | by Claude: Checked against D024, D026, D027, D028, T033 and T034. (against T033@ad8b4f, T034@a63edb, D024@961fee, D026@fd91b3, D027@f8f56a, D028@a3ac4a) |
+| 2026-12-22 | T035 | by Claude: Read against the D024 edit: a plan may list a move that is already done. Nothing here depends on that rule. (against T033@ad8b4f, T034@a63edb, D024@b7646a, D026@9de56a, D027@f8f56a, D028@35beef) |
 | 2026-12-22 | T036 | by Claude: Checked against D024, T034 and T035. (against T035@928180, T034@a63edb, D024@961fee) |
+| 2026-12-22 | T036 | by Claude: Goal and tests changed with D024: only an object on itself, an unknown ID, a claimed object or a misfit is wrong. (against T035@eb6423, T034@a63edb, D024@b7646a) |
 | 2026-12-22 | T037 | by Claude: Added the server failure test, found by the crash in this run. (against T035@928180, T034@a63edb, D028@a3ac4a) |
 | 2026-12-22 | T037 | by Claude: Checked against D028, T034 and T035. (against T035@928180, T034@a63edb, D028@a3ac4a) |
+| 2026-12-22 | T037 | by Claude: Read against the D024 edit: a plan may list a move that is already done. Nothing here depends on that rule. (against T035@eb6423, T034@a63edb, D028@35beef) |
 | 2026-12-22 | T038 | by Claude: Checked against D025, D030, T032 and T034. (against T032@bb4b46, T034@a63edb, D030@dd9bba, D025@317cc6) |
+| 2026-12-22 | T039 | by Claude: Checked against D025's limits and groups. (against T031@cd8de8, T037@88f8ac, T038@29b0ce, D025@317cc6, D031@9dd10e) |
+| 2026-12-22 | T039 | by Claude: Read against the D024 edit: a plan may list a move that is already done. Nothing here depends on that rule. (against T031@cd8de8, T037@b22c3d, T038@29b0ce, D025@317cc6, D031@001585) |
+| 2026-12-22 | T040 | by Claude: Added the plan test after reading the 18 stored examples. (against T036@6d5a42, T039@946f6c, D029@42c933, D025@317cc6) |
+| 2026-12-22 | T040 | by Claude: Checked against D029 and the D025 limits. (against T036@6d5a42, T039@946f6c, D029@42c933, D025@317cc6) |
 | 2026-12-22 | W003 | by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest)) |
 | 2026-12-22 | W003 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest)) |
 | 2026-12-22 | W003 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W001@5c489f, T003@7976f0; tests 5/5 pass (pytest)) |
@@ -1027,7 +1074,10 @@ graph TD
 | 2026-12-22 | W031 | by Claude: Listed the stored benchmark files this work produced. No code changed. (against W007@3c2d91, W030@dbc99f, T030@56daa5; tests 5/5 pass (pytest)) |
 | 2026-12-22 | W031 | by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W007@3c2d91, W030@8c9fb6, T030@56daa5; tests 5/5 pass (pytest)) |
 | 2026-12-22 | W031 | by Claude: Read against the D023 changes in star.py, train_sft.py and curriculum.py. Runs without a resume plan behave as before. (against W007@3c2d91, W030@ddbc99, T030@56daa5; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W031 | by Claude: Read against the D031 change: the default training model is now the 4B. Nothing else in train_sft.py changed. (against W007@8d5763, W030@38ffd5, T030@56daa5; tests 5/5 pass (pytest)) |
 | 2026-12-22 | W031 | by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W007@8d5763, W030@38ffd5, T030@56daa5; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W031 | by Claude: Read against the T039 change to train_sft.py: task names on examples, spread limits, layout check, memory test. Extraction and label masking are the same. (against W007@8d5763, W030@38ffd5, T030@56daa5; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W031 | by Claude: Read against the T040 change to train_sft.py: it adds wrong-place examples after the plan filter and mixes them into the pass. Runs without them load as before. (against W007@8d5763, W030@38ffd5, T030@56daa5; tests 5/5 pass (pytest)) |
 | 2026-12-22 | W031 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W007@2ae133, W030@9c6eaf, T030@56daa5; tests 5/5 pass (pytest)) |
 | 2026-12-22 | W031 | by Claude: Read against the duplicate fix in train_sft.py. Only the choice between equal episodes changed. (against W007@3c2d91, W030@9d7f56, T030@56daa5; tests 5/5 pass (pytest)) |
 | 2026-12-22 | W031 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W007@3c2d91, W030@9d7f56, T030@56daa5; tests 5/5 pass (pytest)) |
@@ -1036,7 +1086,10 @@ graph TD
 | 2026-12-22 | W032 | by Claude: Listed the stored benchmark files this work produced. No code changed. (against W024@c26bb1, W028@a6f25c, W029@6615cb, W030@dbc99f, W031@158f47, T031@cd8de8; tests 13/13 pass (pytest)) |
 | 2026-12-22 | W032 | by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W024@5760af, W028@c44ac9, W029@6aded0, W030@8c9fb6, W031@edadc8, T031@cd8de8; tests 13/13 pass (pytest)) |
 | 2026-12-22 | W032 | by Claude: Read against the D023 changes in star.py, train_sft.py and curriculum.py. Runs without a resume plan behave as before. (against W024@5760af, W028@c44ac9, W029@28b0c3, W030@ddbc99, W031@b28534, T031@cd8de8; tests 13/13 pass (pytest)) |
+| 2026-12-22 | W032 | by Claude: Read against the D031 change: the default training model is now the 4B. Nothing else in train_sft.py changed. (against W024@166b6f, W028@13a83a, W029@4a05f7, W030@38ffd5, W031@4b6bad, T031@cd8de8; tests 13/13 pass (pytest)) |
 | 2026-12-22 | W032 | by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W024@166b6f, W028@13a83a, W029@4a05f7, W030@38ffd5, W031@b3ea5f, T031@cd8de8; tests 13/13 pass (pytest)) |
+| 2026-12-22 | W032 | by Claude: Read against the T039 change to train_sft.py: task names on examples, spread limits, layout check, memory test. Extraction and label masking are the same. (against W024@166b6f, W028@13a83a, W029@4a05f7, W030@38ffd5, W031@eed8d0, T031@cd8de8; tests 13/13 pass (pytest)) |
+| 2026-12-22 | W032 | by Claude: Read against the T040 change to train_sft.py: it adds wrong-place examples after the plan filter and mixes them into the pass. Runs without them load as before. (against W024@166b6f, W028@13a83a, W029@4a05f7, W030@38ffd5, W031@cca3d1, T031@cd8de8; tests 13/13 pass (pytest)) |
 | 2026-12-22 | W032 | by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W024@e4187d, W028@107163, W029@97c212, W030@9c6eaf, W031@8fb71a, T031@cd8de8; tests 13/13 pass (pytest)) |
 | 2026-12-22 | W032 | by Claude: Read against the duplicate fix in train_sft.py. Only the choice between equal episodes changed. (against W024@c26bb1, W028@a6f25c, W029@6615cb, W030@9d7f56, W031@4f7915, T031@cd8de8; tests 13/13 pass (pytest)) |
 | 2026-12-22 | W032 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W024@c26bb1, W028@a6f25c, W029@6615cb, W030@9d7f56, W031@2e78ca, T031@cd8de8; tests 13/13 pass (pytest)) |
@@ -1046,25 +1099,56 @@ graph TD
 | 2026-12-22 | W033 | by Claude: Ran the 10 tests and all 112 stage 1 attempts with a stand-in simulator. (against W032@063f2f, T032@fd4ecb; tests 10/10 pass (pytest)) |
 | 2026-12-22 | W033 | by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W032@99de6c, T032@bb4b46; tests 12/12 pass (pytest)) |
 | 2026-12-22 | W033 | by Claude: Read against the D023 changes in star.py, train_sft.py and curriculum.py. Runs without a resume plan behave as before. (against W032@0b1e7d, T032@bb4b46; tests 12/12 pass (pytest)) |
+| 2026-12-22 | W033 | by Claude: Read against the D031 change: the default training model is now the 4B. Nothing else in train_sft.py changed. (against W032@ee9a5c, T032@bb4b46; tests 12/12 pass (pytest)) |
 | 2026-12-22 | W033 | by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W032@406db2, T032@bb4b46; tests 12/12 pass (pytest)) |
+| 2026-12-22 | W033 | by Claude: Read against the T039 change to train_sft.py: task names on examples, spread limits, layout check, memory test. Extraction and label masking are the same. (against W032@0f0fe4, T032@bb4b46; tests 12/12 pass (pytest)) |
+| 2026-12-22 | W033 | by Claude: Read against the T040 change to train_sft.py: it adds wrong-place examples after the plan filter and mixes them into the pass. Runs without them load as before. (against W032@f8a59e, T032@bb4b46; tests 12/12 pass (pytest)) |
 | 2026-12-22 | W033 | by Claude: Read against the duplicate fix in train_sft.py. Only the choice between equal episodes changed. (against W032@086dbf, T032@bb4b46; tests 12/12 pass (pytest)) |
 | 2026-12-22 | W033 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W032@b48d59, T032@de2b27; tests 11/11 pass (pytest)) |
 | 2026-12-22 | W033 | by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W032@d18bb4, T032@bb4b46; tests 12/12 pass (pytest)) |
 | 2026-12-22 | W033 | by Claude: Read against the star.py and train_sft.py change: the plan is stored and trained, and runs without a plan behave as before. (against W032@ecb968, T032@bb4b46; tests 12/12 pass (pytest)) |
 | 2026-12-22 | W034 | by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W023@f435b1, W033@aff1a8, T033@ad8b4f; tests 3/3 pass (pytest)) |
 | 2026-12-22 | W034 | by Claude: Read against the D023 changes in star.py, train_sft.py and curriculum.py. Runs without a resume plan behave as before. (against W023@f435b1, W033@e42a2d, T033@ad8b4f; tests 3/3 pass (pytest)) |
+| 2026-12-22 | W034 | by Claude: Read against the D031 change: the default training model is now the 4B. Nothing else in train_sft.py changed. (against W023@b8b92e, W033@7a8939, T033@ad8b4f; tests 3/3 pass (pytest)) |
 | 2026-12-22 | W034 | by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W023@b8b92e, W033@908047, T033@ad8b4f; tests 3/3 pass (pytest)) |
+| 2026-12-22 | W034 | by Claude: Read against the T039 change to train_sft.py: task names on examples, spread limits, layout check, memory test. Extraction and label masking are the same. (against W023@b8b92e, W033@94f2a0, T033@ad8b4f; tests 3/3 pass (pytest)) |
+| 2026-12-22 | W034 | by Claude: Read against the T040 change to train_sft.py: it adds wrong-place examples after the plan filter and mixes them into the pass. Runs without them load as before. (against W023@b8b92e, W033@50a6e1, T033@ad8b4f; tests 3/3 pass (pytest)) |
 | 2026-12-22 | W034 | by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W023@ad1805, W033@5d5ff5, T033@ad8b4f; tests 3/3 pass (pytest)) |
 | 2026-12-22 | W034 | by Claude: Read against the star.py and train_sft.py change: the plan is stored and trained, and runs without a plan behave as before. (against W023@409dfd, W033@4e719b, T033@ad8b4f; tests 3/3 pass (pytest)) |
 | 2026-12-22 | W034 | by Claude: Stored the round 2 results. No code changed. (against W023@f435b1, W033@aff1a8, T033@ad8b4f; tests 3/3 pass (pytest)) |
 | 2026-12-22 | W035 | by Claude: Read against the D023 changes in star.py, train_sft.py and curriculum.py. Runs without a resume plan behave as before. (against W033@e42a2d, W034@a39136, T034@4b98c1; tests 9/9 pass (pytest)) |
+| 2026-12-22 | W035 | by Claude: Read against the D031 change: the default training model is now the 4B. Nothing else in train_sft.py changed. (against W033@7a8939, W034@9dec75, T034@a63edb; tests 10/10 pass (pytest)) |
 | 2026-12-22 | W035 | by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W033@908047, W034@e21d0d, T034@a63edb; tests 10/10 pass (pytest)) |
+| 2026-12-22 | W035 | by Claude: Read against the T039 change to train_sft.py: task names on examples, spread limits, layout check, memory test. Extraction and label masking are the same. (against W033@94f2a0, W034@046ceb, T034@a63edb; tests 10/10 pass (pytest)) |
+| 2026-12-22 | W035 | by Claude: Read against the T040 change to train_sft.py: it adds wrong-place examples after the plan filter and mixes them into the pass. Runs without them load as before. (against W033@50a6e1, W034@5ec0b1, T034@a63edb; tests 10/10 pass (pytest)) |
 | 2026-12-22 | W035 | by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W033@5d5ff5, W034@fdbdf5, T034@a63edb; tests 10/10 pass (pytest)) |
 | 2026-12-22 | W035 | by Claude: Read against the star.py and train_sft.py change: the plan is stored and trained, and runs without a plan behave as before. (against W033@4e719b, W034@63a24c, T034@a63edb; tests 10/10 pass (pytest)) |
 | 2026-12-22 | W036 | by Claude: Checked each change against D024, D026, D027 and D028, and on both real models on the pod. (against W034@63a24c, W035@e2a462, T035@928180; tests 9/9 pass (pytest)) |
+| 2026-12-22 | W036 | by Claude: Read against the D024 edit. plan_check.py no longer rejects a finished move. Usable 4B moves go from 18 to 80. (against W034@046ceb, W035@b26b98, T035@eb6423; tests 9/9 pass (pytest)) |
+| 2026-12-22 | W036 | by Claude: Read against the D031 change: the default training model is now the 4B. Nothing else in train_sft.py changed. (against W034@9dec75, W035@937ca3, T035@eb6423; tests 9/9 pass (pytest)) |
 | 2026-12-22 | W036 | by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W034@e21d0d, W035@29ee97, T035@928180; tests 9/9 pass (pytest)) |
+| 2026-12-22 | W036 | by Claude: Read against the T039 change to train_sft.py: task names on examples, spread limits, layout check, memory test. Extraction and label masking are the same. (against W034@046ceb, W035@b26b98, T035@928180; tests 9/9 pass (pytest)) |
+| 2026-12-22 | W036 | by Claude: Read against the T040 change to train_sft.py: it adds wrong-place examples after the plan filter and mixes them into the pass. Runs without them load as before. (against W034@5ec0b1, W035@5e3e5e, T035@eb6423; tests 9/9 pass (pytest)) |
 | 2026-12-22 | W037 | by Claude: Checked the filter against each sentence of D024. (against W036@251cb4, T036@0a256c; tests 4/4 pass (pytest)) |
+| 2026-12-22 | W037 | by Claude: Read against the D024 edit. plan_check.py no longer rejects a finished move. Usable 4B moves go from 18 to 80. (against W036@994df9, T036@6d5a42; tests 4/4 pass (pytest)) |
+| 2026-12-22 | W037 | by Claude: Read against the D031 change: the default training model is now the 4B. Nothing else in train_sft.py changed. (against W036@62d395, T036@6d5a42; tests 4/4 pass (pytest)) |
 | 2026-12-22 | W037 | by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W036@c3dca5, T036@0a256c; tests 4/4 pass (pytest)) |
+| 2026-12-22 | W037 | by Claude: Read against the T039 change to train_sft.py: task names on examples, spread limits, layout check, memory test. Extraction and label masking are the same. (against W036@2f1128, T036@0a256c; tests 4/4 pass (pytest)) |
+| 2026-12-22 | W037 | by Claude: Read against the T040 change to train_sft.py: it adds wrong-place examples after the plan filter and mixes them into the pass. Runs without them load as before. (against W036@e144b7, T036@6d5a42; tests 4/4 pass (pytest)) |
 | 2026-12-22 | W038 | by Claude: Cost corrected to the settled balance. Server failure test added. (against W037@88403b, W039@983a8f, T037@88f8ac; tests 3/3 pass (pytest)) |
 | 2026-12-22 | W038 | by Claude: Counts checked against compare_runs.py output and the stored trajectories. (against W037@88403b, W039@983a8f, T037@3b7b73; tests 2/2 pass (pytest)) |
+| 2026-12-22 | W038 | by Claude: Read against the D024 edit. plan_check.py no longer rejects a finished move. Usable 4B moves go from 18 to 80. (against W037@31b9cd, W039@fcadf1, T037@b22c3d; tests 3/3 pass (pytest)) |
+| 2026-12-22 | W038 | by Claude: Read against the D031 change: the default training model is now the 4B. Nothing else in train_sft.py changed. (against W037@6ce9c8, W039@272d39, T037@b22c3d; tests 3/3 pass (pytest)) |
+| 2026-12-22 | W038 | by Claude: Read against the T039 change to train_sft.py: task names on examples, spread limits, layout check, memory test. Extraction and label masking are the same. (against W037@f8843f, W039@cd9d56, T037@88f8ac; tests 3/3 pass (pytest)) |
+| 2026-12-22 | W038 | by Claude: Read against the T040 change to train_sft.py: it adds wrong-place examples after the plan filter and mixes them into the pass. Runs without them load as before. (against W037@ae73b2, W039@503fba, T037@b22c3d; tests 3/3 pass (pytest)) |
+| 2026-12-22 | W039 | by Claude: Read against the D024 edit. plan_check.py no longer rejects a finished move. Usable 4B moves go from 18 to 80. (against W037@31b9cd, T038@29b0ce; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W039 | by Claude: Read against the D031 change: the default training model is now the 4B. Nothing else in train_sft.py changed. (against W037@6ce9c8, T038@29b0ce; tests 5/5 pass (pytest)) |
 | 2026-12-22 | W039 | by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W037@88403b, T038@29b0ce; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W039 | by Claude: Read against the T039 change to train_sft.py: task names on examples, spread limits, layout check, memory test. Extraction and label masking are the same. (against W037@f8843f, T038@29b0ce; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W039 | by Claude: Read against the T040 change to train_sft.py: it adds wrong-place examples after the plan filter and mixes them into the pass. Runs without them load as before. (against W037@ae73b2, T038@29b0ce; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W040 | by Claude: Read against the D024 edit. plan_check.py no longer rejects a finished move. Usable 4B moves go from 18 to 80. (against W037@31b9cd, W038@0dfdd8, W039@fcadf1, T039@946f6c; tests 7/7 pass (pytest)) |
+| 2026-12-22 | W040 | by Claude: Read against the D031 change: the default training model is now the 4B. Nothing else in train_sft.py changed. (against W037@6ce9c8, W038@6cecf6, W039@272d39, T039@946f6c; tests 7/7 pass (pytest)) |
+| 2026-12-22 | W040 | by Claude: Read against the T039 change to train_sft.py: task names on examples, spread limits, layout check, memory test. Extraction and label masking are the same. (against W037@f8843f, W038@7c6b3b, W039@cd9d56, T039@7f6960; tests 7/7 pass (pytest)) |
+| 2026-12-22 | W040 | by Claude: Read against the T040 change to train_sft.py: it adds wrong-place examples after the plan filter and mixes them into the pass. Runs without them load as before. (against W037@ae73b2, W038@02f1b2, W039@503fba, T039@946f6c; tests 7/7 pass (pytest)) |
+| 2026-12-22 | W041 | by Claude: Read against the T040 change to train_sft.py: it adds wrong-place examples after the plan filter and mixes them into the pass. Runs without them load as before. (against W037@ae73b2, W040@1b3b03, T040@e8363b; tests 5/5 pass (pytest)) |
+| 2026-12-22 | W041 | by Claude: Read all 14 rewritten goals next to their plan and call. (against W037@ae73b2, W040@1b3b03, T040@cb59ee; tests 6/6 pass (pytest)) |

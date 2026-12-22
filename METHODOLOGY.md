@@ -6,7 +6,7 @@
 
 ## 1. Experimental design
 
-Compare the prompted Qwen3.5-2B team with the same team after self-training. Use one training seed and one shared LoRA adapter. Keep prompts, local observations, tools, scheduling and inference budgets identical. The comparison estimates the combined effect of the training actually completed.
+Compare the prompted Qwen3.5-4B team (D031) with the same team after self-training. Use one training seed and one shared LoRA adapter. Keep prompts, local observations, tools, scheduling and inference budgets identical. The comparison estimates the combined effect of the training actually completed.
 
 Pin the [RoboTalk code](https://github.com/DorianAtSchool/robotalk) and [dataset](https://huggingface.co/datasets/DorianAtSchool/RoboTalk) revisions. Use the official task split in configs/splits/43_train_10_heldout.json, since the dataset table named train includes held-out records. Before screening, select five training tasks (two easy, two intermediate, one hard) and a separate development task from the 43 training tasks. Select one test task per difficulty phase from the ten held-out tasks. Save task IDs, scene configurations, seeds and ordering. Keep test episodes sealed until checkpoint selection is complete.
 

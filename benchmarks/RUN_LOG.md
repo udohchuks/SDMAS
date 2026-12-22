@@ -50,12 +50,12 @@ Run 17 only holds attempts that failed in run 16, so its rate is not a fair pair
 - Runs 4 to 9: full tasks give 0 finishes, so there is nothing to learn from. This led to near-finish starts (D020).
 - Run 15: in 84 of 112 attempts the robot that held the last object never tried to place it. This led to the holding line (D022).
 - Run 16: 71 of 112. The small gain could be chance. In alcohol the text says "dining counter" and the ID is `dining_table`. This led to hints that name unmet conditions in IDs (D023).
-- Runs 18 to 21: the 4B finished 47 of 112 against 19 for the 2B, and has a clean finish in every task. Per task in `2026-12-22-compare-c1/summary.md`. The model for training is not chosen yet.
+- Runs 18 to 21: the 4B finished 47 of 112 against 19 for the 2B, and has a clean finish in every task. Per task in `2026-12-22-compare-c1/summary.md`. Samuel chose the 4B for training (D031). The simulator's stricter check also fails RoboTalk's own solutions in sugar, veggie and steak, so report the rules engine's goal and the strict check side by side.
 - Run 17: hints gave no gain. About 12% of replies in runs 16 and 17 end before they name a move. This led to D026.
 
 ## Training
 
-No trained model has been evaluated yet. Training opens only when every practised task has a clean finish. The 2B has none in alcohol. The 4B has one or more in all three. The plan filter (D024) leaves 18 usable moves from runs 19 and 21.
+No trained model has been evaluated yet. Training opens only when every practised task has a clean finish. The 2B has none in alcohol. The 4B has one or more in all three. The plan filter (D024) leaves 80 usable moves from runs 19 and 21. With its first rule against listing a finished move it left 18.
 Examples available from runs 15 to 17: 37 draws, 18 distinct prompts, 11 distinct replies. Veggie 26, sugar 11, alcohol 0. D025 sets limits and a check for memorising.
 
 ## Corrections

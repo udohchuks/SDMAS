@@ -24,7 +24,9 @@ class TestPlanCheck(unittest.TestCase):
         self.assertIsNone(self.why("Plan: cup -> dining_table", *place))
         self.assertEqual(self.why("", *place), "no plan")
         self.assertEqual(self.why("Plan: cup -> dining_counter", *place), "unknown ID")
-        self.assertEqual(self.why("Plan: cup -> dining_table; alcohol -> dining_table", *place), "already there")
+        self.assertEqual(self.why("Plan: cup -> cup", *place), "placed on itself")
+        # Samuel dropped the rule against listing a move that is already done.
+        self.assertIsNone(self.why("Plan: cup -> dining_table; alcohol -> dining_table", *place))
 
     def test_first_step_must_fit_the_call(self):
         plan = "Plan: cup -> dining_table"

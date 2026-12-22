@@ -18,7 +18,9 @@ import time
 
 import extract
 from curriculum import CHECK_TASKS
+import hindsight
 import liveboard
+import memorising
 import plan_check
 import progress
 import sampler
@@ -26,7 +28,7 @@ import serve
 import star
 
 SPLIT = Path(__file__).resolve().parent / "splits" / "sdmas_5_1_3.json"
-DEFAULT_MODEL = "Qwen/Qwen3.5-2B"
+DEFAULT_MODEL = "Qwen/Qwen3.5-4B"  # D031
 DEFAULT_LR = 1e-4
 DEFAULT_SEED = 20261220
 ADAPTIVE_SHARE = 0.8
@@ -73,6 +75,7 @@ def build_dataset(records, turns_list):
         for u in rec.get("units", []):
             item = dict(u)
             item["episode"] = ep
+            item["task"] = rec.get("task")
             units.append(item)
     return {"records": kept_recs, "units": units, "turns_by_episode": turns_by_episode}
 
@@ -86,7 +89,8 @@ def sample_pass(units, turns_by_episode, p, seed=DEFAULT_SEED, adaptive_share=AD
         entry = sp.draw()
         unit = by_id[entry["unit"]]
         turns = turns_by_episode.get(unit["episode"], {})
-        examples.extend(star.build_sft_examples(unit, turns, view=entry["view"]))
+        examples.extend({**ex, "task": unit.get("task")}
+                        for ex in star.build_sft_examples(unit, turns, view=entry["view"]))
     return {"examples": examples, "draw_log": sp.log, "p": dict(sp.p)}
 
 
@@ -237,6 +241,8 @@ def _load_episode(tr, initial, star_turns, cap_turns, events, allow_recovery):
     rec["task"] = tr["task_name"]
     trail = progress.trail(sym)
     rec["wrong_plans"] = drop_wrong_plans(rec, turns, sym, trail, executed_reads(steps, events, index))
+    # D029 T040 W041: after the plan filter, so a wrong plan is never a target here either.
+    rec["hindsight"] = hindsight.examples(tr["task_name"], sym, trail, turns, executed_reads(steps, events, index))
     reached = star.reached_milestones(sym, trail)
     outcome = {}
     for name, info in progress.milestones(sym, trail).items():
@@ -263,7 +269,9 @@ def load_collection(run_dirs, dataset_root, allow_recovery=True):
     ds = build_dataset(records, turns_list)
     p = star.first_attempt_mastery(mastery_eps) if mastery_eps else {}
     wrong = Counter(why for r in ds["records"] for why in r.get("wrong_plans", {}).values())
-    return ds, p, {**star.summary_stats(ds["records"]), "wrong_plans": dict(wrong), "skipped": skipped}
+    ds["hindsight"] = [ex for r in ds["records"] for ex in r.get("hindsight", [])]
+    return ds, p, {**star.summary_stats(ds["records"]), "wrong_plans": dict(wrong),
+                   "hindsight": len(ds["hindsight"]), "skipped": skipped}
 
 
 def _load_run(run_dir, dataset_root, allow_recovery):
@@ -277,6 +285,7 @@ def _load_run(run_dir, dataset_root, allow_recovery):
     board_eps = json.loads((run_path / "board_log.json").read_text(encoding="utf8"))
     star_eps = json.loads((run_path / "star_log.json").read_text(encoding="utf8"))
     check_tasks([tr["task_name"] for tr in trajs])
+    memorising.check_layout(trajs)
     resumed = (run_path / "resume_plan.json").exists()
 
     cap_by_ep = {}
@@ -370,8 +379,16 @@ def served_picture_size(processor):
     processor.image_processor.size = {"shortest_edge": serve.IMAGE_PIXELS, "longest_edge": serve.IMAGE_PIXELS}
 
 
+# D028 T039 W040
+def largest(examples, n):
+    """The n examples that need the most memory: most pictures first, then the longest text."""
+    return sorted(examples, key=lambda ex: (len(ex.get("image_paths", [])), len(json.dumps(ex["messages"]))),
+                  reverse=True)[:n]
+
+
 def train_lora(examples, out_dir, *, model_id=DEFAULT_MODEL, cache_dir="/workspace/hf/hub",
-               epochs=1, lr=DEFAULT_LR, grad_accum=4, seed=DEFAULT_SEED, lora_cfg=None, merge_dir=None):
+               epochs=1, lr=DEFAULT_LR, grad_accum=4, seed=DEFAULT_SEED, lora_cfg=None, merge_dir=None,
+               checkpointing=False, save=True):
     """Train one shared LoRA adapter with target-only loss masking."""
     import torch
     from peft import LoraConfig, get_peft_model
@@ -391,6 +408,8 @@ def train_lora(examples, out_dir, *, model_id=DEFAULT_MODEL, cache_dir="/workspa
     )
     cfg = dict(DEFAULT_LORA if lora_cfg is None else lora_cfg)
     model = get_peft_model(model, LoraConfig(task_type="CAUSAL_LM", bias="none", **cfg))
+    if checkpointing:  # less memory, more time
+        model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     model.train()
     opt = torch.optim.AdamW(model.parameters(), lr=lr)
     opt.zero_grad()
@@ -416,8 +435,9 @@ def train_lora(examples, out_dir, *, model_id=DEFAULT_MODEL, cache_dir="/workspa
             print(f"[sft] epoch={epoch+1}/{epochs} ex={n}/{len(examples)} sup_tok={sup} loss={losses[-1]:.4f}", flush=True)
 
     adapter_dir = out_path / "adapter"
-    model.save_pretrained(adapter_dir)
-    processor.save_pretrained(adapter_dir)
+    if save:
+        model.save_pretrained(adapter_dir)
+        processor.save_pretrained(adapter_dir)
     peak_mb = round(torch.cuda.max_memory_allocated() / 1e6, 1) if torch.cuda.is_available() else 0.0
     log = {
         "model": model_id,
@@ -425,6 +445,8 @@ def train_lora(examples, out_dir, *, model_id=DEFAULT_MODEL, cache_dir="/workspa
         "epochs": epochs,
         "lr": lr,
         "grad_accum": grad_accum,
+        "checkpointing": checkpointing,
+        "saved": save,
         "lora": cfg,
         "examples": len(examples),
         "optimizer_steps": step_count,
@@ -455,6 +477,9 @@ def main():
     ap.add_argument("--no-recovery", action="store_true")
     ap.add_argument("--merge-dir", help="also save the base model with the adapter merged in")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--checkpointing", action="store_true", help="use less memory and more time")
+    ap.add_argument("--fit-test", type=int, metavar="N",
+                    help="run the N largest examples to measure memory, and keep no weights")
     args = ap.parse_args()
     import native
     native.fixture()  # puts the pinned RoboTalk on sys.path
@@ -463,20 +488,38 @@ def main():
     print("STATS:", json.dumps(stats))
     print("MASTERY_P:", json.dumps(p))
     batch = sample_pass(ds["units"], ds["turns_by_episode"], p, seed=args.seed)
+    drawn = len(batch["examples"])
+    if not args.fit_test:
+        batch["examples"] = hindsight.mix(batch["examples"], ds["hindsight"], args.seed)
+    spread, trouble = memorising.spread(batch["examples"]), memorising.problems(batch["examples"])
+    print("SPREAD:", json.dumps(spread, indent=1))
+    for line in trouble:
+        print("LIMIT:", line)
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     (out / "sft_plan.json").write_text(json.dumps({
         "stats": stats,
         "mastery_p": p,
         "draw_log": batch["draw_log"],
+        "drawn_examples": drawn,
+        "hindsight_examples": sum(ex["view"] == "hindsight" for ex in batch["examples"]),
         "sampled_examples": len(batch["examples"]),
+        "spread": spread,
+        "limits_broken": trouble,
     }, indent=2) + "\n", encoding="utf8")
     print(f"SAMPLED: {len(batch['draw_log'])} draws -> {len(batch['examples'])} supervised examples")
     if args.dry_run:
         return
+    if args.fit_test:
+        log = train_lora(largest(batch["examples"], args.fit_test), out, model_id=args.model, cache_dir=args.cache_dir,
+                         grad_accum=1, seed=args.seed, checkpointing=args.checkpointing, save=False)
+        print("FIT_TEST:", json.dumps({k: log[k] for k in ("model", "examples", "checkpointing", "peak_vram_mb", "elapsed_s")}))
+        return
+    if trouble:
+        raise SystemExit("training refused: the pass breaks the limits above (D025)")
     log = train_lora(batch["examples"], out, model_id=args.model, cache_dir=args.cache_dir,
                      epochs=args.epochs, lr=args.lr, grad_accum=args.grad_accum, seed=args.seed,
-                     merge_dir=args.merge_dir)
+                     merge_dir=args.merge_dir, checkpointing=args.checkpointing)
     print("TRAIN_DONE:", json.dumps({k: v for k, v in log.items() if k != "losses"}))
 
 
