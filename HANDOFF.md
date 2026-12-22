@@ -60,6 +60,8 @@ Train: lemon_seasoning_fish, add_sugar_cubes, alcohol_serving_prep, veggie_dip_p
 
 - `curriculum.py write --stage 1 --out DIR` makes the scenes. `star.py --attempts 8` plays them. `curriculum.py report RUN...` prints finishes and whether training may start.
 - Round 1 stopped at the gate: 5 of 112 finished, 1 clean, alcohol 0. No training ran. See `benchmarks/2026-12-22-curriculum-r1/`. The full copy is in `../runs/`, outside git.
+- Rerun with the holding line (D022): 8 of 112 finished, 3 clean, alcohol 0. The gate stayed closed. See `benchmarks/2026-12-22-curriculum-r2/`.
+- D023 (hint and resume) and D024 (short plan) are proposed. Build neither before Samuel accepts it.
 - D021 (team must beat one robot) is proposed. Stages 2 and later stay closed until Samuel accepts it.
 - progress.py now replays with the shared tool list the live run uses.
 

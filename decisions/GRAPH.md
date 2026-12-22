@@ -30,6 +30,8 @@ graph TD
   D020["D020: Curriculum with SFT on the team's own trajectories"]:::acc
   D021["D021: Count a finish only when the team beats one robot"]:::prop
   D022["D022: Tell every robot what each robot holds now"]:::acc
+  D023["D023: Hint and resume from the failure point, with less detail over time"]:::acc
+  D024["D024: The robot writes a short plan before each move"]:::acc
   T001["T001: Add a leaderless mode after native replay verification"]:::task
   T002["T002: Verify the pinned RoboTalk native environment"]:::task
   T003["T003: Trace a handoff to a verified outcome"]:::task
@@ -139,6 +141,16 @@ graph TD
   D006 --> D022
   D011 --> D022
   D018 --> D022
+  D007 --> D023
+  D008 --> D023
+  D009 --> D023
+  D011 --> D023
+  D020 --> D023
+  D022 --> D023
+  D008 --> D024
+  D011 --> D024
+  D020 --> D024
+  D022 --> D024
   D005 == implements ==> T001
   D004 == implements ==> T002
   D007 == implements ==> T003
@@ -376,6 +388,8 @@ graph TD
 | [D020](D020-curriculum-with-sft-on-the-team-s-own-tr.md) | decision | Curriculum with SFT on the team's own trajectories | accepted | D007, D008, D009, D010, D011, D012 | ok |
 | [D021](D021-count-a-finish-only-when-the-team-beats-.md) | decision | Count a finish only when the team beats one robot | proposed | D020 | ok |
 | [D022](D022-tell-every-robot-what-each-robot-holds-n.md) | decision | Tell every robot what each robot holds now | accepted | D006, D011, D018 | ok |
+| [D023](D023-hint-and-resume-from-the-failure-point-w.md) | decision | Hint and resume from the failure point, with less detail over time | accepted | D007, D008, D009, D011, D020, D022 | ok |
+| [D024](D024-the-robot-writes-a-short-plan-before-eac.md) | decision | The robot writes a short plan before each move | accepted | D008, D011, D020, D022 | ok |
 | [T001](tasks/T001-leaderless.md) | task | Add a leaderless mode after native replay verification | active | D005 | ok |
 | [T002](tasks/T002-verify-the-pinned-robotalk-native-enviro.md) | task | Verify the pinned RoboTalk native environment | active | D004 | ok |
 | [T003](tasks/T003-trace-a-handoff-to-a-verified-outcome.md) | task | Trace a handoff to a verified outcome | active | D007 | ok |
@@ -519,7 +533,7 @@ graph TD
 | 2026-12-20 | [W031](work/W031-add-sft-dataset-builder-and-masked-lora-.md) Add SFT dataset builder and masked LoRA trainer | Antigravity | T030 | `train_sft.py`<br>`tests/test_train_sft.py`<br>`benchmarks/2026-12-20-sft-star-16/adapter_config.json`<br>`benchmarks/2026-12-20-sft-star-16/sft_plan.json`<br>`benchmarks/2026-12-20-sft-star-16/training_log.json` | 5/5 pass (pytest) | done |
 | 2026-12-21 | [W032](work/W032-fix-audit-findings-in-star-collection-an.md) Fix audit findings in STaR collection and SFT data | Claude | T031 | `star.py`<br>`train_sft.py`<br>`extract.py`<br>`claim.py`<br>`liveboard.py`<br>`tests/test_sft_fixes.py` | 13/13 pass (pytest) | done |
 | 2026-12-22 | [W033](work/W033-build-the-moved-start-curriculum-for-sta.md) Build the moved-start curriculum for stage 1 | Claude | T032 | `curriculum.py`<br>`splits/curriculum_starts.json`<br>`star.py`<br>`train_sft.py`<br>`extract.py`<br>`progress.py`<br>`evaluate.py`<br>`tests/test_curriculum.py`<br>`benchmarks/2026-12-22-curriculum-r1/add_sugar_cubes/board_log.json`<br>`benchmarks/2026-12-22-curriculum-r1/add_sugar_cubes/live_sim_metrics.json`<br>`benchmarks/2026-12-22-curriculum-r1/add_sugar_cubes/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-curriculum-r1/add_sugar_cubes/star_log.json`<br>`benchmarks/2026-12-22-curriculum-r1/alcohol_serving_prep/board_log.json`<br>`benchmarks/2026-12-22-curriculum-r1/alcohol_serving_prep/live_sim_metrics.json`<br>`benchmarks/2026-12-22-curriculum-r1/alcohol_serving_prep/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-curriculum-r1/alcohol_serving_prep/star_log.json`<br>`benchmarks/2026-12-22-curriculum-r1/manifest.json`<br>`benchmarks/2026-12-22-curriculum-r1/play.sh`<br>`benchmarks/2026-12-22-curriculum-r1/r1-report.txt`<br>`benchmarks/2026-12-22-curriculum-r1/serve.sh`<br>`benchmarks/2026-12-22-curriculum-r1/smoke.log`<br>`benchmarks/2026-12-22-curriculum-r1/veggie_dip_prep/board_log.json`<br>`benchmarks/2026-12-22-curriculum-r1/veggie_dip_prep/live_sim_metrics.json`<br>`benchmarks/2026-12-22-curriculum-r1/veggie_dip_prep/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-curriculum-r1/veggie_dip_prep/star_log.json` | 12/12 pass (pytest) | done |
-| 2026-12-22 | [W034](work/W034-add-the-holding-line-to-every-live-promp.md) Add the holding line to every live prompt | Claude | T033 | `claim.py`<br>`star.py`<br>`tests/test_holding.py` | 3/3 pass (pytest) | done |
+| 2026-12-22 | [W034](work/W034-add-the-holding-line-to-every-live-promp.md) Add the holding line to every live prompt | Claude | T033 | `claim.py`<br>`star.py`<br>`tests/test_holding.py`<br>`benchmarks/2026-12-22-curriculum-r2/add_sugar_cubes/board_log.json`<br>`benchmarks/2026-12-22-curriculum-r2/add_sugar_cubes/live_sim_metrics.json`<br>`benchmarks/2026-12-22-curriculum-r2/add_sugar_cubes/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-curriculum-r2/add_sugar_cubes/star_log.json`<br>`benchmarks/2026-12-22-curriculum-r2/alcohol_serving_prep/board_log.json`<br>`benchmarks/2026-12-22-curriculum-r2/alcohol_serving_prep/live_sim_metrics.json`<br>`benchmarks/2026-12-22-curriculum-r2/alcohol_serving_prep/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-curriculum-r2/alcohol_serving_prep/star_log.json`<br>`benchmarks/2026-12-22-curriculum-r2/manifest.json`<br>`benchmarks/2026-12-22-curriculum-r2/play.sh`<br>`benchmarks/2026-12-22-curriculum-r2/r2-report.txt`<br>`benchmarks/2026-12-22-curriculum-r2/veggie_dip_prep/board_log.json`<br>`benchmarks/2026-12-22-curriculum-r2/veggie_dip_prep/live_sim_metrics.json`<br>`benchmarks/2026-12-22-curriculum-r2/veggie_dip_prep/live_sim_trajectories.jsonl`<br>`benchmarks/2026-12-22-curriculum-r2/veggie_dip_prep/star_log.json` | 3/3 pass (pytest) | done |
 
 ## Verification and approval log
 
@@ -783,6 +797,12 @@ graph TD
 | 2026-12-22 | D021 | by Claude: Split from the final draft. Waits for Samuel's yes. The first run does not use it. (against D020@a309ab) |
 | 2026-12-22 | D022 | approved by Samuel: "yes we can utilize prompting to enable them to perform better, then slowly rely less on very detail prompt, ensure you use star approach(what is this again)" |
 | 2026-12-22 | D022 | by Claude: Checked against D006, D011 and D018: a shared fact, same prompt for every condition, blocks nothing. (against D006@fa1987, D011@60073e, D018@255a3f) |
+| 2026-12-22 | D023 | approved by Samuel: "yes" |
+| 2026-12-22 | D023 | by Claude: Checked against D007, D008, D009, D011, D020 and D022. It changes D020's no-hints line for collection only, so it needs Samuel's yes. (against D007@3abb93, D008@25a075, D009@237d23, D011@60073e, D020@a309ab, D022@13f908) |
+| 2026-12-22 | D023 | by Claude: Updated the evidence with the rerun and the dining counter naming gap. (against D007@3abb93, D008@25a075, D009@237d23, D011@60073e, D020@a309ab, D022@13f908) |
+| 2026-12-22 | D024 | approved by Samuel: "yes" |
+| 2026-12-22 | D024 | by Claude: Added Samuel's claim filter before approval. A claim counts once the robot has read it, because D006 makes reading optional. (against D008@25a075, D011@60073e, D020@a309ab, D022@13f908) |
+| 2026-12-22 | D024 | by Claude: Checked against D008, D011, D020 and D022. Token cost measured on 1,169 round 1 replies. (against D008@25a075, D011@60073e, D020@a309ab, D022@13f908) |
 | 2026-12-22 | T032 | by Claude: Added the duplicate test found in the pre-commit review. (against T031@cd8de8, D020@a309ab) |
 | 2026-12-22 | T032 | by Claude: Added the replay test after round 1 showed the gap. (against T031@cd8de8, D020@a309ab) |
 | 2026-12-22 | T032 | by Claude: Checked against D020 and T031. (against T031@cd8de8, D020@a309ab) |
@@ -847,3 +867,4 @@ graph TD
 | 2026-12-22 | W033 | by Claude: Read against the duplicate fix in train_sft.py. Only the choice between equal episodes changed. (against W032@086dbf, T032@bb4b46; tests 12/12 pass (pytest)) |
 | 2026-12-22 | W033 | by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W032@b48d59, T032@de2b27; tests 11/11 pass (pytest)) |
 | 2026-12-22 | W034 | by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W023@f435b1, W033@aff1a8, T033@ad8b4f; tests 3/3 pass (pytest)) |
+| 2026-12-22 | W034 | by Claude: Stored the round 2 results. No code changed. (against W023@f435b1, W033@aff1a8, T033@ad8b4f; tests 3/3 pass (pytest)) |

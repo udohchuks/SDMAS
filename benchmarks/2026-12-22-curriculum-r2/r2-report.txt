@@ -1,0 +1,181 @@
+{
+ "add_sugar_cubes": {
+  "attempts": 32,
+  "clean": 2,
+  "any": 4,
+  "starts": {
+   "start_009": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "start_010": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "start_011": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "start_012": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "ended": {
+   "max_consecutive_rejections": 15,
+   "rejection_budget_exhausted": 3,
+   "budget_exhausted": 10,
+   "goal_satisfied": 4
+  }
+ },
+ "alcohol_serving_prep": {
+  "attempts": 32,
+  "clean": 0,
+  "any": 0,
+  "starts": {
+   "start_038": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "start_039": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "start_040": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "start_041": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "ended": {
+   "budget_exhausted": 26,
+   "rejection_budget_exhausted": 3,
+   "max_consecutive_rejections": 3
+  }
+ },
+ "veggie_dip_prep": {
+  "attempts": 48,
+  "clean": 1,
+  "any": 4,
+  "starts": {
+   "start_037": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "start_038": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "start_039": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "start_040": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "start_041": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "start_042": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "ended": {
+   "budget_exhausted": 18,
+   "max_consecutive_rejections": 21,
+   "rejection_budget_exhausted": 5,
+   "goal_satisfied": 4
+  }
+ }
+}
+MAY_TRAIN False
