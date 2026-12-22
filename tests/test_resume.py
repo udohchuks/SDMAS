@@ -95,7 +95,7 @@ class TestResume(unittest.TestCase):
     def play(self, items, replies, tmp):
         """star.main() on a resume plan with a scripted model. Returns prompts, stored turns and the budget credit."""
         sent, credit = [], []
-        state = NS(objects={}, agents={"agent_0": NS(held_object=None), "agent_1": NS(held_object="cup")})
+        state = NS(objects={}, fixtures={}, agents={"agent_0": NS(held_object=None, location=None), "agent_1": NS(held_object="cup", location=None)})
         snap = initial(CUP)["initial_state"]
 
         def mirror(self, *a, **k):

@@ -6,6 +6,7 @@ enabling action makes the partner's later action fail.
 """
 # D007 T003 W003
 from copy import deepcopy
+from functools import lru_cache
 
 from native import fixture  # noqa: F401  (puts the pinned RoboTalk on sys.path)
 
@@ -48,6 +49,52 @@ MILESTONES = {
                           lambda s: s["objects"]["lemon_wedge"]["location"] == "fish_plate"),
     },
 }
+
+
+# D007 D030 T038 W039
+def _flag(state, path):
+    value = state["machine_state"]
+    for key in path:
+        value = (value or {}).get(key)
+    return bool(value)
+
+
+def _goal_rules(conditions):
+    """Milestones read from a verified spec's own goal conditions."""
+    rules = {}
+    for c in conditions:
+        kind = c["kind"]
+        if kind == "object_at_location":
+            rules.update(_placements(**{c["object_id"]: c["location"]}))
+        elif kind == "machine_flag_true":
+            rules["_".join(c["machine_path"])] = ("persistent", lambda s, p=c["machine_path"]: _flag(s, p))
+        elif kind == "fixture_part_state":
+            rules[f"{c['fixture_id']}_{c['part_id']}_{c['state']}"] = ("persistent", lambda s, c=c: (
+                s["fixtures"][c["fixture_id"]]["parts"][c["part_id"]]["state"] == c["state"]))
+        elif kind == "object_at_location_one_of":
+            obj, places = c["object_id"], c["locations"]
+            rules[f"{obj}_retrieved"] = _placements(**{obj: None})[f"{obj}_retrieved"]
+            rules[f"{obj}_at_{'_or_'.join(places)}"] = ("persistent", lambda s, o=obj, p=places: (
+                s["objects"][o]["location"] in p))
+        elif kind == "object_count_at_location":
+            # The same objects may count for several places, so the count belongs to the place.
+            for obj in c["object_ids"]:
+                rules[f"{obj}_retrieved"] = _placements(**{obj: None})[f"{obj}_retrieved"]
+            rules[f"{c['count']}_of_{'_'.join(c['object_ids'])}_at_{c['location']}"] = (
+                "persistent", lambda s, c=c: sum(s["objects"][o]["location"] == c["location"]
+                                                 for o in c["object_ids"]) >= c["count"])
+        else:
+            raise ValueError(f"no milestone rule for goal condition {kind}")
+    return rules
+
+
+@lru_cache(maxsize=None)
+def rules_for(composite_task):
+    """The milestones of one task: the table above, else its spec's goal."""
+    if composite_task in MILESTONES:
+        return MILESTONES[composite_task]
+    from robotalk.tasks.specs import load_task_spec
+    return _goal_rules(load_task_spec(composite_task).goal_conditions)
 
 
 def _excluded():
@@ -176,7 +223,7 @@ def handoffs(trace, base=None):
 # D007 D020 T032 W033
 def done_at_start(trace):
     """Milestones the start state already meets. Doing them again earns nothing."""
-    rules, state = MILESTONES[trace["composite_task"]], trace["initial_state"]
+    rules, state = rules_for(trace["composite_task"]), trace["initial_state"]
     out = set()
     for name, (_, holds) in rules.items():
         try:
@@ -197,7 +244,7 @@ def milestones(trace, run=None):
     Pass a precomputed trail as run to judge an edited final state.
     """
     run = trail(trace) if run is None else run
-    rules = MILESTONES[trace["composite_task"]]
+    rules = rules_for(trace["composite_task"])
     # D007 T023 W024: only a physical call that makes a condition true earns it.
     physical = [c for c in run["commits"] if c["tool"] not in _excluded()]
     out = {}

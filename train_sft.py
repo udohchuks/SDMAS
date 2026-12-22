@@ -17,7 +17,9 @@ from pathlib import Path
 import time
 
 import extract
+from curriculum import CHECK_TASKS
 import liveboard
+import plan_check
 import progress
 import sampler
 import serve
@@ -43,6 +45,9 @@ def check_tasks(tasks):
     leak = {held_out[k] for k in (t.lower().replace("_", "") for t in tasks) if k in held_out}
     if leak:
         raise ValueError(f"test and development tasks cannot enter SFT: {sorted(leak)}")
+    check = set(tasks) & CHECK_TASKS
+    if check:
+        raise ValueError(f"check tasks cannot enter SFT (D025): {sorted(check)}")
 
 
 def check_records(records):
@@ -178,6 +183,33 @@ def executed_reads(steps, events, index):
     return out
 
 
+# D024 T036 W037
+def drop_wrong_plans(rec, turns, sym, trail, reads):
+    """Remove steps whose plan is wrong as targets. Runs from before the plan line pass unchanged.
+
+    A segment goes too when the step that earned its milestone is removed. A
+    whole clean finish keeps its other steps.
+    """
+    wrong = {}
+    for idx, turn in list(turns.items()):
+        if "plan" not in turn:
+            continue
+        step = sym["steps"][idx]
+        before = next((c["before"] for c in trail["commits"] if c["index"] == idx), None)
+        if before is None:
+            before = next((c["after"] for c in reversed(trail["commits"]) if c["index"] < idx), sym["initial_state"])
+        posts = [sym["steps"][p]["args"].get("message", "") for r in reads.get(step["agent"], [])
+                 if r["before"] <= idx for p in r["posts"]]
+        why = plan_check.why_wrong(turn["plan"], step["agent"], step["tool"], step["args"], before, posts)
+        if why:
+            wrong[idx] = why
+            del turns[idx]
+    earned = {i for m in progress.milestones(sym, trail).values() for i in m["credited_at"]}
+    rec["units"] = [u for u in rec["units"] if u["kind"] == "complete"
+                    or not any(i in wrong and i in earned for idx in u["targets"].values() for i in idx)]
+    return wrong
+
+
 def _load_episode(tr, initial, star_turns, cap_turns, events, allow_recovery):
     """Return (record, turns by executed step, attempt-0 outcome per milestone)."""
     steps = tr["steps"]
@@ -204,6 +236,7 @@ def _load_episode(tr, initial, star_turns, cap_turns, events, allow_recovery):
                            allow_recovery=allow_recovery, rejected=not all(_ran(s) for s in steps))
     rec["task"] = tr["task_name"]
     trail = progress.trail(sym)
+    rec["wrong_plans"] = drop_wrong_plans(rec, turns, sym, trail, executed_reads(steps, events, index))
     reached = star.reached_milestones(sym, trail)
     outcome = {}
     for name, info in progress.milestones(sym, trail).items():
@@ -229,7 +262,8 @@ def load_collection(run_dirs, dataset_root, allow_recovery=True):
             total.extend(part)
     ds = build_dataset(records, turns_list)
     p = star.first_attempt_mastery(mastery_eps) if mastery_eps else {}
-    return ds, p, {**star.summary_stats(ds["records"]), "skipped": skipped}
+    wrong = Counter(why for r in ds["records"] for why in r.get("wrong_plans", {}).values())
+    return ds, p, {**star.summary_stats(ds["records"]), "wrong_plans": dict(wrong), "skipped": skipped}
 
 
 def _load_run(run_dir, dataset_root, allow_recovery):
@@ -285,7 +319,7 @@ def _load_run(run_dir, dataset_root, allow_recovery):
 
 
 # D009 T031 W032
-def target_message(text):
+def target_message(text, plan=""):
     """The assistant message for one stored reply.
 
     RoboTalk stores a tool call as JSON. The model is prompted for, and vLLM
@@ -294,7 +328,7 @@ def target_message(text):
     name, args = liveboard.tool_call(text)
     if not name:
         raise ValueError(f"training target is not a tool call: {text[:80]!r}")
-    return {"role": "assistant", "content": "",
+    return {"role": "assistant", "content": plan,  # D024 T035 W036
             "tool_calls": [{"type": "function", "function": {"name": name, "arguments": args}}]}
 
 
@@ -303,7 +337,7 @@ def render_texts(processor, ex):
     msgs = list(ex["messages"])
     kw = {"tools": ex.get("tool_schemas") or None, "tokenize": False, "enable_thinking": False}
     prompt = processor.apply_chat_template(msgs, add_generation_prompt=True, **kw)
-    full = processor.apply_chat_template([*msgs, target_message(ex["target_text"])],
+    full = processor.apply_chat_template([*msgs, target_message(ex["target_text"], ex.get("plan", ""))],
                                          add_generation_prompt=False, **kw)
     if not full.startswith(prompt) or len(full) == len(prompt):
         raise ValueError("chat template changed the prompt when the target was added")

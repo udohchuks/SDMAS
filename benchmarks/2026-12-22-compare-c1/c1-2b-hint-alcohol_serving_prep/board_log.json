@@ -1,0 +1,2058 @@
+[
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will open the cabinet cab, and agent_1 will move the alcohol and the cup to the dining table. agent_0 will wait for agent_1 to hand the cup.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will take cup and navigate to counter for working space. agent_1 is at dining_table with about goal. agent_0 will handle cab.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will open the cabinet cab, and agent_1 will move the alcohol and the cup to the dining table. I will wait for vintage cup.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0,
+    2
+   ]
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will take cup and navigate to counter for working space. agent_1 is at dining_table with about goal. agent_0 will handle cab.",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    1,
+    3
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will take cup and navigate to counter for working space.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "close_hinged_part"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 7,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "close_hinged_part"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "close_hinged_part"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will take the cup to the cabinet, then agent_0 will place it on the decoration.",
+   "release": null
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will open the cabinet. You will bring the cup.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will go to cab and cab_parent_counter to place the alcohol.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will go to cab and cab_parent_counter to place the alcohol.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I read agent_1. The cup is at dining_table, and I'll go to wherever I need from cab and its parent to move the alcohol.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will navigate to cab and pick up the alcohol.",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    3
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will go to cab and cab_parent_counter to place the alcohol.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "close_hinged_part"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move the cup to the dining counter. I will then move the alcohol from the dining table to the cabinet.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move the cup from dining table to dining counter using place_next_to. After that, I will fetch plan and proceed with moving alcohol.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will move alcohol to dining_counter and use cup",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_hinged_part"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "close_hinged_part"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will navigate to cabinet and open the hinged part. Then I will obtain the cup from agent_0. After that, I will move the alcohol to the dining table and place it on the decoration. I will manipulate the cup and silverware from my current location, as they are near the sink. I will now navigate to\u3051\u308b",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "close_hinged_part"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will open cabinet_parent, I will navigate_to_cabinet_parent, I will obtain alcohol from agent_0, I will move alcohol to dining_table, I will place alcohol on decoration.",
+   "release": null
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "close_hinged_part"
+  },
+  {
+   "tick": 7,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "Hold cup and navigate to dining_table and place on decoration, agent_0_2 holds nothing and waits",
+   "release": null
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will handle cabinet; agent_0 will handle object placement.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will open the cabinet to access the alcohol.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will handle cabinet operations. Agent_1, you will handle the object placement.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move the alcohol from the dining table to the cabinet. Agent_1, I will place the cup on the cabinet while you arrange the drinking place.",
+   "release": null
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will give space at cab for agent_0",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will take the alcohol from dining_table",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will move the cup from dining_table to the decoration object on the dining counter.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "press_lever"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 7,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 8,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will get image and then navigate to dining_parent_counter",
+   "release": null
+  },
+  {
+   "tick": 9,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will hold alcohol and navigate to dining table",
+   "release": null
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will open the cabinet. Once open, I will navigate to the dining_table, pick up the alcohol and the cup, and place them on the dining counter with the decoration.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will open the cabinet. Once open, I will navigate to the dining_table, pick up the alcohol and the cup, and place them on the dining counter with the decoration.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I1 will open the cabinet. Once open, I will navigate to the dining_table, pick up the alcohol and the cup, and place them on the dining counter with the decoration.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will open the cabinet first.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will open the cabinet first.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will try to pick up alcohol from the cabinet first. agent_1 is currently not holding anything, so they should be free for some time.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_next_to"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will summon the antler marker to the cabinet. I will let agent_0 keep the alcohol there and use my turn to prepare the cabinet for the antler marker placement.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will take the cabinet and open it for agent_0 to access its contents.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move alcohol from cabinet_parent_counter to dining_surface",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will summon the antler marker to the cabinet. I will let agent_0 keep the alcohol there and use my turn to prepare the cabinet for the antler marker placement.",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    2
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will open the cabinet.",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move cup to cabinet_parent_counter's surface area next.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will open cabinet_parent_counter first since agent_1 has access. agent_0 will place cup next.",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place alcohol onto the cabinet so agent_1 can take cup from it",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move alcohol to the dining table while agent_1 places cup on cabinet.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will get the cup on the dining_table, move it to the cabinet, and then arrange everything on the dining counter with decoration.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will get images.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will move alcohol to cab, will place cup at cab after",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will hold cup(n) and move it from cab_parent_counter(n) to dining_table(n). I will move alcohol(n) to cab(n). She will move cab(n) to dining_table(n).",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will hold cup(n) and move it from cab_parent_counter(n) to dining_table(n). I will move alcohol(n) to cab(n). She will move cab(n) to dining_table(n).",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will hold cup(n) and move it from cab(n) to dining_table(n). I will move alcohol(n) to cab(n). She will move cab(n) to dining_table(n).",
+   "release": null
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 7,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 8,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place cup on cab and I will place alcohol on cab_parent_counter",
+   "release": null
+  },
+  {
+   "tick": 9,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will hold cup(n) and move it from cab(n) to dining_table(n). I will move alcohol(n) to cab(n). She will move cab(n) to dining_table(n).",
+   "release": null
+  },
+  {
+   "tick": 10,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will gather the alcohol with the cup, lack reason yet",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_next_to"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place alcohol at cabinet_parent_counter.",
+   "release": "cab"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "communicate"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place cup on cab.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will open cab and place alcohol on cab while you work with cup.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will move alcohol and open cab.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "close_hinged_part"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move the cup to the dining table. agent_1 will also move the decoration to the dining table.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will take the cup and move it to the dining_table. agent_1 will take the decoration and move it to the dining_table.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will open the cabinet and move the alcohol and cup. I will handle the cabinet, agent_0 will get the objects.",
+   "release": "cab"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I1 will navigate to the dining table where the cup is. I2 will find and take the decoration. Then we will both move the cup and decoration to the dining table with the decoration.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will open the cabinet. agent_1 will open the dashboard if needed to find the drink.",
+   "release": null
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will navigate to cabinet and open it for the cup.",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move cup to dining_table. I siga at cab h4 if necessary.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will navigate to cabinet and open it for the cup.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move cup to dining_table. I will leave it there, and then navigate to cab if needed to open it.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will navigate to cab to open it if needed.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move cup to dining_table.",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will navigate to dining table and wait for agent_0 to leave cup there. Then I will navigate to cabinet and open it. I will proceed sequentially.",
+   "release": null
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will open the cabinet and move alcohol to dining counter with decoration.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place alcohol on the cab, and I will place cup on the cab.",
+   "release": null
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will open the cabinet and once it's ready, I'll place the alcohol in its cupboard.",
+   "release": null
+  },
+  {
+   "tick": 7,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 7,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move the alcohol and cup from the cabinet to the dining counter with decoration. I will place them on dining_table.",
+   "release": null
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move alcohol from dining_table to cabinet_parent_counter",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "close_hinged_part"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_under"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 7,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 8,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 9,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 10,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 11,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move alcohol from lunch_table. If no one takes it, I will take it next.",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place alcohol on cabinet",
+   "release": "cab"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will navigate to the cabinet and get the alcohol. agent_1 is at dining_table and I need to coordinate transport.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will pick up alcohol from dining_table.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will open the cabinet, then move the alcohol to my spot and close it.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will hold the cabinet while OpenHQ takes the alcohol.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will navigate to the cabinet and \uc720\ub9ac tap.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place alcohol on the cabinet, open the hinged part if needed, move alcohol to the cabinet_parent_counter where the decoration is. At the end, I'll finish placement on the dining table.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_sliding_part"
+  }
+ ]
+]

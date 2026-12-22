@@ -1,0 +1,1231 @@
+[
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_under"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will hold sugar_cube_1 and move it to the cake_plate. Agent 1, I will hold sugar_cube_2.",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place sugar_cube_2 onto the cake_plate with the cake.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will hold sugar_cube_2 and move it to the cake_plate.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_2 onto sugar_cube_1 which is on the cake_plate.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will offer sugar_cube_2 to agent_1, then agent_0 will bring concrete example 1 into the counter on agent_1.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will pick up sugar_cube_1 and place it on the cake_plate.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will give sugar_cube_1, then agent_0 will bring sugar_cube_2 into the cake_plate on sugar_cube_1.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0,
+    2
+   ]
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto cake_plate. I am at dining_counter.",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will hold sugar_cube_1 and place it on the cake_plate.",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto the cake_plate together with sugar_cube_2. Move to cake_plate and place sugar_cube_1 there. Once its ready, I will move to cake_plate and place sugar_cube_2 there.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto the cake_plate. Agent_0, you will place sugar_cube_2.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto the cake_plate together with sugar_cube_2. Move to cake_plate and place sugar_cube_1 there. Once its ready, I will move to cake_plate and place sugar_cube_2 there.",
+   "release": "cake_plate"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "communicate"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_sliding_part"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will navigate to dining_counter and move sugar_cube_1 to cake_plate. I119 will handle the remaining sugar.",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will navigate to cake_plate and place sugar_cube_2. Agent_0 will handle sugar_cube_1 later. I1 will hold to agent0.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_sliding_part"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will navigate to cake_plate and move sugar_cube_1 to it. agent_1 will place sugar_cube_2 next to it.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_next_to"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will navigate to cake_plate to pick up sugar_cube_2.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will get sugar_cube_1. I will then place sugar_cube_2 onto the cake_plate.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will navigate to cake_plate to pick up sugar_cube_2.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will navigate to cake_plate to pick up sugar_cube_2.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place sugar_cube_2 onto the cake_plate containing the cake.",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto cake_plate; Agent_0_risk_place_1",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will help with this. agent_1 has sugar_cube_1 and I hold nothing. I need to wait until agent_1 gives me leverage, then I can place sugar_cube_2.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will help with this. Agent I place sugar_cube_2 on the dining_counter, I expect agent I to provide leverage.",
+   "release": null
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move sugar_cube_2 from dining_counter to cake_plate",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place sugar_cube_2 on cake_plate.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_2 onto the cake.",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_next_to"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 7,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto the cake_plate. Your move.",
+   "release": null
+  },
+  {
+   "tick": 8,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 9,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 10,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_2 onto the cake_plate. Your move.",
+   "release": null
+  },
+  {
+   "tick": 11,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_next_to"
+  },
+  {
+   "tick": 12,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto the cake_plate.",
+   "release": null
+  },
+  {
+   "tick": 13,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_next_to"
+  },
+  {
+   "tick": 14,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_next_to"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto cake_plate.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_2 onto cake_plate while agent_11001001001111011111110 places the cake.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_2 onto cake_plate while agent_1 places the cake.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move cake_plate from cake_plate dining_counter to cake_plate dining_counter",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 7,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_2 onto cake_plate while agent_1 places the cake.",
+   "release": null
+  },
+  {
+   "tick": 8,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 9,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_2 onto cake_plate.",
+   "release": null
+  },
+  {
+   "tick": 10,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 11,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place sugar_cube_1 on cake_plate; agent_0 will place sugar_cube_2 on cake_plate",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto cake_plate. relocation: object sugar_cube_1 onto cake_plate.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto cake_plate.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will move sugar_cube_1 from this to sugar_cube_2",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will move sugar_cube_1 to cake_plate",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will pick up sugar_cube_1 from agent_1 and move it to cake_plate using place_on_surface",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "give_space"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will take sugar_cube_1 and move it to cake_plate.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "give_space"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place sugar_cube_1 onto cake_plate, then move sugar_cube_2. I will use place_in_receptacle followed by pick_up_object for sugar_cube_2. You handle the other sugar_cube. Get image to confirm placement.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will take sugar_cube_1 and place it on cake_plate.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will take sugar_cube_1 and move it to the dining counter.",
+   "release": null
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will take sugar_cube_1. Now agent_0 will move it into cake_plate.",
+   "release": null
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  }
+ ]
+]

@@ -18,7 +18,8 @@ from robotalk.evaluation import live_sim_eval as live  # noqa: E402
 
 
 def state(a=None, b=None):
-    return NS(agents={"agent_1": NS(held_object=b), "agent_0": NS(held_object=a)})
+    return NS(fixtures={"dining_table": {"fixture_type": "dining_counter"}, "counter": {"fixture_type": "counter"}},
+              agents={"agent_1": NS(held_object=b, location="dining_table"), "agent_0": NS(held_object=a, location="cup")})
 
 
 def fake_mirror(self, *args, **kwargs):
@@ -27,7 +28,7 @@ def fake_mirror(self, *args, **kwargs):
 
 
 class TestHolding(unittest.TestCase):
-    LINE = "Right now: agent_0 holds nothing. agent_1 holds cup."
+    LINE = "Right now: you hold cup and are at dining_table. agent_0 holds nothing."
 
     def play(self, module, argv):
         """Run one module's main() with a scripted model. Returns the prompts it sent."""
@@ -55,10 +56,10 @@ class TestHolding(unittest.TestCase):
         self.assertTrue(all(self.LINE in s for s in sent))
 
     def test_line_follows_the_current_state(self):
-        self.assertEqual(claim.holding_line(state(b="cup")), self.LINE)
-        self.assertEqual(claim.holding_line(state(a="alcohol")),
-                         "Right now: agent_0 holds alcohol. agent_1 holds nothing.")
-        self.assertIsNone(claim.holding_line(None))
+        self.assertEqual(claim.fact_lines(state(b="cup"), "agent_1").split("\n")[0], self.LINE)
+        self.assertEqual(claim.fact_lines(state(a="alcohol"), "agent_0").split("\n")[0],
+                         "Right now: you hold alcohol and are at no fixture. agent_1 holds nothing.")
+        self.assertIsNone(claim.fact_lines(None, "agent_0"))
 
     def test_line_is_in_the_stored_training_prompt(self):
         with tempfile.TemporaryDirectory() as tmp:

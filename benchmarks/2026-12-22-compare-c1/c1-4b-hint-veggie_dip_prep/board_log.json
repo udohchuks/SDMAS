@@ -1,0 +1,2162 @@
+[
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will pick up the cucumber from the tray and place it next to the tray.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I have bowl. I will place bowl on tray now.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I'm at counter with bowl. Agent_1 has cucumber and carrot. I'll wait for cucumber to be placed, then place bowl on tray.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I hold cucumber at counter. I'm placing cucumber on tray while you hold bowl and place it on tray.",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0,
+    1
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    2
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_next_to"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will hold bowl and wait for agent_1 to release cucumber so I can place it on tray. Then I'll place bowl on tray.",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I need to pick up cucumber from tray, then place it on plate. Current state: I'm at counter with nothing, agent_1 holds cucumber at tray.",
+   "release": null
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place cucumber onto tray.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place carrot onto tray.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place cucumber onto tray.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place carrot onto tray.",
+   "release": null
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place cucumber on counter, then help move carrot and bowl to tray.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_next_to"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I hold cucumber at counter and will place it onto tray.",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I'm ready for agent_0 to hand off cucumber after placing it on tray.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place cucumber onto tray now.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place cucumber on counter while agent_0 holds it, then agent_0 can place carrot and bowl on tray.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place the cucumber from tray to counter.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place the cucumber from tray to counter while you hold it. Then you can place carrot on tray.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place the cucumber from counter to tray.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place carrot from counter to tray. agent_0, please ensure cucumber is ready to move once I'm done.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place carrot on tray now. Agent_0, please move cucumber to tray after I complete this.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place carrot on tray. Cucumber is already on tray, I'll move bowl from tray to tray.",
+   "release": null
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 7,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 8,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 9,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 10,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I'll move carrot and cucumber to the tray. While you hold the bowl at the counter.",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I'll place cucumber on tray. Agent 0 holds it.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move cucumber from counter to tray.",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will pick up cucumber from tray and place it on tray. Since bowl was already placed, I'll handle cucumber next.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will take the bowl from agent_1 and place it on the tray.",
+   "release": null
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move cucumber from tray to counter, then place it on tray. Need you to hold bowl free for later transfer to tray.",
+   "release": null
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will pick up cucumber from tray and place it on counter.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place carrot back onto the tray, then move cucumber to tray, and bowl to counter.",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I'm holding carrot at counter. agent_1 will place cucumber on tray. Once done, I'll place carrot on tray.",
+   "release": null
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    2
+   ]
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place cucumber onto tray. agent_1, please place bowl onto counter after picking it up.",
+   "release": null
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place cucumber on tray.",
+   "release": null
+  },
+  {
+   "tick": 7,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "agent_1, I'm holding carrot at counter. Please pick up cucumber from tray and place it on counter.",
+   "release": null
+  },
+  {
+   "tick": 7,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "wait_for_signal"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place bowl onto tray.",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place bowl on tray.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will hold bowl and place it on tray after you finish with cucumber and tray.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will wait for agent_0 to place the cucumber on the tray, then I will move the carrot to the counter and bowl to the counter.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will move the bowl from tray to counter first.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will move carrot from tray to counter, then pick up bowl from tray and move it to counter. Then you can place cucumber and all items to tray in your coordinated sequence.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place cucumber onto tray.",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 7,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place cucumber on tray, then place carrot on tray.",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "open_hinged_part"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will move cucumber from tray to counter, then place carrot on tray.",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place carrot on tray. Release after placement.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place cucumber on bowl, then carrot on tray.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place carrot on tray. Release after placement.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place cucumber on bowl, then wait for carrot to be placed on tray.",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I'll place the cucumber onto the tray first, then handle the carrot.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I'll place the cucumber onto the tray, then the carrot. I'm holding carrot at counter.",
+   "release": null
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I'll place the carrot onto the tray. I'm holding carrot at counter.",
+   "release": null
+  },
+  {
+   "tick": 7,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_next_to"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_next_to"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place cucumber onto the tray first, then I'll free the carrot. agent_1, you hold cucumber so you'll need to place it on the tray.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place cucumber onto tray, then help with carrot and bowl.",
+   "release": null
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_in_receptacle"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will move cucumber from tray to tray; bowl from tray to tray; then help agent_0 move carrot to tray.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I'm ready to help place carrot from agent_0's hand onto the tray",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I'm holding carrot at counter. I'll place it on tray next. After that, I'll handle cucumber. Will you handle bowl?",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I'll place carrot on tray. agent_1, when free, place bowl on tray. Then move cucumber to tray.",
+   "release": null
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I'm placing cucumber from my hand onto the tray.",
+   "release": null
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I hold carrot at counter. Wait for agent_1 to release cucumber.-agent_1, place bowl on tray while waiting.",
+   "release": null
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place cucumber from counter onto the tray.",
+   "release": null
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place the carrot onto the bowl on the tray.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "open_sliding_part"
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 4,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "navigate_to_fixture"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 7,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 1,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "pick_up_object"
+  },
+  {
+   "tick": 2,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place cucumber on tray.",
+   "release": null
+  },
+  {
+   "tick": 2,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will wait for agent_1 to release cucumber, then I'll pick it up and place on tray.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "read",
+   "seqs": [
+    0
+   ]
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "read",
+   "seqs": [
+    1
+   ]
+  },
+  {
+   "tick": 3,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place cucumber on tray.",
+   "release": null
+  },
+  {
+   "tick": 3,
+   "agent": "agent_0",
+   "event": "act",
+   "tool": "wait_for_signal"
+  },
+  {
+   "tick": 4,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 5,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_surface"
+  },
+  {
+   "tick": 6,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I am at counter with cucumber. Waiting for agent_0 to let go so I can move or re-dock.",
+   "release": null
+  },
+  {
+   "tick": 7,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "get_image"
+  },
+  {
+   "tick": 8,
+   "agent": "agent_1",
+   "event": "post",
+   "text": "I will place cucumber on tray.",
+   "release": null
+  }
+ ],
+ [
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will place cucumber onto the tray.",
+   "release": null
+  },
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  }
+ ]
+]

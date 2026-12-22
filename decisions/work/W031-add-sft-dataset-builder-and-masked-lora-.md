@@ -7,9 +7,9 @@ agent: Antigravity
 closes: [T030]
 files: ["train_sft.py", "tests/test_train_sft.py", "benchmarks/2026-12-20-sft-star-16/adapter_config.json", "benchmarks/2026-12-20-sft-star-16/sft_plan.json", "benchmarks/2026-12-20-sft-star-16/training_log.json"]
 depends_on: [W007, W030]
-verified: {"W007": "3c2d9191f4", "W030": "b527a89a45", "T030": "56daa51250"}
+verified: {"W007": "8d57638439", "W030": "38ffd55562", "T030": "56daa51250"}
 test_result: "5/5 pass (pytest)"
-tested_fp: "a6c942a060"
+tested_fp: "a6fbeb18fe"
 ---
 
 ## Work
@@ -34,3 +34,5 @@ tested_fp: "a6c942a060"
 - 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W007@3c2d91, W030@8c9fb6, T030@56daa5; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Read against the D023 changes in star.py, train_sft.py and curriculum.py. Runs without a resume plan behave as before. (against W007@3c2d91, W030@ddbc99, T030@56daa5; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W007@3c2d91, W030@b527a8, T030@56daa5; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the star.py and train_sft.py change: the plan is stored and trained, and runs without a plan behave as before. (against W007@3c2d91, W030@d59f51, T030@56daa5; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W007@8d5763, W030@38ffd5, T030@56daa5; tests 5/5 pass (pytest))

@@ -1,0 +1,15 @@
+[
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_009",
+  "source_run": "c1-4b-plain-add_sugar_cubes",
+  "source_episode": 2,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 cannot pick up sugar_cube_2; it is already held by agent_1."
+  }
+ }
+]

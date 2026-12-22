@@ -9,7 +9,7 @@ files: ["serve.py", "tests/test_serve.py"]
 depends_on: [W011]
 verified: {"W011": "60eba2d131", "T011": "997cfa09be"}
 test_result: "5/5 pass (pytest)"
-tested_fp: "3f845601b2"
+tested_fp: "64bc8eef7f"
 ---
 
 ## Work
@@ -29,3 +29,4 @@ Nothing on a pod changes until the next paid run. The stopped pod still has the 
 - 2026-12-20 by Claude (SDMAS session): serve.py unchanged; upstream change does not touch serving. (against W011@60eba2, T011@997cfa; tests 5/5 pass (pytest))
 - 2026-12-20 by Antigravity: Re-checked upstream W011; serve.py unchanged. (against W011@60eba2, T011@997cfa; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W011@60eba2, T011@997cfa; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against serve.py: the 2B command is unchanged, and a model argument was added. (against W011@60eba2, T011@997cfa; tests 5/5 pass (pytest))

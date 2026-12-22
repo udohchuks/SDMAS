@@ -85,19 +85,19 @@ class TestSftFixes(unittest.TestCase):
         trace = clean_trace()
         run, data = root / "run", root / "data"
         run.mkdir()
-        scene = data / "lemon_seasoning_fish" / "t0"
+        scene = data / "add_lemon_to_fish" / "t0"
         scene.mkdir(parents=True)
         (scene / "original_trajectory.json").write_text(json.dumps(
             {"composite_task": trace["composite_task"], "initial_state": trace["initial_state"]}))
         trajs, logs, boards, captured = [], [], [], []
         for ep, (steps, turns) in enumerate(runs):
-            key = {"task_name": "lemon_seasoning_fish", "trajectory_id": "t0"}
+            key = {"task_name": "add_lemon_to_fish", "trajectory_id": "t0"}
             trajs.append({**key, "steps": steps})
             logs.append([{**t, "board_episode": ep} for t in turns])
             boards.append([{"agent": t["agent"],
                             "event": "post" if t["attempts"][-1]["tool"] == "communicate" else "act"}
                            for t in turns])
-            captured += [{**t, "episode": ep, "task": "lemon_seasoning_fish", "trajectory_id": "t0",
+            captured += [{**t, "episode": ep, "task": "add_lemon_to_fish", "trajectory_id": "t0",
                           "messages": [], "image_paths": [], "tool_schemas": []} for t in turns]
         (run / "live_sim_trajectories.jsonl").write_text("\n".join(map(json.dumps, trajs)))
         (run / "star_log.json").write_text(json.dumps(logs))

@@ -7,7 +7,7 @@ agent: Claude (SDMAS session)
 closes: [T012]
 files: ["look_once.py", "tests/test_look_once.py"]
 depends_on: [W012]
-verified: {"W012": "e5e668c4e1", "T012": "093753c0c8"}
+verified: {"W012": "2497abd6f5", "T012": "093753c0c8"}
 test_result: "5/5 pass (pytest)"
 tested_fp: "63dab2d68d"
 ---
@@ -29,3 +29,4 @@ The live rerun of the 36-episode baseline is stored as its own benchmark run.
 - 2026-12-20 by Claude (SDMAS session): look_once.py finds the user turn anywhere and refuses full mode (T025). Picture and act-now rules unchanged. (against W012@0e1b73, T012@093753; tests 5/5 pass (pytest))
 - 2026-12-20 by Antigravity: Re-checked look_once.py after T025: handles last message being user turn and refuses full mode. (against W012@0e1b73, T012@093753; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W012@e5e668, T012@093753; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the W036 and W037 diff. None of its files changed, only a record it builds on. (against W012@2497ab, T012@093753; tests 5/5 pass (pytest))

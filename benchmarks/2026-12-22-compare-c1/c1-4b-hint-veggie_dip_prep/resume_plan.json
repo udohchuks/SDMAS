@@ -1,0 +1,506 @@
+[
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_037",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 0,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_next_to",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding carrot before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_037",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 1,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_1 must be holding carrot before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_037",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 3,
+  "level": 2,
+  "replay": {
+   "agent_0": [
+    {
+     "reply": "<tool_call>\n{\"name\":\"place_on_object\",\"arguments\":{\"object_id\":\"bowl\",\"support_object_id\":\"tray\"}}\n</tool_call>",
+     "plan": "Plan: bowl -> tray; cucumber -> tray; carrot -> tray",
+     "read": false
+    }
+   ]
+  },
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding carrot before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_037",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 4,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding bowl."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_037",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 5,
+  "level": 2,
+  "replay": {},
+  "refused": null
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_037",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 6,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding bowl."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_038",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 8,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_surface",
+   "reason": "resource conflict: another agent holds a required resource"
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_038",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 9,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "ObjectStateSemanticValidationError: pick_up_object requires cucumber to start at counter."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_038",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 10,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding cucumber before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_038",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 11,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding carrot before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_038",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 12,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "wait_for_signal",
+   "reason": "WaitSignalSemanticValidationError: wait_for_signal about must be an exact symbolic object or fixture ID."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_038",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 13,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_1 must be holding carrot before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_038",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 14,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_1 must be holding carrot before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_038",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 15,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding bowl before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_039",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 16,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "ValueError: Fixture 'microwave_main_group' has receptacle/interior semantics; use place_in_receptacle instead."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_039",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 17,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding carrot."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_039",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 18,
+  "level": 2,
+  "replay": {
+   "agent_0": [
+    {
+     "reply": "<tool_call>\n{\"name\":\"get_image\",\"arguments\":{\"views\":[\"agentview_center\",\"wrist\"]}}\n</tool_call>",
+     "plan": "Plan: bowl -> tray; cucumber -> tray",
+     "read": false
+    },
+    {
+     "reply": "<tool_call>\n{\"name\":\"pick_up_object\",\"arguments\":{\"object_id\":\"cucumber\",\"source_id\":\"tray\"}}\n</tool_call>",
+     "plan": "Plan: cucumber -> tray; carrot -> tray; bowl -> tray",
+     "read": false
+    }
+   ],
+   "agent_1": [
+    {
+     "reply": "<tool_call>\n{\"name\":\"get_image\",\"arguments\":{\"views\":[\"room_view\"]}}\n</tool_call>",
+     "plan": "Plan: bowl -> tray; cucumber -> tray; carrot -> tray",
+     "read": false
+    },
+    {
+     "reply": "<tool_call>\n{\"name\":\"place_on_object\",\"arguments\":{\"object_id\":\"bowl\",\"support_object_id\":\"tray\"}}\n</tool_call>",
+     "plan": "Plan: bowl -> tray; cucumber -> tray; carrot -> tray",
+     "read": false
+    }
+   ]
+  },
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_object",
+   "reason": "ValueError: Unknown object_id: 'counter_1_main_group'"
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_039",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 19,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_1 must be holding carrot before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_039",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 20,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_object",
+   "reason": "HeldObjectSemanticValidationError: agent_1 must be holding bowl before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_039",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 21,
+  "level": 2,
+  "replay": {
+   "agent_0": [
+    {
+     "reply": "<tool_call>\n{\"name\":\"pick_up_object\",\"arguments\":{\"object_id\":\"carrot\",\"source_id\":\"tray\"}}\n</tool_call>",
+     "plan": "Plan: carrot -> place_on_object; cucumber -> place_on_object; bowl -> place_on_object",
+     "read": false
+    }
+   ],
+   "agent_1": [
+    {
+     "reply": "<tool_call>\n{\"name\":\"get_image\",\"arguments\":{\"views\":[\"top_view\",\"room_view\"]}}\n</tool_call>",
+     "plan": "Plan: cucumber -> counter; carrot -> counter; bowl -> counter",
+     "read": false
+    },
+    {
+     "reply": "<tool_call>\n{\"name\":\"place_on_object\",\"arguments\":{\"object_id\":\"bowl\",\"support_object_id\":\"tray\"}}\n</tool_call>",
+     "plan": "Plan: bowl -> tray; carrot -> tray; cucumber -> tray",
+     "read": false
+    }
+   ]
+  },
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding bowl before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_039",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 22,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_object",
+   "reason": "HeldObjectSemanticValidationError: agent_1 must be holding carrot before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_040",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 25,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "give_space",
+   "reason": "NavigationSemanticValidationError: agent_1 is at tray and must use navigate_to_fixture to reach counter before using give_space."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_040",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 26,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "ValueError: Fixture 'microwave_main_group' has receptacle/interior semantics; use place_in_receptacle instead."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_040",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 29,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_next_to",
+   "reason": "HeldObjectSemanticValidationError: agent_1 must be holding carrot before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_040",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 31,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding tray before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_041",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 32,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding cucumber before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_041",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 33,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding cucumber before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_041",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 34,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_object",
+   "reason": "HeldObjectSemanticValidationError: agent_1 must be holding bowl before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_041",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 35,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding carrot before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_041",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 36,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_object",
+   "reason": "ValueError: Unknown object_id: 'cab_1_main_group'"
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_041",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 38,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding carrot before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_041",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 39,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding carrot."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_042",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 44,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_object",
+   "reason": "ValueError: Unknown object_id: 'cab_1_main_group'"
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_042",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 45,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_1 must be holding carrot before placing it."
+  }
+ },
+ {
+  "task": "veggie_dip_prep",
+  "trajectory_id": "start_042",
+  "source_run": "c1-4b-plain-veggie_dip_prep",
+  "source_episode": 47,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_object",
+   "reason": "ValueError: Unknown object_id: 'counter_1_main_group'"
+  }
+ }
+]

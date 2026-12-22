@@ -7,7 +7,7 @@ agent: Claude (SDMAS session)
 closes: [T012]
 files: ["benchmarks/2026-12-20-baseline-plain-fixed-server/manifest.json", "benchmarks/2026-12-20-baseline-plain-fixed-server/scores.json", "benchmarks/2026-12-20-baseline-plain-fixed-server/summary.md", "benchmarks/2026-12-20-baseline-plain-fixed-server/trajectories.jsonl", "benchmarks/2026-12-20-look-once-prompted-qwen35-2b/manifest.json", "benchmarks/2026-12-20-look-once-prompted-qwen35-2b/scores.json", "benchmarks/2026-12-20-look-once-prompted-qwen35-2b/summary.md", "benchmarks/2026-12-20-look-once-prompted-qwen35-2b/trajectories.jsonl", "benchmarks/README.md"]
 depends_on: [W013]
-verified: {"W013": "460c68ed23", "T012": "093753c0c8"}
+verified: {"W013": "177516ecba", "T012": "093753c0c8"}
 test_result: "5/5 pass (pytest)"
 tested_fp: "01b5b56e74"
 ---
@@ -27,3 +27,4 @@ The opening handshake now causes most rejections. The first four D013 runs lacke
 - 2026-12-20 by Claude (SDMAS session): Stored benchmark unchanged; look_once fix does not alter recorded runs. (against W013@9e50e0, T012@093753; tests 5/5 pass (pytest))
 - 2026-12-20 by Antigravity: Re-checked upstream W013; archived look-once runs unchanged. (against W013@9e50e0, T012@093753; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W013@460c68, T012@093753; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the W036 and W037 diff. None of its files changed, only a record it builds on. (against W013@177516, T012@093753; tests 5/5 pass (pytest))

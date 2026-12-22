@@ -27,6 +27,11 @@ Shared by all runs unless a row says otherwise: Qwen/Qwen3.5-2B, untrained, bflo
 | 15 | 2026-12-22-curriculum-r1 | Start one move from the goal (D020). 14 starts, 8 attempts each, no retries | 112 | 5 | 1 | $0.28 |
 | 16 | 2026-12-22-curriculum-r2 | Prompt line that says what each robot holds (D022). Same seeds | 112 | 8 | 3 | $0.26 |
 | 17 | 2026-12-22-curriculum-h1 | Failed attempts of run 16 again, with a hint (D023, level 2) | 103 | 7 | 2 | $0.47 |
+| 18 | 2026-12-22-compare-c1, 2B plain | Own state and names (D027), plan line (D024) and forced call (D026), all at once. Seeds of run 16. The new 2B baseline | 112 | 19 | 3 | $0.38 for 18 to 22 |
+| 19 | 2026-12-22-compare-c1, 4B plain | Same as 18 with Qwen3.5-4B (D028) | 112 | 47 | 28 | |
+| 20 | 2026-12-22-compare-c1, 2B hinted | Failed attempts of 18 again, level 2 | 93 | 20 | 5 | |
+| 21 | 2026-12-22-compare-c1, 4B hinted | Failed attempts of 19 again, level 2. A first try was thrown out after a server crash | 65 | 19 | 11 | |
+| 22 | 2026-12-22-compare-c1/d030-check | 52 new starts (D030) with their known last move, no model | 52 | 52 | 52 | |
 
 Run 17's cost covers the whole pod session, with setup and a training test. The costs of 15 and 16 are estimates from pod time. Small probes without the simulator: `claim-delivery-cycles.json`, `claim-nudge-probe.json`, `public-board-probe.json`.
 
@@ -45,11 +50,12 @@ Run 17 only holds attempts that failed in run 16, so its rate is not a fair pair
 - Runs 4 to 9: full tasks give 0 finishes, so there is nothing to learn from. This led to near-finish starts (D020).
 - Run 15: in 84 of 112 attempts the robot that held the last object never tried to place it. This led to the holding line (D022).
 - Run 16: 71 of 112. The small gain could be chance. In alcohol the text says "dining counter" and the ID is `dining_table`. This led to hints that name unmet conditions in IDs (D023).
+- Runs 18 to 21: the 4B finished 47 of 112 against 19 for the 2B, and has a clean finish in every task. Per task in `2026-12-22-compare-c1/summary.md`. The model for training is not chosen yet.
 - Run 17: hints gave no gain. About 12% of replies in runs 16 and 17 end before they name a move. This led to D026.
 
 ## Training
 
-No trained model has been evaluated yet. Training opens only when every practised task has a clean finish. Alcohol has none.
+No trained model has been evaluated yet. Training opens only when every practised task has a clean finish. The 2B has none in alcohol. The 4B has one or more in all three. The plan filter (D024) leaves 18 usable moves from runs 19 and 21.
 Examples available from runs 15 to 17: 37 draws, 18 distinct prompts, 11 distinct replies. Veggie 26, sugar 11, alcohol 0. D025 sets limits and a check for memorising.
 
 ## Corrections

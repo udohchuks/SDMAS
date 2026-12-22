@@ -7,7 +7,7 @@ agent: Claude (SDMAS session)
 closes: [T005]
 files: ["extract.py", "tests/test_extract.py"]
 depends_on: [W003]
-verified: {"W003": "3f0115df00", "T005": "b6a4dacf88"}
+verified: {"W003": "25ee412b79", "T005": "b6a4dacf88"}
 test_result: "7/7 pass (pytest)"
 tested_fp: "11a84446c1"
 ---
@@ -31,3 +31,4 @@ The bundled RoboTalk fixture breaks the release protocol at step 9, so it is not
 - 2026-12-21 by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W003@5b0699, T005@b6a4da; tests 7/7 pass (unittest))
 - 2026-12-22 by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W003@575564, T005@b6a4da; tests 7/7 pass (pytest))
 - 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W003@3f0115, T005@b6a4da; tests 7/7 pass (pytest))
+- 2026-12-22 by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W003@25ee41, T005@b6a4da; tests 7/7 pass (pytest))

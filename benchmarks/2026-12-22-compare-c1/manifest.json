@@ -1,0 +1,46 @@
+{
+  "name": "compare-c1",
+  "backend": "vllm",
+  "models": [
+    "Qwen/Qwen3.5-2B",
+    "Qwen/Qwen3.5-4B"
+  ],
+  "trained": false,
+  "decision": "D028, with D024, D026 and D027 active together",
+  "plain": [
+    "2026-12-22T11:18:05Z",
+    "2026-12-22T11:30:37Z"
+  ],
+  "hint_2b_ended": "2026-12-22T11:34:01Z",
+  "hint_4b_rerun_started": "2026-12-22T11:34:50Z",
+  "cost_usd": 0.38,
+  "cost_note": "Balance change for the whole pod session, read after the pod stopped. Setup, a 14-start smoke run, the crash and the 3D check of the D030 starts are included.",
+  "pod": {
+    "id": "9bsn8wrfuxtpeb",
+    "gpu": "NVIDIA A40",
+    "usd_per_hour": 0.59
+  },
+  "robotalk_revision": "f853248dfdadd1bb09639c528ad65ecfda26adb9",
+  "dataset": "none: 14 moved starts from splits/curriculum_starts.json",
+  "tasks": [
+    "add_sugar_cubes",
+    "veggie_dip_prep",
+    "alcohol_serving_prep"
+  ],
+  "split": {
+    "test": "sealed, not run"
+  },
+  "settings": {
+    "entry": "star.py, see cmp.sh and rehint.sh",
+    "attempts_per_start": 8,
+    "max_retries": 0,
+    "base_seed_plain": 20261222,
+    "base_seed_hint": 20261223,
+    "temperature": 1.0,
+    "max_new_tokens": 256,
+    "hint_level": 2,
+    "server": "vllm 0.35.0 via serve.py, both models on one card, gpu-memory-utilization 0.36 each"
+  },
+  "full_copy": "../runs/2026-12-22-compare-c1/part1.tgz and part2.tgz (outside git: pictures, prompts, server logs, smoke run, crashed run)",
+  "code": "working tree on top of 6c916e4"
+}

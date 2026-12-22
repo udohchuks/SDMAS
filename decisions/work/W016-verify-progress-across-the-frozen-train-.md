@@ -7,9 +7,9 @@ agent: Codex
 closes: [T014]
 files: ["progress.py", "extract.py", "tests/test_split_progress.py"]
 depends_on: [W003, W005]
-verified: {"W003": "3f0115df00", "W005": "1064804e70", "T014": "90f7e4ca30"}
+verified: {"W003": "25ee412b79", "W005": "ef701e7fe6", "T014": "90f7e4ca30"}
 test_result: "4/4 pass (pytest)"
-tested_fp: "b266bce86b"
+tested_fp: "43994d65ea"
 ---
 
 ## Work
@@ -30,3 +30,4 @@ Symbolic tests only. The original steak example repeats give_space and fails at 
 - 2026-12-21 by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W003@5b0699, W005@ae4620, T014@90f7e4; tests 4/4 pass (unittest))
 - 2026-12-22 by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W003@575564, W005@5ea404, T014@90f7e4; tests 4/4 pass (pytest))
 - 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W003@3f0115, W005@106480, T014@90f7e4; tests 4/4 pass (pytest))
+- 2026-12-22 by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W003@25ee41, W005@ef701e, T014@90f7e4; tests 4/4 pass (pytest))

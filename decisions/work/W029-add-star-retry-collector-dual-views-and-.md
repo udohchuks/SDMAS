@@ -7,9 +7,9 @@ agent: Antigravity
 closes: [T028]
 files: ["star.py", "tests/test_star.py", "benchmarks/2026-12-20-star-probe-1/board_log.json", "benchmarks/2026-12-20-star-probe-1/live_sim_metrics.json", "benchmarks/2026-12-20-star-probe-1/live_sim_trajectories.jsonl", "benchmarks/2026-12-20-star-probe-1/star_log.json", "benchmarks/2026-12-20-star-probe-1/summary.md"]
 depends_on: [W005, W007, W024, W028]
-verified: {"W005": "1064804e70", "W007": "3c2d9191f4", "W024": "d6ff01fd39", "W028": "a3b3560c0a", "T028": "64331b7ba4"}
+verified: {"W005": "ef701e7fe6", "W007": "8d57638439", "W024": "166b6f0d71", "W028": "13a83ac31c", "T028": "64331b7ba4"}
 test_result: "8/8 pass (pytest)"
-tested_fp: "4c72b87b76"
+tested_fp: "149b09be89"
 ---
 
 ## Work
@@ -43,3 +43,5 @@ tested_fp: "4c72b87b76"
 - 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W005@106480, W007@3c2d91, W024@5760af, W028@c44ac9, T028@64331b; tests 8/8 pass (pytest))
 - 2026-12-22 by Claude: Read against the D023 changes in star.py, train_sft.py and curriculum.py. Runs without a resume plan behave as before. (against W005@106480, W007@3c2d91, W024@5760af, W028@c44ac9, T028@64331b; tests 8/8 pass (pytest))
 - 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W005@106480, W007@3c2d91, W024@d6ff01, W028@a3b356, T028@64331b; tests 8/8 pass (pytest))
+- 2026-12-22 by Claude: Read against the star.py and train_sft.py change: the plan is stored and trained, and runs without a plan behave as before. (against W005@106480, W007@3c2d91, W024@d78080, W028@353e93, T028@64331b; tests 8/8 pass (pytest))
+- 2026-12-22 by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W005@ef701e, W007@8d5763, W024@166b6f, W028@13a83a, T028@64331b; tests 8/8 pass (pytest))

@@ -7,9 +7,9 @@ agent: Antigravity
 closes: [T027]
 files: ["liveboard.py", "extract.py", "claim.py", "tests/test_liveboard.py", "tests/test_extract.py"]
 depends_on: [W023, W024, W025]
-verified: {"W023": "ad1805f3f5", "W024": "d6ff01fd39", "W025": "60ccb589ea", "T027": "794c2dbd73"}
+verified: {"W023": "b8b92e8375", "W024": "166b6f0d71", "W025": "37d9b07f97", "T027": "794c2dbd73"}
 test_result: "5/5 pass (pytest)"
-tested_fp: "da788561f0"
+tested_fp: "d781ce1613"
 ---
 
 ## Work
@@ -34,3 +34,5 @@ tested_fp: "da788561f0"
 - 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W023@f92878, W024@c26bb1, W025@c1dc3e, T027@794c2d; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W023@f435b1, W024@5760af, W025@7b06ba, T027@794c2d; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W023@ad1805, W024@d6ff01, W025@60ccb5, T027@794c2d; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the claim.py change: its own functions are unchanged. fact_lines replaces holding_line and adapt adds the plan request. (against W023@409dfd, W024@d78080, W025@451783, T027@794c2d; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W023@b8b92e, W024@166b6f, W025@37d9b0, T027@794c2d; tests 5/5 pass (pytest))

@@ -25,6 +25,7 @@ import liveboard
 import look_once
 import progress
 import sampler
+import turn_form
 
 SPLIT = Path(__file__).resolve().parent / "splits" / "sdmas_5_1_3.json"
 DEFAULT_MAX_RETRIES = 3
@@ -54,7 +55,7 @@ def check_collection_tasks(tasks, allow_dev=False):
 
 def target_state_hint(composite_task, state):
     """Names of unsatisfied milestone conditions for a task state, or empty list."""
-    rules = progress.MILESTONES.get(composite_task, {})
+    rules = progress.rules_for(composite_task)
     snap = progress.snapshot(state) if hasattr(state, "objects") else state
     missing = []
     for name, (_, holds) in rules.items():
@@ -205,7 +206,7 @@ def reached_milestones(trace, trail):
     from robotalk.tasks.specs import load_task_spec
     spec = load_task_spec(trace["composite_task"])
     states = [trace["initial_state"], *(c["after"] for c in trail["commits"])]
-    rules = progress.MILESTONES[trace["composite_task"]]
+    rules = progress.rules_for(trace["composite_task"])
     out = set()
     for name, (_, holds) in rules.items():
         if any(holds(s) for s in states):
@@ -229,6 +230,12 @@ def first_attempt_mastery(episodes, previous=None):
     """Estimate mastery strictly from pre-retry (attempt 0) outcomes."""
     raw = [{m: info["first_attempt"] for m, info in ep.items()} for ep in episodes]
     return sampler.mastery(raw, previous=previous)
+
+
+# D013 T037 W038
+def server_failed(record):
+    """Whether the model server failed during an attempt. RoboTalk logs that as a refused call."""
+    return any(str(s.get("reason") or "").startswith("RuntimeError: vLLM") for s in record.get("steps", []))
 
 
 def summary_stats(records):
@@ -299,9 +306,9 @@ def repeated_episodes(select, attempts):
 
 # D006 D008 D019 T031 W032
 def attempt_request(feature, board_text, offer_read, attempt=0, cue=None, hint=None,
-                    holding=None):
+                    facts=None):
     """The prompt for one attempt. Without cue and hint, attempt 0 is the stored training prompt."""
-    req = claim.adapt(feature, board_text, offer_read and attempt == 0, holding)
+    req = claim.adapt(feature, board_text, offer_read and attempt == 0, facts)
     user = next(m for m in reversed(req["messages"]) if m["role"] == "user")
     for text in (cue, hint):
         if text:
@@ -334,6 +341,7 @@ def capture_record(*, episode, task, trajectory_id, tick, step_index, agent,
         "image_paths": list(clean_req.get("image_paths", [])),
         "tool_schemas": deepcopy(clean_req.get("tool_schemas", [])),
         "reply": str(reply) if reply is not None else "",
+        "plan": turn_form.plan_of(reply),  # D024 T035 W036
         "resolved": bool(resolved),
         "assisted": bool(assisted),
         "hint_used": hint_used,
@@ -382,6 +390,7 @@ def build_sft_examples(unit, turns_by_step, view="prevention"):
                 "image_paths": list(turn.get("image_paths", [])),
                 "tool_schemas": deepcopy(turn.get("tool_schemas", [])),
                 "target_text": str(turn["reply"]),
+                "plan": turn.get("plan", ""),
             })
     return out
 
@@ -585,7 +594,7 @@ def main():
         mirror = state_box["mirror"]
         composite = mirror.validator.composite_task if mirror is not None else None
         cur_state = mirror.runtime_state if mirror is not None else None
-        holding = claim.holding_line(cur_state)  # D022 T033 W034
+        facts = claim.fact_lines(cur_state, actor)  # D022 D027 T035 W036
 
         stored = resumer.next_replay(ep, actor, str(feature.get("trajectory_id") or "")) if resumer else None
         help_text = resumer.hint(ep, actor, composite, cur_state) if resumer and not stored else None
@@ -633,8 +642,9 @@ def main():
             """D023 T034 W035: give back a stored reply, and store its prompt as it is now."""
             if offer_read and stored["read"]:
                 return '<tool_call>\n{"name": "read_messages", "arguments": {}}\n</tool_call>'
-            clean_req = attempt_request(feature, board_text, False, holding=holding)
-            res = collect_turn(actor, lambda attempt, hint: stored["reply"],
+            clean_req = attempt_request(feature, board_text, False, facts=facts)
+            res = collect_turn(actor, lambda attempt, hint: live._GeneratedPolicyText(
+                stored["reply"], reasoning_text=stored.get("plan", "")),
                                lambda r: validate_reply(actor, r, has_images=bool(feature.get("image_paths"))),
                                max_retries=0)
             _record_turn(res, None, clean_req, _copy_images(clean_req.get("image_paths", []), ep, turn, actor))
@@ -646,17 +656,17 @@ def main():
             first_reply = None
             if offer_read:
                 first_reply = _call_with_seed(
-                    attempt_request(feature, board_text, True, cue=cue, holding=holding), -1)
+                    attempt_request(feature, board_text, True, cue=cue, facts=facts), -1)
                 if liveboard.tool_call(first_reply)[0] == "read_messages":
                     return first_reply
 
-            clean_req = attempt_request(feature, board_text, offer_read, holding=holding)
+            clean_req = attempt_request(feature, board_text, offer_read, facts=facts)
             copied_imgs = _copy_images(clean_req.get("image_paths", []), ep, turn, actor)
 
             def ask_retry(attempt, hint):
                 if attempt == 0 and first_reply is not None:
                     return first_reply
-                req = attempt_request(feature, board_text, offer_read, attempt, cue, hint, holding)
+                req = attempt_request(feature, board_text, offer_read, attempt, cue, hint, facts)
                 return _call_with_seed(req, attempt)
 
             res = collect_turn(
@@ -689,6 +699,7 @@ def main():
             patch.object(live.VllmPolicy, "replay_call_count", property(
                 lambda self: resumer.replayed(state_box["episode"]) if resumer else 0), create=True), \
             patch.object(live.FsmMirror, "__init__", mirror_init), \
+            patch.object(live, "urllib_request", turn_form.forced(live.urllib_request)), \
             patch.object(scheduling, "ConcurrentScheduler", liveboard.ticking(scheduling.ConcurrentScheduler, board)), \
             patch.object(live.AgentRuntime, "deliver", liveboard.private_deliver(live.AgentRuntime.deliver, board)), \
             patch.object(sys, "argv", argv):
@@ -702,6 +713,11 @@ def main():
                 (Path(out_dir) / "sft_turns.jsonl").write_text(
                     "".join(json.dumps(r) + "\n" for r in state_box["captured"]), encoding="utf8"
                 )
+    played = Path(out_dir) / "live_sim_trajectories.jsonl" if out_dir else None
+    if played and played.exists():
+        failed = sum(server_failed(json.loads(l)) for l in played.read_text(encoding="utf8").splitlines() if l)
+        if failed:
+            raise SystemExit(f"the model server failed in {failed} attempts of {out_dir}. Play this run again.")
 
 
 if __name__ == "__main__":

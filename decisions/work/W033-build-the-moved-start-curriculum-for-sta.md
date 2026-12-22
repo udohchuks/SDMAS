@@ -7,9 +7,9 @@ agent: Claude
 closes: [T032]
 files: ["curriculum.py", "splits/curriculum_starts.json", "star.py", "train_sft.py", "extract.py", "progress.py", "evaluate.py", "tests/test_curriculum.py", "benchmarks/2026-12-22-curriculum-r1/add_sugar_cubes/board_log.json", "benchmarks/2026-12-22-curriculum-r1/add_sugar_cubes/live_sim_metrics.json", "benchmarks/2026-12-22-curriculum-r1/add_sugar_cubes/live_sim_trajectories.jsonl", "benchmarks/2026-12-22-curriculum-r1/add_sugar_cubes/star_log.json", "benchmarks/2026-12-22-curriculum-r1/alcohol_serving_prep/board_log.json", "benchmarks/2026-12-22-curriculum-r1/alcohol_serving_prep/live_sim_metrics.json", "benchmarks/2026-12-22-curriculum-r1/alcohol_serving_prep/live_sim_trajectories.jsonl", "benchmarks/2026-12-22-curriculum-r1/alcohol_serving_prep/star_log.json", "benchmarks/2026-12-22-curriculum-r1/manifest.json", "benchmarks/2026-12-22-curriculum-r1/play.sh", "benchmarks/2026-12-22-curriculum-r1/r1-report.txt", "benchmarks/2026-12-22-curriculum-r1/serve.sh", "benchmarks/2026-12-22-curriculum-r1/smoke.log", "benchmarks/2026-12-22-curriculum-r1/veggie_dip_prep/board_log.json", "benchmarks/2026-12-22-curriculum-r1/veggie_dip_prep/live_sim_metrics.json", "benchmarks/2026-12-22-curriculum-r1/veggie_dip_prep/live_sim_trajectories.jsonl", "benchmarks/2026-12-22-curriculum-r1/veggie_dip_prep/star_log.json"]
 depends_on: [W032]
-verified: {"W032": "d18bb45575", "T032": "bb4b460400"}
+verified: {"W032": "406db26295", "T032": "bb4b460400"}
 test_result: "12/12 pass (pytest)"
-tested_fp: "a7e5f6c1ee"
+tested_fp: "deea06e12c"
 ---
 
 ## Work
@@ -41,3 +41,5 @@ tested_fp: "a7e5f6c1ee"
 - 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W032@99de6c, T032@bb4b46; tests 12/12 pass (pytest))
 - 2026-12-22 by Claude: Read against the D023 changes in star.py, train_sft.py and curriculum.py. Runs without a resume plan behave as before. (against W032@0b1e7d, T032@bb4b46; tests 12/12 pass (pytest))
 - 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W032@d18bb4, T032@bb4b46; tests 12/12 pass (pytest))
+- 2026-12-22 by Claude: Read against the star.py and train_sft.py change: the plan is stored and trained, and runs without a plan behave as before. (against W032@ecb968, T032@bb4b46; tests 12/12 pass (pytest))
+- 2026-12-22 by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W032@406db2, T032@bb4b46; tests 12/12 pass (pytest))

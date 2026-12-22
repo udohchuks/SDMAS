@@ -28,7 +28,7 @@ PLAN = "resume_plan.json"
 
 def unmet(composite_task, state):
     """The goal conditions that do not hold yet, in symbolic IDs."""
-    rules = progress.MILESTONES.get(composite_task, {})
+    rules = progress.rules_for(composite_task)
     snap = progress.snapshot(state) if hasattr(state, "objects") else state
     out = []
     for name, (kind, holds) in rules.items():
@@ -146,7 +146,7 @@ def plan_run(run_dir, dataset_root, level):
             n = nth[s["agent"]] = nth.get(s["agent"], -1) + 1
             if k in keep:
                 replay.setdefault(s["agent"], []).append(
-                    {"reply": turns[k]["reply"], "read": n < len(reads[s["agent"]]) and reads[s["agent"]][n]})
+                    {"reply": turns[k]["reply"], "plan": turns[k].get("plan", ""), "read": n < len(reads[s["agent"]]) and reads[s["agent"]][n]})
         items.append({"task": tr["task_name"], "trajectory_id": tr["trajectory_id"], "source_run": run.name,
                       "source_episode": ep, "level": level, "replay": replay, "refused": refused})
     return items

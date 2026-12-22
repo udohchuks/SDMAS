@@ -1,0 +1,405 @@
+[
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_038",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 0,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding cup."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_038",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 1,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding cup before placing it."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_038",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 2,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "give_space",
+   "reason": "NavigationSemanticValidationError: agent_0 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using give_space."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_038",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 3,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding cup."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_038",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 4,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_surface",
+   "reason": "NavigationSemanticValidationError: agent_1 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using place_on_surface."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_038",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 5,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding cup."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_038",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 6,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_under",
+   "reason": "NavigationSemanticValidationError: agent_1 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using place_under."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_038",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 7,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "open_hinged_part",
+   "reason": "NavigationSemanticValidationError: agent_0 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using open_hinged_part."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_039",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 8,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "open_hinged_part",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must place alcohol before using open_hinged_part."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_039",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 9,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_in_receptacle",
+   "reason": "ValueError: Fixture 'dining_dining_group' has exposed surface semantics; use place_on_surface instead."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_039",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 10,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_in_receptacle",
+   "reason": "NavigationSemanticValidationError: agent_1 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using place_in_receptacle."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_039",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 11,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "open_hinged_part",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must place alcohol before using open_hinged_part."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_039",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 12,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "open_hinged_part",
+   "reason": "NavigationSemanticValidationError: agent_1 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using open_hinged_part."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_039",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 13,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "open_hinged_part",
+   "reason": "NavigationSemanticValidationError: agent_1 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using open_hinged_part."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_039",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 14,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_1 cannot pick up alcohol; it is already held by agent_0."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_039",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 15,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_next_to",
+   "reason": "ToolArgumentSemanticValidationError: place_next_to requires exactly one of ['reference_object_id', 'reference_fixture_id']."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_040",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 16,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding alcohol before placing it."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_040",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 17,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_in_receptacle",
+   "reason": "NavigationSemanticValidationError: agent_0 is at dining_table and must use navigate_to_fixture to reach one of cabinet_parent_counter, cab before using place_in_receptacle."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_040",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 18,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_surface",
+   "reason": "NavigationSemanticValidationError: agent_1 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using place_on_surface."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_040",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 19,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "close_hinged_part",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must place cup before using close_hinged_part."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_040",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 20,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "open_hinged_part",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must place cup before using open_hinged_part."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_040",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 21,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "open_hinged_part",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must place cup before using open_hinged_part."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_040",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 22,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "give_space",
+   "reason": "NavigationSemanticValidationError: agent_0 is at dining_table and must use navigate_to_fixture to reach one of cab, cabinet_parent_counter before using give_space."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_040",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 23,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "open_hinged_part",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must place cup before using open_hinged_part."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_041",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 24,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding alcohol before placing it."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_041",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 25,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "NavigationSemanticValidationError: agent_0 is at unknown location and must use navigate_to_fixture to reach agent_1_hold before using pick_up_object."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_041",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 27,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 cannot pick up alcohol; it is already held by agent_1."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_041",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 28,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "NavigationSemanticValidationError: agent_0 is at dining_table and must use navigate_to_fixture to reach one of cabinet_parent_counter, cab before using pick_up_object."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_041",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 29,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 cannot pick up alcohol; it is already held by agent_1."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_041",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 30,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_object",
+   "reason": "NavigationSemanticValidationError: agent_1 is at cabinet_parent_counter and must use navigate_to_fixture to reach dining_table before using place_on_object."
+  }
+ },
+ {
+  "task": "alcohol_serving_prep",
+  "trajectory_id": "start_041",
+  "source_run": "c1-2b-plain-alcohol_serving_prep",
+  "source_episode": 31,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_1 cannot pick up a second object while already holding alcohol."
+  }
+ }
+]

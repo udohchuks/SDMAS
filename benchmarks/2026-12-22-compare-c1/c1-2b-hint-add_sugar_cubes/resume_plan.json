@@ -1,0 +1,327 @@
+[
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_009",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 0,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding sugar_cube_1."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_009",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 2,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_next_to",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding sugar_cube_1 before placing it."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_009",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 3,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_next_to",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding sugar_cube_2 before placing it."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_009",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 4,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "ObjectStateSemanticValidationError: pick_up_object requires sugar_cube_1 to start at dining_counter."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_009",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 6,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_in_receptacle",
+   "reason": "NavigationSemanticValidationError: agent_1 is at unknown location and must use navigate_to_fixture to reach dining_counter before using place_in_receptacle."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_009",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 7,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "give_space",
+   "reason": "NavigationSemanticValidationError: agent_0 is at dining_counter and must use navigate_to_fixture to reach cake_plate before using give_space."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_010",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 9,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 cannot pick up a second object while already holding sugar_cube_1."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_010",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 10,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_1 cannot pick up sugar_cube_1; it is already held by agent_0."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_010",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 11,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "give_space",
+   "reason": "NavigationSemanticValidationError: agent_0 is at dining_counter and must use navigate_to_fixture to reach cake_plate before using give_space."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_010",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 12,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_1",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_1 must be holding sugar_cube_1 before placing it."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_010",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 13,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "ValueError: Unknown support fixture/site 'cake_plate'"
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_010",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 14,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "give_space",
+   "reason": "NavigationSemanticValidationError: agent_0 is at dining_counter and must use navigate_to_fixture to reach sugar_cube_1 before using give_space."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_011",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 17,
+  "level": 2,
+  "replay": {
+   "agent_0": [
+    {
+     "reply": "<tool_call>\n{\"name\":\"place_in_receptacle\",\"arguments\":{\"object_id\":\"sugar_cube_2\",\"receptacle_id\":\"cake_plate\"}}\n</tool_call>",
+     "plan": "Plan: I -> place_in_receptacle",
+     "read": false
+    }
+   ]
+  },
+  "refused": null
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_011",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 18,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "ValueError: Unknown support fixture/site 'cake_plate'"
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_011",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 19,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding sugar_cube_2 before placing it."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_011",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 20,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "open_hinged_part",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must place sugar_cube_2 before using open_hinged_part."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_011",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 21,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_in_receptacle",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding sugar_cube_1 before placing it."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_011",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 22,
+  "level": 2,
+  "replay": {},
+  "refused": null
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_011",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 23,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding sugar_cube_1 before placing it."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_012",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 25,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding sugar_cube_1 before placing it."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_012",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 26,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "give_space",
+   "reason": "NavigationSemanticValidationError: agent_0 is at dining_counter and must use navigate_to_fixture to reach cake_plate before using give_space."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_012",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 28,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_surface",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding sugar_cube_1 before placing it."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_012",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 29,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "place_on_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 must be holding sugar_cube_1 before placing it."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_012",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 30,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "communicate",
+   "reason": "CommunicationStepSemanticValidationError: communicate releases='cake_plate, dining_counter' is not a symbolic id in this task; it must name a declared object or fixture."
+  }
+ },
+ {
+  "task": "add_sugar_cubes",
+  "trajectory_id": "start_012",
+  "source_run": "c1-2b-plain-add_sugar_cubes",
+  "source_episode": 31,
+  "level": 2,
+  "replay": {},
+  "refused": {
+   "agent": "agent_0",
+   "tool": "pick_up_object",
+   "reason": "HeldObjectSemanticValidationError: agent_0 cannot pick up sugar_cube_1; it is already held by agent_1."
+  }
+ }
+]

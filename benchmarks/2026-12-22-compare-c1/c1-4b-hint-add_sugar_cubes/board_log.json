@@ -1,0 +1,17 @@
+[
+ [
+  {
+   "tick": 0,
+   "agent": "agent_1",
+   "event": "act",
+   "tool": "place_on_object"
+  },
+  {
+   "tick": 0,
+   "agent": "agent_0",
+   "event": "post",
+   "text": "I will handle sugar_cube_1, placing it on cake_plate. agent_1 holds sugar_cube_2 and will handle placing it later.",
+   "release": null
+  }
+ ]
+]

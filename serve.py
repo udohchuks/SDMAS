@@ -8,20 +8,22 @@ serve command for a pod.
 # D014 T011 W012
 import json
 import shlex
+import sys
 
 VLLM_VERSION = "0.35.0"
 PYTHON = "3.12"
 VENV = "/workspace/vllm-sdmas"
 MODEL = "Qwen/Qwen3.5-2B"
 SERVED_NAME = "qwen35-2b"
+MODELS = {MODEL: SERVED_NAME, "Qwen/Qwen3.5-4B": "qwen35-4b"}  # D028 T035 W036
 PAPER_IMAGE_CAP = 3
 IMAGE_PIXELS = 262144  # training must use the same picture size
 
 
-def command(image_cap=PAPER_IMAGE_CAP, diagnostic=False, port=8000):
+def command(image_cap=PAPER_IMAGE_CAP, diagnostic=False, port=8000, model=MODEL):
     if image_cap != PAPER_IMAGE_CAP and not diagnostic:
         raise ValueError("the image cap differs from the paper's 3; mark the run diagnostic")
-    return [f"{VENV}/bin/vllm", "serve", MODEL, "--served-model-name", SERVED_NAME,
+    return [f"{VENV}/bin/vllm", "serve", model, "--served-model-name", MODELS[model],
             "--dtype", "bfloat16", "--max-model-len", "16384",
             "--gpu-memory-utilization", "0.70", "--enable-prefix-caching",
             "--limit-mm-per-prompt", json.dumps({"image": image_cap}, separators=(",", ":")),
@@ -39,4 +41,4 @@ def install_lines():
 
 if __name__ == "__main__":
     print("\n".join(install_lines()))
-    print("HF_HOME=/workspace/hf " + shlex.join(command()))
+    print("HF_HOME=/workspace/hf " + shlex.join(command(model=sys.argv[1] if len(sys.argv) > 1 else MODEL)))

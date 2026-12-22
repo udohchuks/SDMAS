@@ -7,9 +7,9 @@ agent: Codex
 closes: [T018]
 files: ["claim.py", "tests/test_claim.py", "benchmarks/2026-12-20-claim-lemon-smoke/manifest.json", "benchmarks/2026-12-20-claim-lemon-smoke/scores.json", "benchmarks/2026-12-20-claim-lemon-smoke/summary.md", "benchmarks/2026-12-20-claim-lemon-smoke/trajectories.jsonl"]
 depends_on: [W002, W015]
-verified: {"W002": "56719b3bae", "W015": "b10bd06fb8", "T018": "9ad085abfb"}
+verified: {"W002": "56719b3bae", "W015": "4a4debc8b1", "T018": "9ad085abfb"}
 test_result: "4/4 pass (pytest)"
-tested_fp: "d4c98168a6"
+tested_fp: "aca0a67114"
 ---
 
 ## Work
@@ -38,3 +38,4 @@ Live messages still use RoboTalk's two-agent transport. The optional-read public
 - 2026-12-21 by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W002@56719b, W015@e93c36, T018@9ad085; tests 4/4 pass (unittest))
 - 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W002@56719b, W015@e93c36, T018@9ad085; tests 4/4 pass (pytest))
 - 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W002@56719b, W015@b10bd0, T018@9ad085; tests 4/4 pass (pytest))
+- 2026-12-22 by Claude: Read against the claim.py change: its own functions are unchanged. fact_lines replaces holding_line and adapt adds the plan request. (against W002@56719b, W015@4a4deb, T018@9ad085; tests 4/4 pass (pytest))

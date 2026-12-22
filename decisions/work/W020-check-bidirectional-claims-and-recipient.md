@@ -7,7 +7,7 @@ agent: Codex
 closes: [T019]
 files: ["delivery.py", "tests/test_delivery.py", "benchmarks/claim-delivery-cycles.json"]
 depends_on: [W005, W018]
-verified: {"W005": "1064804e70", "W018": "0d9b1ed7b6", "T019": "bbdb68b429"}
+verified: {"W005": "ef701e7fe6", "W018": "13e9deb4ae", "T019": "bbdb68b429"}
 test_result: "4/4 pass (pytest)"
 tested_fp: "30b2be2503"
 ---
@@ -37,3 +37,5 @@ No acknowledgement is required. Both agents initiated in the paired benchmark bu
 - 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W005@106480, W018@96fc22, T019@bbdb68; tests 4/4 pass (pytest))
 - 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W005@106480, W018@529118, T019@bbdb68; tests 4/4 pass (pytest))
 - 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W005@106480, W018@0d9b1e, T019@bbdb68; tests 4/4 pass (pytest))
+- 2026-12-22 by Claude: None of its own files changed, only a record it builds on. Read against the W036 and W037 diff. (against W005@106480, W018@13e9de, T019@bbdb68; tests 4/4 pass (pytest))
+- 2026-12-22 by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W005@ef701e, W018@13e9de, T019@bbdb68; tests 4/4 pass (pytest))

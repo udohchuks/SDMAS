@@ -7,9 +7,9 @@ agent: Claude (SDMAS session)
 closes: [T021]
 files: ["claim.py", "tests/test_public.py", "benchmarks/public-board-probe.json"]
 depends_on: [W021]
-verified: {"W021": "37107041e0", "T021": "80bbff2bd0"}
+verified: {"W021": "0f8e3da3eb", "T021": "80bbff2bd0"}
 test_result: "6/6 pass (pytest)"
-tested_fp: "e9f09f25db"
+tested_fp: "f30388c2d9"
 ---
 
 ## Work
@@ -36,3 +36,5 @@ hide_recipients() strips `to` from communicate lines in the history the model re
 - 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W021@013f15, T021@80bbff; tests 6/6 pass (pytest))
 - 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W021@e80658, T021@80bbff; tests 6/6 pass (pytest))
 - 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W021@371070, T021@80bbff; tests 6/6 pass (pytest))
+- 2026-12-22 by Claude: Read against the claim.py change: its own functions are unchanged. fact_lines replaces holding_line and adapt adds the plan request. (against W021@dbf6c4, T021@80bbff; tests 6/6 pass (pytest))
+- 2026-12-22 by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W021@0f8e3d, T021@80bbff; tests 6/6 pass (pytest))

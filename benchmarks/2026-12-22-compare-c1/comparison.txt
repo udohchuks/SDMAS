@@ -1,0 +1,22 @@
+== c1-2b-plain
+  add_sugar_cubes: {'starts': 4, 'starts with a finish': 4, 'attempts': 32, 'finished': 7, 'clean': 1, 'calls': 258, 'refused': 113, 'plans': 258, 'real': 1}
+  alcohol_serving_prep: {'starts': 4, 'starts with a finish': 1, 'attempts': 32, 'finished': 1, 'clean': 0, 'calls': 323, 'refused': 124, 'plans': 323, 'real': 0}
+  all: {'starts': 14, 'starts with a finish': 11, 'attempts': 112, 'finished': 19, 'clean': 3, 'calls': 1038, 'refused': 444, 'plans': 1038, 'real': 1}
+  veggie_dip_prep: {'starts': 6, 'starts with a finish': 6, 'attempts': 48, 'finished': 11, 'clean': 2, 'calls': 457, 'refused': 207, 'plans': 457, 'real': 0}
+== c1-4b-plain
+  add_sugar_cubes: {'starts': 4, 'starts with a finish': 4, 'attempts': 32, 'finished': 31, 'clean': 19, 'calls': 93, 'refused': 21, 'plans': 93, 'real': 81}
+  alcohol_serving_prep: {'starts': 4, 'starts with a finish': 2, 'attempts': 32, 'finished': 3, 'clean': 1, 'calls': 321, 'refused': 64, 'plans': 321, 'real': 208}
+  all: {'starts': 14, 'starts with a finish': 11, 'attempts': 112, 'finished': 47, 'clean': 28, 'calls': 825, 'refused': 202, 'plans': 825, 'real': 627}
+  veggie_dip_prep: {'starts': 6, 'starts with a finish': 5, 'attempts': 48, 'finished': 13, 'clean': 8, 'calls': 411, 'refused': 117, 'plans': 411, 'real': 338}
+== c1-2b-hint
+  add_sugar_cubes: {'starts': 4, 'starts with a finish': 3, 'attempts': 25, 'finished': 8, 'clean': 0, 'calls': 182, 'refused': 98, 'plans': 182, 'real': 2}
+  alcohol_serving_prep: {'starts': 4, 'starts with a finish': 0, 'attempts': 31, 'finished': 0, 'clean': 0, 'calls': 301, 'refused': 118, 'plans': 301, 'real': 1}
+  all: {'starts': 14, 'starts with a finish': 9, 'attempts': 93, 'finished': 20, 'clean': 5, 'calls': 711, 'refused': 341, 'plans': 711, 'real': 5}
+  veggie_dip_prep: {'starts': 6, 'starts with a finish': 6, 'attempts': 37, 'finished': 12, 'clean': 5, 'calls': 228, 'refused': 125, 'plans': 228, 'real': 2}
+== c1-4b-hint
+  add_sugar_cubes: {'starts': 1, 'starts with a finish': 1, 'attempts': 1, 'finished': 1, 'clean': 1, 'calls': 2, 'refused': 0, 'plans': 2, 'real': 2}
+  alcohol_serving_prep: {'starts': 4, 'starts with a finish': 4, 'attempts': 29, 'finished': 4, 'clean': 3, 'calls': 277, 'refused': 51, 'plans': 277, 'real': 178}
+  all: {'starts': 11, 'starts with a finish': 11, 'attempts': 65, 'finished': 19, 'clean': 11, 'calls': 575, 'refused': 134, 'plans': 575, 'real': 434}
+  veggie_dip_prep: {'starts': 6, 'starts with a finish': 6, 'attempts': 35, 'finished': 14, 'clean': 7, 'calls': 296, 'refused': 83, 'plans': 296, 'real': 254}
+c1-2b-plain against c1-4b-plain, finished: {'second better': 8, 'first better': 2, 'same': 4, 'p': 0.1094}
+c1-2b-plain against c1-4b-plain, clean: {'second better': 8, 'first better': 1, 'same': 5, 'p': 0.0391}

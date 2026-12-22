@@ -1,0 +1,90 @@
+{
+  "agent_turn_counts": {
+    "agent_0": 8,
+    "agent_1": 11
+  },
+  "communication_modes": [
+    "unguided"
+  ],
+  "declared_complete_rate": 0.0,
+  "dominant_task_action_agent_rate_ge_0_8": 1.0,
+  "error_free_trajectory_rate": 0.75,
+  "fsm_dominant_task_action_agent_success_rate_ge_0_8": 0.75,
+  "fsm_error_free_success_rate": 0.5,
+  "fsm_goal_rate": 0.75,
+  "fsm_single_task_action_agent_success_rate": 0.75,
+  "fsm_success_rate_if_terminate_on_first_rejection": 0.5,
+  "fsm_success_with_recovery_rate": 0.25,
+  "harness_error_rate": 0.0,
+  "judge_agreement_rate": 0.75,
+  "mean_communication_calls": 0.75,
+  "mean_expert_steps": 0.0,
+  "mean_model_proposal_elapsed_s": 1.499809523809524,
+  "mean_partial_goal_fraction": 0.875,
+  "mean_recovered_missing_open_tool_tags_per_trajectory": 0.0,
+  "mean_rejected_tool_calls_per_trajectory": 0.5,
+  "mean_release_messages": 0.0,
+  "mean_step_efficiency_ratio": null,
+  "mean_steps_used": 5.25,
+  "mean_success_step_efficiency_ratio": null,
+  "mean_trajectory_elapsed_s": 9.325000000000001,
+  "mean_wait_calls": 0.25,
+  "native_error_free_success_rate": 0.25,
+  "native_success_rate": 0.5,
+  "native_success_rate_if_terminate_on_first_rejection": 0.25,
+  "num_dominant_task_action_agent_fsm_successes_ge_0_8": 3,
+  "num_dominant_task_action_agent_trajectories_ge_0_8": 4,
+  "num_error_free_trajectories": 3,
+  "num_fsm_error_free_successes": 2,
+  "num_fsm_successes_with_recovery": 1,
+  "num_fsm_unsuccessful_if_terminate_on_first_rejection": 2,
+  "num_jsonl_records": 29,
+  "num_native_error_free_successes": 1,
+  "num_native_unsuccessful_if_terminate_on_first_rejection": 3,
+  "num_single_task_action_agent_fsm_successes": 3,
+  "num_single_task_action_agent_trajectories": 4,
+  "num_superseded_records": 25,
+  "num_trajectories": 4,
+  "num_trajectories_with_recovered_missing_open_tool_tag": 0,
+  "num_trajectories_with_rejection": 1,
+  "partial": {
+    "conflict_metrics_interpretable": false,
+    "failures_reported_to_model": 2,
+    "mean_makespan": 2.0,
+    "per_agent": {
+      "agent_0": {
+        "mean_active_sim_time": 1.0,
+        "mean_idle_sim_time": 1.0,
+        "repeated_proposals": 0
+      },
+      "agent_1": {
+        "mean_active_sim_time": 1.5,
+        "mean_idle_sim_time": 0.5,
+        "repeated_proposals": 0
+      }
+    },
+    "rejections_observed": 2,
+    "resource_conflicts": 1,
+    "simultaneous_cycle_rate": 0.42857142857142855,
+    "trajectories": 4
+  },
+  "policy_load_s": 0.0,
+  "prompt_contract_version": "state_grounded_global_tools_no_index_v9_unambiguous_garnish_cake_goal",
+  "rejection_rate": 0.09523809523809523,
+  "same_agent_run_lengths": {
+    "1": 15,
+    "4": 1
+  },
+  "same_agent_transition_rate": 0.2,
+  "single_task_action_agent_rate": 1.0,
+  "single_task_action_agent_rate_among_fsm_successes": 1.0,
+  "terminations": {
+    "budget_exhausted": 1,
+    "goal_satisfied": 3
+  },
+  "total_elapsed_s": 341.279,
+  "total_recovered_missing_open_tool_tags": 0,
+  "total_rejected_tool_calls": 2,
+  "total_session_build_s": 0.0,
+  "trajectory_rejection_rate": 0.25
+}

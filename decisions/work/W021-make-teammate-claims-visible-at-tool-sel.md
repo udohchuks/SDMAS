@@ -7,9 +7,9 @@ agent: Codex
 closes: [T020]
 files: ["claim.py", "delivery.py", "tests/test_team_prompt.py", "benchmarks/claim-nudge-probe.json"]
 depends_on: [W020]
-verified: {"W020": "0ebd5d6d0f", "T020": "9eac42b747"}
+verified: {"W020": "82090a2672", "T020": "9eac42b747"}
 test_result: "5/5 pass (pytest)"
-tested_fp: "2065b6b19b"
+tested_fp: "53dacd2354"
 ---
 
 ## Work
@@ -38,3 +38,5 @@ This was a four-case text diagnostic with scripted claims, an explicit request t
 - 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W020@6658d9, T020@9eac42; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W020@be6316, T020@9eac42; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Read against the serve.py constant and the train_sft.py picture size and import. The serve command is unchanged. (against W020@0ebd5d, T020@9eac42; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the claim.py change: its own functions are unchanged. fact_lines replaces holding_line and adapt adds the plan request. (against W020@19dcf0, T020@9eac42; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the T037 and T038 change: goal milestones for new tasks, serial setup moves, check tasks refused in training, and a stop when the model server fails. Old tasks and starts give the same results. (against W020@82090a, T020@9eac42; tests 5/5 pass (pytest))
