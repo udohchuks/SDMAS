@@ -7,9 +7,9 @@ agent: Claude (SDMAS session)
 closes: [T021]
 files: ["claim.py", "tests/test_public.py", "benchmarks/public-board-probe.json"]
 depends_on: [W021]
-verified: {"W021": "013f15186f", "T021": "80bbff2bd0"}
+verified: {"W021": "e8065865cf", "T021": "80bbff2bd0"}
 test_result: "6/6 pass (pytest)"
-tested_fp: "4980c222e8"
+tested_fp: "e9f09f25db"
 ---
 
 ## Work
@@ -34,3 +34,4 @@ hide_recipients() strips `to` from communicate lines in the history the model re
 - 2026-12-21 by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W021@bd9d43, T021@80bbff; tests 6/6 pass (unittest))
 - 2026-12-22 by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W021@4d430d, T021@80bbff; tests 6/6 pass (pytest))
 - 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W021@013f15, T021@80bbff; tests 6/6 pass (pytest))
+- 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W021@e80658, T021@80bbff; tests 6/6 pass (pytest))

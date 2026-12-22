@@ -7,9 +7,9 @@ agent: Antigravity
 closes: [T028]
 files: ["star.py", "tests/test_star.py", "benchmarks/2026-12-20-star-probe-1/board_log.json", "benchmarks/2026-12-20-star-probe-1/live_sim_metrics.json", "benchmarks/2026-12-20-star-probe-1/live_sim_trajectories.jsonl", "benchmarks/2026-12-20-star-probe-1/star_log.json", "benchmarks/2026-12-20-star-probe-1/summary.md"]
 depends_on: [W005, W007, W024, W028]
-verified: {"W005": "1064804e70", "W007": "3c2d9191f4", "W024": "c26bb1e7a5", "W028": "a6f25c54de", "T028": "64331b7ba4"}
+verified: {"W005": "1064804e70", "W007": "3c2d9191f4", "W024": "5760af6ee8", "W028": "c44ac96e66", "T028": "64331b7ba4"}
 test_result: "8/8 pass (pytest)"
-tested_fp: "ba2ae34036"
+tested_fp: "cbca524128"
 ---
 
 ## Work
@@ -40,3 +40,4 @@ tested_fp: "ba2ae34036"
 - 2026-12-21 by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W005@ae4620, W007@bdcc6c, W024@1fb975, W028@583e92, T028@64331b; tests 8/8 pass (unittest))
 - 2026-12-22 by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W005@5ea404, W007@2ae133, W024@e4187d, W028@107163, T028@64331b; tests 8/8 pass (pytest))
 - 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W005@106480, W007@3c2d91, W024@c26bb1, W028@a6f25c, T028@64331b; tests 8/8 pass (pytest))
+- 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W005@106480, W007@3c2d91, W024@5760af, W028@c44ac9, T028@64331b; tests 8/8 pass (pytest))

@@ -25,7 +25,16 @@ Send a short update when your part is finished, your plan changes, or you are bl
 Only report confirmed results. When freeing a shared resource, include its exact ID in releases. Reserve wait_for_signal for a required release."""
 
 
-def adapt(feature, board_text=None, offer_read=False):
+# D022 T033 W034
+def holding_line(state):
+    """What each robot holds at this moment. A fact, never a next move."""
+    if state is None:
+        return None
+    return "Right now: " + " ".join(
+        f"{name} holds {agent.held_object or 'nothing'}." for name, agent in sorted(state.agents.items()))
+
+
+def adapt(feature, board_text=None, offer_read=False, holding=None):
     """Prompt for one robot. board_text comes from liveboard; no teammate text is injected (D006)."""
     result = look_once.adapt(feature)
     actor = feature.get("agent_id")
@@ -43,6 +52,9 @@ def adapt(feature, board_text=None, offer_read=False):
             board_text = board_text.replace(liveboard.READ_HINT, "")
         user = next(m for m in reversed(result["messages"]) if m["role"] == "user")
         look_once._add_text(user, board_text)
+    if holding:
+        user = next(m for m in reversed(result["messages"]) if m["role"] == "user")
+        look_once._add_text(user, holding)
     if offer_read:
         # D006 T022 W023: optional, free read of the shared board.
         result["tool_schemas"] = [*result["tool_schemas"], liveboard.READ_TOOL]
@@ -152,16 +164,25 @@ def main():
     from robotalk.tasks.shared import scheduling  # live_sim_eval imports it per episode
 
     generate = live.VllmPolicy.generate
+    mirror_init, current = live.FsmMirror.__init__, {}
+
+    def keep_mirror(self, *args, **kwargs):
+        mirror_init(self, *args, **kwargs)
+        current["mirror"] = self
+
     board = liveboard.LiveBoard(defer_posts=True)  # D006 T027: publish only accepted posts
 
     # D006 T022 W023: every live turn goes through the shared board.
     def with_board(self, feature):
         actor = feature.get("agent_id")
-        reply = board.turn(actor, lambda text, offer: generate(self, adapt(feature, text, offer)))
+        mirror = current.get("mirror")
+        holding = holding_line(mirror.runtime_state) if mirror else None  # D022 T033 W034
+        reply = board.turn(actor, lambda text, offer: generate(self, adapt(feature, text, offer, holding)))
         return broadcast(reply, actor)
 
     argv = [sys.argv[0], *arguments(sys.argv[1:])]
     with patch.object(live.VllmPolicy, "generate", with_board), \
+            patch.object(live.FsmMirror, "__init__", keep_mirror), \
             patch.object(scheduling, "ConcurrentScheduler", liveboard.ticking(scheduling.ConcurrentScheduler, board)), \
             patch.object(live.AgentRuntime, "deliver", liveboard.private_deliver(live.AgentRuntime.deliver, board)), \
             patch.object(sys, "argv", argv):

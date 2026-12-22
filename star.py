@@ -298,9 +298,10 @@ def repeated_episodes(select, attempts):
 
 
 # D006 D008 D019 T031 W032
-def attempt_request(feature, board_text, offer_read, attempt=0, cue=None, hint=None):
+def attempt_request(feature, board_text, offer_read, attempt=0, cue=None, hint=None,
+                    holding=None):
     """The prompt for one attempt. Without cue and hint, attempt 0 is the stored training prompt."""
-    req = claim.adapt(feature, board_text, offer_read and attempt == 0)
+    req = claim.adapt(feature, board_text, offer_read and attempt == 0, holding)
     user = next(m for m in reversed(req["messages"]) if m["role"] == "user")
     for text in (cue, hint):
         if text:
@@ -565,6 +566,7 @@ def main():
         mirror = state_box["mirror"]
         composite = mirror.validator.composite_task if mirror is not None else None
         cur_state = mirror.runtime_state if mirror is not None else None
+        holding = claim.holding_line(cur_state)  # D022 T033 W034
 
         def _call_with_seed(req, seed_retry):
             _TLS.seed = request_seed(opts["base_seed"], ep, turn, actor, seed_retry)
@@ -611,17 +613,17 @@ def main():
             first_reply = None
             if offer_read:
                 first_reply = _call_with_seed(
-                    attempt_request(feature, board_text, True, cue=cue), -1)
+                    attempt_request(feature, board_text, True, cue=cue, holding=holding), -1)
                 if liveboard.tool_call(first_reply)[0] == "read_messages":
                     return first_reply
 
-            clean_req = attempt_request(feature, board_text, offer_read)
+            clean_req = attempt_request(feature, board_text, offer_read, holding=holding)
             copied_imgs = _copy_images(clean_req.get("image_paths", []), ep, turn, actor)
 
             def ask_retry(attempt, hint):
                 if attempt == 0 and first_reply is not None:
                     return first_reply
-                req = attempt_request(feature, board_text, offer_read, attempt, cue, hint)
+                req = attempt_request(feature, board_text, offer_read, attempt, cue, hint, holding)
                 return _call_with_seed(req, attempt)
 
             res = collect_turn(

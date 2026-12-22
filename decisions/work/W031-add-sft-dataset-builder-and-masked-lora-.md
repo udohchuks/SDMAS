@@ -7,7 +7,7 @@ agent: Antigravity
 closes: [T030]
 files: ["train_sft.py", "tests/test_train_sft.py", "benchmarks/2026-12-20-sft-star-16/adapter_config.json", "benchmarks/2026-12-20-sft-star-16/sft_plan.json", "benchmarks/2026-12-20-sft-star-16/training_log.json"]
 depends_on: [W007, W030]
-verified: {"W007": "3c2d9191f4", "W030": "dbc99f8fe2", "T030": "56daa51250"}
+verified: {"W007": "3c2d9191f4", "W030": "8c9fb6abcd", "T030": "56daa51250"}
 test_result: "5/5 pass (pytest)"
 tested_fp: "10b36e2ea3"
 ---
@@ -31,3 +31,4 @@ tested_fp: "10b36e2ea3"
 - 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W007@3c2d91, W030@9d7f56, T030@56daa5; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Read against the duplicate fix in train_sft.py. Only the choice between equal episodes changed. (against W007@3c2d91, W030@9d7f56, T030@56daa5; tests 5/5 pass (pytest))
 - 2026-12-22 by Claude: Listed the stored benchmark files this work produced. No code changed. (against W007@3c2d91, W030@dbc99f, T030@56daa5; tests 5/5 pass (pytest))
+- 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W007@3c2d91, W030@8c9fb6, T030@56daa5; tests 5/5 pass (pytest))

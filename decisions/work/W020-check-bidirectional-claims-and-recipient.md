@@ -7,7 +7,7 @@ agent: Codex
 closes: [T019]
 files: ["delivery.py", "tests/test_delivery.py", "benchmarks/claim-delivery-cycles.json"]
 depends_on: [W005, W018]
-verified: {"W005": "1064804e70", "W018": "96fc228d26", "T019": "bbdb68b429"}
+verified: {"W005": "1064804e70", "W018": "5291189834", "T019": "bbdb68b429"}
 test_result: "4/4 pass (pytest)"
 tested_fp: "30b2be2503"
 ---
@@ -35,3 +35,4 @@ No acknowledgement is required. Both agents initiated in the paired benchmark bu
 - 2026-12-21 by Claude: T031 re-check: read this record against the W032 diff (extract blocked-wait rule, claim/liveboard read hint, star/train_sft joins, guards, pairing). Its goal still holds and its tests pass. (against W005@ae4620, W018@96fc22, T019@bbdb68; tests 4/4 pass (unittest))
 - 2026-12-22 by Claude: Read against the W033 edits. Only milestones already true at a moved start lose credit, a refused call blocks a full example, and moved starts are refused in evaluation. Normal starts behave as before. (against W005@5ea404, W018@96fc22, T019@bbdb68; tests 4/4 pass (pytest))
 - 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W005@106480, W018@96fc22, T019@bbdb68; tests 4/4 pass (pytest))
+- 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W005@106480, W018@529118, T019@bbdb68; tests 4/4 pass (pytest))

@@ -7,9 +7,9 @@ agent: Claude
 closes: [T032]
 files: ["curriculum.py", "splits/curriculum_starts.json", "star.py", "train_sft.py", "extract.py", "progress.py", "evaluate.py", "tests/test_curriculum.py", "benchmarks/2026-12-22-curriculum-r1/add_sugar_cubes/board_log.json", "benchmarks/2026-12-22-curriculum-r1/add_sugar_cubes/live_sim_metrics.json", "benchmarks/2026-12-22-curriculum-r1/add_sugar_cubes/live_sim_trajectories.jsonl", "benchmarks/2026-12-22-curriculum-r1/add_sugar_cubes/star_log.json", "benchmarks/2026-12-22-curriculum-r1/alcohol_serving_prep/board_log.json", "benchmarks/2026-12-22-curriculum-r1/alcohol_serving_prep/live_sim_metrics.json", "benchmarks/2026-12-22-curriculum-r1/alcohol_serving_prep/live_sim_trajectories.jsonl", "benchmarks/2026-12-22-curriculum-r1/alcohol_serving_prep/star_log.json", "benchmarks/2026-12-22-curriculum-r1/manifest.json", "benchmarks/2026-12-22-curriculum-r1/play.sh", "benchmarks/2026-12-22-curriculum-r1/r1-report.txt", "benchmarks/2026-12-22-curriculum-r1/serve.sh", "benchmarks/2026-12-22-curriculum-r1/smoke.log", "benchmarks/2026-12-22-curriculum-r1/veggie_dip_prep/board_log.json", "benchmarks/2026-12-22-curriculum-r1/veggie_dip_prep/live_sim_metrics.json", "benchmarks/2026-12-22-curriculum-r1/veggie_dip_prep/live_sim_trajectories.jsonl", "benchmarks/2026-12-22-curriculum-r1/veggie_dip_prep/star_log.json"]
 depends_on: [W032]
-verified: {"W032": "2932564466", "T032": "bb4b460400"}
+verified: {"W032": "99de6c47ee", "T032": "bb4b460400"}
 test_result: "12/12 pass (pytest)"
-tested_fp: "a7f03455b4"
+tested_fp: "ed08b50f98"
 ---
 
 ## Work
@@ -38,3 +38,4 @@ tested_fp: "a7f03455b4"
 - 2026-12-22 by Claude: Read against the replay fix. The replay now uses the live run's shared tool list, so it accepts calls that ran. The rest is unchanged. (against W032@b48d59, T032@de2b27; tests 11/11 pass (pytest))
 - 2026-12-22 by Claude: Read against the duplicate fix in train_sft.py. Only the choice between equal episodes changed. (against W032@086dbf, T032@bb4b46; tests 12/12 pass (pytest))
 - 2026-12-22 by Claude: Listed the stored benchmark files this work produced. No code changed. (against W032@293256, T032@bb4b46; tests 12/12 pass (pytest))
+- 2026-12-22 by Claude: Read against the D022 holding line in claim.py and star.py. It adds one text item to the user message; the rest is unchanged. (against W032@99de6c, T032@bb4b46; tests 12/12 pass (pytest))
